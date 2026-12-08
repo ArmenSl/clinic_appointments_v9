@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "projectId": "34dfb5dc-1991-4191-ac0e-f7dfcf43db4f",
+  "projectName": "clinic_appointments_v9",
+  "name_is_default": false,
+  "model": "buml/diagrams.json",
+  "diagrams": [],
+  "buml_sources_built": false,
+  "buml_export_error": "ValueError"
+}
