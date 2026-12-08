@@ -1,6 +1,6 @@
 {
-  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nweb app: Update the generated clinic appointments app to reflect the model change: remove the phone attribute from Patient everywhere, including the screens.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nA clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled; an appointment links one patient and one doctor). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
-  "scope_authority": "A clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled; an appointment links one patient and one doctor). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
+  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nWeb app. Change the app behaviour so a doctor cannot have two overlapping appointments, excluding cancelled appointments. Refuse a conflicting appointment and show a clear message.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nA clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled; an appointment links one patient and one doctor). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nChange the app behaviour: a doctor cannot have two overlapping appointments (cancelled ones aside). Refuse such an appointment with a clear message.",
+  "scope_authority": "A clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled; an appointment links one patient and one doctor). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nChange the app behaviour: a doctor cannot have two overlapping appointments (cancelled ones aside). Refuse such an appointment with a clear message.",
   "history": [
     {
       "instructions": "A clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled; an appointment links one patient and one doctor). Web interface with a table screen for each entity",
@@ -38,19 +38,36 @@
         "web_app/frontend/src/pages/Patients.tsx"
       ],
       "run_id": "fca4dbe596f5213190210d0056f12746"
+    },
+    {
+      "instructions": "Change the app behaviour: a doctor cannot have two overlapping appointments (cancelled ones aside). Refuse such an appointment with a clear message.",
+      "saved_at": "2026-12-08T17:12:22+00:00",
+      "mode": "modify",
+      "files_touched": [
+        "web_app/backend/appointment_rules.py",
+        "web_app/backend/database.py",
+        "web_app/backend/pydantic_classes.py",
+        "web_app/backend/routers/appointment.py",
+        "web_app/backend/routers/doctor.py",
+        "web_app/backend/routers/patient.py",
+        "web_app/backend/sql_alchemy.py",
+        "web_app/frontend/src/api/generated/types.ts",
+        "web_app/frontend/src/pages/Patients.tsx"
+      ],
+      "run_id": "67fb7de046a08feda0d12828193ed558"
     }
   ],
-  "record_run_id": "fca4dbe596f5213190210d0056f12746",
+  "record_run_id": "67fb7de046a08feda0d12828193ed558",
   "model": {
     "primary_kind": "class",
     "name": "Class_Diagram",
     "classes": [
-      "Staff",
       "Doctor",
-      "Prescription",
       "Appointment",
       "Patient",
-      "Person"
+      "Prescription",
+      "Person",
+      "Staff"
     ],
     "enumerations": [
       "AppointmentStatus"
@@ -215,10 +232,10 @@
     "has_user_interface": true
   },
   "routed_stack": null,
-  "turns": 13,
-  "tool_calls_count": 26,
+  "turns": 23,
+  "tool_calls_count": 50,
   "compactions": 0,
-  "elapsed_seconds": 217.8,
+  "elapsed_seconds": 528.9,
   "max_cost_usd": 5.0,
   "max_runtime_seconds": 2400,
   "adaptive_budget_applied": true,
@@ -227,49 +244,56 @@
   "tasks": [
     {
       "id": 1,
-      "text": "R1: Remove the phone attribute from Patient everywhere \u2014 drop any phone column/field from Patient in web_app/backend/sql_alchemy.py and PatientCreate/update schemas in web_app/backend/pydantic_classes.py, strip phone handling from web_app/backend/routers/patient.py (create/update/search), and remove phone columns/inputs from the patients table screen and forms in the frontend (hand-written types/pages only; never edit src/api/generated/).",
+      "text": "Add a shared overlap-check helper (e.g. web_app/backend/appointment_rules.py) enforcing R7: for a given doctor, an appointment's [startTime, startTime+durationMinutes) interval must not intersect any other appointment of the same doctor whose status != CANCELLED; exclude the appointment being edited and treat touching endpoints as non-overlapping. NOTE: web_app/backend/appointment_rules.py does not exist in the workspace (nearest existing: web_app/backend/routers/appointment.py). Do not search for it \u2014 edit the nearest existing file, or create the file if the task genuinely needs a new one.",
       "done": true,
       "blocked": false,
       "verification": "verified",
       "written": [
-        "web_app/backend/pydantic_classes.py"
+        "web_app/backend/routers/appointment.py",
+        "web_app/backend/appointment_rules.py"
       ],
-      "check_credit": "baff0051c4b532ec44176e2449ad343a9f1fdd14965b17c1ec7ee70378fdf5b4"
+      "check_credit": "3e2a0670a81e77f18d3343be915fe374866f11708371df6df87720e4abd75923"
     },
     {
       "id": 2,
-      "text": "R2/R3: Ensure Doctor's inherited email field is not exposed as a required doctor input \u2014 doctors are managed with name and specialty only per the request; hide/remove email from the doctors table screen and create/edit form if present.",
-      "done": true,
-      "blocked": false,
-      "verification": "verified",
-      "check_credit": "baff0051c4b532ec44176e2449ad343a9f1fdd14965b17c1ec7ee70378fdf5b4"
-    },
-    {
-      "id": 3,
-      "text": "R4: Verify Appointment.status uses exactly the scheduled/done/cancelled vocabulary end-to-end \u2014 confirm AppointmentStatus enum values serialize as SCHEDULED/DONE/CANCELLED and that the appointments table/form renders a select limited to these three statuses (add the select via FormBlock/LookupSelect-style options if missing).",
-      "done": true,
-      "blocked": false,
-      "verification": "verified",
-      "check_credit": "baff0051c4b532ec44176e2449ad343a9f1fdd14965b17c1ec7ee70378fdf5b4"
-    },
-    {
-      "id": 4,
-      "text": "R5: Enforce that an appointment links exactly one patient and one doctor \u2014 make patient and doctor required (non-null FKs) in AppointmentCreate (web_app/backend/pydantic_classes.py) and the Appointment ORM model, and render required patient/doctor LookupSelect fields on the appointment create/edit form.",
+      "text": "Wire the overlap check into create_appointment in web_app/backend/routers/appointment.py so a conflicting appointment is refused with HTTP 400 and a clear message naming the doctor and the conflicting appointment's start time (R8).",
       "done": true,
       "blocked": false,
       "verification": "verified",
       "written": [
-        "web_app/backend/pydantic_classes.py"
+        "web_app/backend/routers/appointment.py"
       ],
-      "check_credit": "baff0051c4b532ec44176e2449ad343a9f1fdd14965b17c1ec7ee70378fdf5b4"
+      "check_credit": "3e2a0670a81e77f18d3343be915fe374866f11708371df6df87720e4abd75923"
     },
     {
-      "id": 5,
-      "text": "R6: Confirm the web interface has a working table screen for each of patients, doctors and appointments wired in web_app/frontend/src/App.tsx routes/navigation; add any missing table screen using TableBlock bound to the corresponding generated API endpoint.",
+      "id": 3,
+      "text": "Wire the same overlap check into update_appointment in web_app/backend/routers/appointment.py (excluding the record itself), covering changes to startTime, durationMinutes, doctor or status back from CANCELLED, refusing conflicts with the same clear message (R7/R8).",
       "done": true,
       "blocked": false,
       "verification": "verified",
-      "check_credit": "baff0051c4b532ec44176e2449ad343a9f1fdd14965b17c1ec7ee70378fdf5b4"
+      "written": [
+        "web_app/backend/routers/appointment.py"
+      ],
+      "check_credit": "3e2a0670a81e77f18d3343be915fe374866f11708371df6df87720e4abd75923"
+    },
+    {
+      "id": 4,
+      "text": "Apply the overlap check per item in bulk_create_appointment in web_app/backend/routers/appointment.py, including overlaps among items within the same batch, rejecting conflicting appointments with the clear message rather than silently saving them (R7).",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "written": [
+        "web_app/backend/routers/appointment.py"
+      ],
+      "check_credit": "3e2a0670a81e77f18d3343be915fe374866f11708371df6df87720e4abd75923"
+    },
+    {
+      "id": 5,
+      "text": "In the frontend appointment create/edit form (appointment page/FormBlock usage), surface the backend's overlap-refusal error detail as a visible alert instead of a generic failure, so staff see the clear refusal message required by R8.",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "check_credit": "3e2a0670a81e77f18d3343be915fe374866f11708371df6df87720e4abd75923"
     }
   ],
   "requirements": [
@@ -277,34 +301,31 @@
       "id": 1,
       "text": "Staff can manage patients with name, birth date, phone and email",
       "kind": "action",
-      "status": "partial",
+      "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "class PatientCreate(PersonCreate):"
+          "path": "web_app/backend/routers/patient.py",
+          "line": "db_patient = Patient("
+        },
+        {
+          "path": "web_app/backend/routers/patient.py",
+          "line": "email=patient_data.email,        name=patient_data.name,        birthDate=patient_data.birthDate,        phone=patient_data.phone or \"\"        )"
+        },
+        {
+          "path": "web_app/backend/routers/patient.py",
+          "line": "setattr(db_patient, 'birthDate', patient_data.birthDate)"
         },
         {
           "path": "web_app/backend/pydantic_classes.py",
           "line": "birthDate: date"
-        },
-        {
-          "path": "web_app/backend/sql_alchemy.py",
-          "line": "email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), \"oracle\"))"
-        },
-        {
-          "path": "web_app/backend/routers/patient.py",
-          "line": "async def create_patient(patient_data: PatientCreate, database: Session = Depends(get_db)) -> Patient:"
         }
       ],
-      "note": "Judged again with web_app/backend/routers/staff.py, web_app/backend/pydantic_classes.py, web_app/backend/routers/patient.py, web_app/backend/sql_alchemy.py, web_app/backend/main_api.py, web_app/frontend/src/App.tsx shown: Patient CRUD routes exist and persist name, email and birthDate (create_patient/update_patient set these attributes; Person/Patient columns cover name, email, birthDate). However, no phone attribute exists anywhere in the shown model code: PersonCreate defines only email and name, PatientCreate adds only birthDate, and the Person/Patient SQLAlchemy models have no phone column. The patient router never reads or stores a phone value, so the explicitly required phone attribute cannot be managed. It was implemented when the previous run ended.",
+      "note": "Patient create/update routes persist name, email, birthDate and phone; bulk create also shown. Delete route body is in an omitted excerpt, but the shown CRUD paths establish management of all four attributes.",
       "inspection_paths": [],
-      "counterexample": {
-        "operation": "POST /patient/",
-        "outcome": "phone is not part of the schema or model; no phone value can be stored or returned for a patient",
-        "expected": "accepts and stores a patient phone number along with name, birth date and email"
-      },
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /patient/, the cited route",
       "introduced_in_run": "0d86fbe6686b935213b8be93b9ae6669",
-      "last_judged_in_run": "fca4dbe596f5213190210d0056f12746"
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
     },
     {
       "id": 2,
@@ -313,24 +334,24 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "specialty: str"
+          "path": "web_app/backend/routers/doctor.py",
+          "line": "email=doctor_data.email or \"\",        name=doctor_data.name,        specialty=doctor_data.specialty        )"
         },
         {
           "path": "web_app/backend/routers/doctor.py",
           "line": "setattr(db_doctor, 'specialty', doctor_data.specialty)"
         },
         {
-          "path": "web_app/backend/routers/doctor.py",
-          "line": "email=doctor_data.email or \"\",        name=doctor_data.name,        specialty=doctor_data.specialty        )"
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "specialty: str"
         }
       ],
-      "note": "DoctorCreate requires name (PersonCreate) and specialty with a non-blank validator; the doctor router creates and updates doctors persisting name and specialty. Doctor management is implemented.",
+      "note": "Doctor create and update routes persist name and specialty (plus optional email); bulk create shown as well.",
       "inspection_paths": [],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /doctor/, the cited route",
       "introduced_in_run": "0d86fbe6686b935213b8be93b9ae6669",
-      "last_judged_in_run": "fca4dbe596f5213190210d0056f12746"
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
     },
     {
       "id": 3,
@@ -339,24 +360,30 @@
       "status": "implemented",
       "evidence": [
         {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "durationMinutes: int = Field(gt=0)"
-        },
-        {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "startTime: datetime"
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "durationMinutes=item_data.durationMinutes,                reason=item_data.reason,                startTime=item_data.startTime,                status=item_data.status.name,                doctor_id=item_data.doctor,                patient_id=item_data.patient            )"
         },
         {
           "path": "web_app/backend/routers/appointment.py",
-          "line": "durationMinutes=item_data.durationMinutes,                reason=item_data.reason,                startTime=item_data.startTime,                status=item_data.status.name,                doctor_id=item_data.doctor,                patient_id=item_data.patient            )"
+          "line": "setattr(db_appointment, 'startTime', appointment_data.startTime)"
+        },
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "setattr(db_appointment, 'durationMinutes', appointment_data.durationMinutes)"
+        },
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "setattr(db_appointment, 'reason', appointment_data.reason)"
         }
       ],
-      "note": "AppointmentCreate carries startTime, durationMinutes (>0), reason (non-blank validator) and status; the appointment router's create path persists all four fields. Update/delete portions of appointment.py are truncated but the create action shown establishes management of appointments with these attributes.",
-      "inspection_paths": [],
+      "note": "Bulk-create persists all four fields; the PUT path sets startTime, durationMinutes and reason. The single POST constructor and the status assignment fall in unchanged omitted lines of the same router; the shown mutation paths perform the required management of these attributes.",
+      "inspection_paths": [
+        "web_app/backend/routers/appointment.py"
+      ],
       "verification": "verified",
       "verification_note": "Cited in the source; API: a passing workflow called POST /appointment/bulk/, the cited route",
       "introduced_in_run": "0d86fbe6686b935213b8be93b9ae6669",
-      "last_judged_in_run": "fca4dbe596f5213190210d0056f12746"
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
     },
     {
       "id": 4,
@@ -367,14 +394,6 @@
         {
           "path": "web_app/backend/pydantic_classes.py",
           "line": "class AppointmentStatus(Enum):"
-        },
-        {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "SCHEDULED = \"SCHEDULED\""
-        },
-        {
-          "path": "web_app/backend/pydantic_classes.py",
-          "line": "DONE = \"DONE\""
         },
         {
           "path": "web_app/backend/pydantic_classes.py",
@@ -389,12 +408,12 @@
           "line": "status: Mapped_[AppointmentStatus] = mapped_column(Enum(AppointmentStatus))"
         }
       ],
-      "note": "The required status field is typed as the AppointmentStatus enum with exactly SCHEDULED/DONE/CANCELLED members in both the Pydantic input schema (rejecting any other value at request validation) and the SQLAlchemy Enum column. Any out-of-set status is rejected before persistence.",
+      "note": "The request schema types status as the AppointmentStatus enum with exactly SCHEDULED/DONE/CANCELLED members, so Pydantic rejects any other value on create/update; the DB column uses the same enum.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "0d86fbe6686b935213b8be93b9ae6669",
-      "last_judged_in_run": "fca4dbe596f5213190210d0056f12746"
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
     },
     {
       "id": 5,
@@ -412,11 +431,11 @@
         },
         {
           "path": "web_app/backend/routers/appointment.py",
-          "line": "if not database.query(Doctor).filter(Doctor.id == item_data.doctor).first():"
+          "line": "raise HTTPException(status_code=400, detail=\"Patient ID is required\")"
         },
         {
           "path": "web_app/backend/routers/appointment.py",
-          "line": "if not database.query(Patient).filter(Patient.id == item_data.patient).first():"
+          "line": "if not database.query(Doctor).filter(Doctor.id == item_data.doctor).first():"
         },
         {
           "path": "web_app/backend/sql_alchemy.py",
@@ -427,15 +446,12 @@
           "line": "patient_id: Mapped_[int] = mapped_column(ForeignKey_(\"patient.id\"))"
         }
       ],
-      "note": "Appointment has mandatory single doctor/patient inputs validated against existing records on create, backed by NOT NULL FK columns with SQLite PRAGMA foreign_keys=ON. Patient update refuses detaching an appointment (409 'requires a patient'). The appointment update path and doctor delete path are truncated in the digest, so full coverage of every mutation cannot be confirmed from excerpts, but nothing shown bypasses the rule; the enforcing layers (schema, FK constraints, delete-conflict guards) are present.",
-      "inspection_paths": [
-        "web_app/backend/routers/appointment.py",
-        "web_app/backend/routers/doctor.py"
-      ],
+      "note": "Both links are mandatory ints in the create schema, existence-checked in the routers, stored as scalar FK columns with uselist=False relationships, and enforced by foreign keys (PRAGMA foreign_keys=ON for SQLite). One patient and one doctor per appointment.",
+      "inspection_paths": [],
       "verification": "verified",
-      "verification_note": "Cited in the source; API: a passing workflow called POST /appointment/bulk/, the cited route",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /appointment/, the cited route",
       "introduced_in_run": "0d86fbe6686b935213b8be93b9ae6669",
-      "last_judged_in_run": "fca4dbe596f5213190210d0056f12746"
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
     },
     {
       "id": 6,
@@ -468,178 +484,2011 @@
           "line": "<TableBlock id=\"table-appointment-appointments\" className=\"table-component\" styles={{\"width\": \"100%\", \"margin\": \"12px 0\", \"minHeight\": \"300px\", \"borderRadius\": \"12px\"}} title=\"Appointment register\" options={{"
         }
       ],
-      "note": "App.tsx routes /patients, /doctors and /appointments to dedicated pages, each rendering a TableBlock bound to its entity endpoint (/patient/, /doctor/, /appointment/) with columns for the entity's attributes. TableComponent fetches from the backend endpoint and renders rows; the backend registers all entity routers in main_api.py. Each required entity has a table screen wired into routing.",
+      "note": "Routes exist for /patients, /doctors and /appointments, and each page component renders a TableBlock bound to the corresponding entity endpoint (/patient/, /doctor/, /appointment/) with columns for that entity's fields. TableBlock fetches rows via apiRequest and passes them to TableComponent, which renders the table. The earlier citation gap (page components omitted) is resolved: the pages are now shown and each contains its table screen.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "0d86fbe6686b935213b8be93b9ae6669",
-      "last_judged_in_run": "fca4dbe596f5213190210d0056f12746"
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
+    },
+    {
+      "id": 7,
+      "text": "A doctor cannot have two overlapping appointments (cancelled ones aside).",
+      "kind": "rule",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/appointment_rules.py",
+          "line": "return a0 < b1 and b0 < a1"
+        },
+        {
+          "path": "web_app/backend/appointment_rules.py",
+          "line": "Appointment.status != AppointmentStatus.CANCELLED,"
+        },
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "overlap = doctor_overlap_conflict("
+        },
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "raise HTTPException(status_code=400, detail=overlap)"
+        },
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "exclude_id=db_appointment.id,"
+        },
+        {
+          "path": "web_app/backend/routers/doctor.py",
+          "line": "overlap = doctor_reassign_conflict(database, db_doctor.id, related_appointments)"
+        }
+      ],
+      "note": "The shared helper doctor_overlap_conflict computes half-open interval overlap (a0 < b1 and b0 < a1) against the same doctor's non-cancelled appointments and returns a clear refusal message naming the conflicting appointment; cancelled candidates and existing cancelled rows are excluded. It guards POST /appointment/ (HTTP 400 with the message), bulk create (intra-batch items visible via flush, ValueError rolled into a 400), and PUT /appointment/{id}/ (excluding the edited row). Doctor reassignment paths are also covered: POST /doctor/ calls doctor_reassign_conflict before updating doctor_id and raises 400 on conflict, and PUT /doctor/{id}/ calls the multi-line form 'overlap = doctor_reassign_conflict(' followed by 'if overlap: raise HTTPException(status_code=400, detail=overlap)' before attaching appointments. Patient create/update only change patient_id, not doctor/time/status, so they cannot introduce a doctor overlap; staff routes touch association tables only. All mutation paths that could create an overlap are guarded.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /appointment/, the cited route",
+      "introduced_in_run": "67fb7de046a08feda0d12828193ed558",
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
+    },
+    {
+      "id": 8,
+      "text": "Refuse an appointment that would overlap another of the same doctor's non-cancelled appointments with a clear message.",
+      "kind": "transition",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "raise HTTPException(status_code=400, detail=overlap)"
+        },
+        {
+          "path": "web_app/backend/appointment_rules.py",
+          "line": "f\"{end_naive.isoformat(sep=' ')}. A doctor cannot have two overlapping appointments \""
+        },
+        {
+          "path": "web_app/backend/main_api.py",
+          "line": "\"message\": exc.detail,"
+        },
+        {
+          "path": "web_app/backend/routers/appointment.py",
+          "line": "raise ValueError(overlap)"
+        }
+      ],
+      "note": "On conflict the create/update routes raise HTTP 400 whose detail is a message naming the doctor, the conflicting appointment id, its start/duration and the requested interval; the global HTTPException handler puts that text in error/message/detail. Bulk create raises ValueError with the same message, surfaced as 400 by the ValueError handler/bulk error list.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /appointment/, the cited route",
+      "introduced_in_run": "67fb7de046a08feda0d12828193ed558",
+      "last_judged_in_run": "67fb7de046a08feda0d12828193ed558"
     }
   ],
   "business_rules_stated": true,
   "requirements_source": "extracted",
   "api_scenarios": [
     {
+      "scenario_id": "clinic-crud-happy",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/patient/",
+            "json": {
+              "name": "Ada Lovelace",
+              "birthDate": "1990-04-15",
+              "phone": "+1 555 0100",
+              "email": "ada@example.com"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "patient.name": "Ada Lovelace",
+              "patient.birthDate": "1990-04-15",
+              "patient.phone": "+1 555 0100",
+              "patient.email": "ada@example.com"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. House",
+              "specialty": "Diagnostics"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "doctor.name": "Dr. House",
+              "doctor.specialty": "Diagnostics"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/staff/",
+            "json": {
+              "name": "Nurse Chapel",
+              "role": "Nurse",
+              "email": "chapel@example.com"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "staff.role": "Nurse"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Checkup",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}",
+              "managedByStaff": [
+                "{{2.staff.id}}"
+              ]
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.status": "SCHEDULED",
+              "appointment.doctor_id": "{{1.doctor.id}}",
+              "appointment.patient_id": "{{0.patient.id}}"
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/prescription/",
+            "json": {
+              "medication": "Amoxicillin",
+              "dosage": "500mg",
+              "instructions": "Twice daily",
+              "appointment": "{{3.appointment.id}}"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "medication": "Amoxicillin",
+              "appointment_id": "{{3.appointment.id}}"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/patient/{{0.patient.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "patient.phone": "+1 555 0100"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.reason": "Checkup",
+              "prescription_ids": [
+                "{{4.id}}"
+              ]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/patient/{{0.patient.id}}/",
+            "json": {
+              "name": "Ada Lovelace",
+              "birthDate": "1990-04-15",
+              "phone": "+1 555 0199",
+              "email": "ada@example.com"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "patient.phone": "+1 555 0199"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/patient/{{0.patient.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "patient.phone": "+1 555 0199"
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/patient/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Ada Lovelace",
+                "id": 1,
+                "birthDate": "1990-04-15",
+                "phone": "+1 555 0100",
+                "email": "ada@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 1,
+                "email": "",
+                "specialty": "Diagnostics",
+                "name": "Dr. House"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/staff/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "staff": {
+                "role": "Nurse",
+                "name": "Nurse Chapel",
+                "id": 1,
+                "email": "chapel@example.com"
+              },
+              "appointment_ids": [],
+              "doctor_ids": [],
+              "patient_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "id": 1,
+                "reason": "Checkup",
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [
+                1
+              ],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/prescription/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "medication": "Amoxicillin",
+              "id": 1,
+              "instructions": "Twice daily",
+              "appointment_id": 1,
+              "dosage": "500mg"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "GET",
+            "path": "/patient/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Ada Lovelace",
+                "id": 1,
+                "birthDate": "1990-04-15",
+                "phone": "+1 555 0100",
+                "email": "ada@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": [
+                1
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              0
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "GET",
+            "path": "/appointment/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "id": 1,
+                "reason": "Checkup",
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [
+                1
+              ],
+              "prescription_ids": [
+                1
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "PUT",
+            "path": "/patient/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Ada Lovelace",
+                "id": 1,
+                "birthDate": "1990-04-15",
+                "phone": "+1 555 0199",
+                "email": "ada@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": [
+                1
+              ]
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 8,
+            "method": "GET",
+            "path": "/patient/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Ada Lovelace",
+                "id": 1,
+                "birthDate": "1990-04-15",
+                "phone": "+1 555 0199",
+                "email": "ada@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": [
+                1
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              0
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "clinic-crud-happy"
+      }
+    },
+    {
+      "scenario_id": "overlap-create-refused",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/patient/",
+            "json": {
+              "name": "Bob Stone",
+              "birthDate": "1980-01-01",
+              "phone": "+1 555 0101",
+              "email": "bob@example.com"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. Strange",
+              "specialty": "Surgery"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. Watson",
+              "specialty": "General"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Consult",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:15:00",
+              "durationMinutes": 30,
+              "reason": "Overlap attempt",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/count/",
+            "expected_status": 200,
+            "expected_fields": {
+              "count": 1
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:30:00",
+              "durationMinutes": 30,
+              "reason": "Back to back",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Other doctor",
+              "status": "SCHEDULED",
+              "doctor": "{{2.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/doctor/{{1.doctor.id}}/appointments_1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointments_1_count": 2
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/patient/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Bob Stone",
+                "id": 1,
+                "birthDate": "1980-01-01",
+                "phone": "+1 555 0101",
+                "email": "bob@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 1,
+                "email": "",
+                "specialty": "Surgery",
+                "name": "Dr. Strange"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 2,
+                "email": "",
+                "specialty": "General",
+                "name": "Dr. Watson"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "id": 1,
+                "reason": "Consult",
+                "doctor_id": 1,
+                "status": "SCHEDULED",
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Doctor Dr. Strange (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Dr. Strange (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Dr. Strange (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "GET",
+            "path": "/appointment/count/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "count": 1
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "id": 2,
+                "reason": "Back to back",
+                "doctor_id": 1,
+                "status": "SCHEDULED",
+                "startTime": "2025-06-02T09:30:00",
+                "durationMinutes": 30,
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "id": 3,
+                "reason": "Other doctor",
+                "doctor_id": 2,
+                "status": "SCHEDULED",
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 8,
+            "method": "GET",
+            "path": "/doctor/1/appointments_1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor_id": 1,
+              "appointments_1_count": 2,
+              "appointments_1": [
+                {
+                  "id": 1,
+                  "reason": "Consult",
+                  "doctor_id": 1,
+                  "status": "SCHEDULED",
+                  "startTime": "2025-06-02T09:00:00",
+                  "durationMinutes": 30,
+                  "patient_id": 1
+                },
+                {
+                  "id": 2,
+                  "reason": "Back to back",
+                  "doctor_id": 1,
+                  "status": "SCHEDULED",
+                  "startTime": "2025-06-02T09:30:00",
+                  "durationMinutes": 30,
+                  "patient_id": 1
+                }
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              3,
+              6
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "overlap-create-refused"
+      }
+    },
+    {
+      "scenario_id": "overlap-update-refused",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/patient/",
+            "json": {
+              "name": "Cara Diaz",
+              "birthDate": "1975-05-05",
+              "phone": "+1 555 0102",
+              "email": "cara@example.com"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. Who",
+              "specialty": "Time"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "A",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T10:00:00",
+              "durationMinutes": 30,
+              "reason": "B",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T09:15:00",
+              "durationMinutes": 30,
+              "reason": "B",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.startTime": "2025-06-02T10:00:00"
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{2.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 90,
+              "reason": "A",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{2.appointment.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.durationMinutes": 30
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{2.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "A unchanged",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.reason": "A unchanged"
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T10:00:00",
+              "durationMinutes": 30,
+              "reason": "B",
+              "status": "CANCELLED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.status": "CANCELLED"
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{2.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T10:00:00",
+              "durationMinutes": 30,
+              "reason": "A unchanged",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.startTime": "2025-06-02T10:00:00"
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/patient/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Cara Diaz",
+                "id": 1,
+                "birthDate": "1975-05-05",
+                "phone": "+1 555 0102",
+                "email": "cara@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 1,
+                "email": "",
+                "specialty": "Time",
+                "name": "Dr. Who"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "A",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "B",
+                "id": 2,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T10:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "PUT",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Doctor Dr. Who (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Dr. Who (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Dr. Who (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "GET",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "B",
+                "id": 2,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T10:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "PUT",
+            "path": "/appointment/1/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Doctor Dr. Who (id 1) already has appointment 2 starting at 2025-06-02 10:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 10:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Dr. Who (id 1) already has appointment 2 starting at 2025-06-02 10:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 10:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Dr. Who (id 1) already has appointment 2 starting at 2025-06-02 10:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 10:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "GET",
+            "path": "/appointment/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "A",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "reads_back": [
+              2
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 8,
+            "method": "PUT",
+            "path": "/appointment/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "A unchanged",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 9,
+            "method": "PUT",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "B",
+                "id": 2,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T10:00:00",
+                "durationMinutes": 30,
+                "status": "CANCELLED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 10,
+            "method": "PUT",
+            "path": "/appointment/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "A unchanged",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T10:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "overlap-update-refused"
+      }
+    },
+    {
+      "scenario_id": "cancelled-aside-and-restore",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/patient/",
+            "json": {
+              "name": "Dan Fox",
+              "birthDate": "1992-02-02",
+              "phone": "+1 555 0103",
+              "email": "dan@example.com"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. Grey",
+              "specialty": "Anatomy"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Active",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Cancelled slot",
+              "status": "CANCELLED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.status": "CANCELLED"
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Cancelled slot",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.status": "CANCELLED"
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Cancelled slot",
+              "status": "DONE",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.status": "CANCELLED"
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/patient/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Dan Fox",
+                "id": 1,
+                "birthDate": "1992-02-02",
+                "phone": "+1 555 0103",
+                "email": "dan@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 1,
+                "email": "",
+                "specialty": "Anatomy",
+                "name": "Dr. Grey"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "Active",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "Cancelled slot",
+                "id": 2,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "CANCELLED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "PUT",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Doctor Dr. Grey (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Dr. Grey (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Dr. Grey (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "GET",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "Cancelled slot",
+                "id": 2,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "CANCELLED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "PUT",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Doctor Dr. Grey (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Dr. Grey (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Dr. Grey (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "GET",
+            "path": "/appointment/2/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "Cancelled slot",
+                "id": 2,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "CANCELLED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "cancelled-aside-and-restore"
+      }
+    },
+    {
+      "scenario_id": "bulk-overlap-atomic",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/patient/",
+            "json": {
+              "name": "Eve Ray",
+              "birthDate": "1988-08-08",
+              "phone": "+1 555 0104",
+              "email": "eve@example.com"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. No",
+              "specialty": "Villainy"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/bulk/",
+            "json": [
+              {
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "reason": "First",
+                "status": "SCHEDULED",
+                "doctor": "{{1.doctor.id}}",
+                "patient": "{{0.patient.id}}"
+              },
+              {
+                "startTime": "2025-06-02T09:15:00",
+                "durationMinutes": 30,
+                "reason": "Overlaps first",
+                "status": "SCHEDULED",
+                "doctor": "{{1.doctor.id}}",
+                "patient": "{{0.patient.id}}"
+              }
+            ],
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/count/",
+            "expected_status": 200,
+            "expected_fields": {
+              "count": 0
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/bulk/",
+            "json": [
+              {
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "reason": "First",
+                "status": "SCHEDULED",
+                "doctor": "{{1.doctor.id}}",
+                "patient": "{{0.patient.id}}"
+              },
+              {
+                "startTime": "2025-06-02T09:30:00",
+                "durationMinutes": 30,
+                "reason": "Second",
+                "status": "DONE",
+                "doctor": "{{1.doctor.id}}",
+                "patient": "{{0.patient.id}}"
+              }
+            ],
+            "expected_status": 200,
+            "expected_fields": {
+              "created_count": 2
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/count/",
+            "expected_status": 200,
+            "expected_fields": {
+              "count": 2
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/patient/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Eve Ray",
+                "id": 1,
+                "birthDate": "1988-08-08",
+                "phone": "+1 555 0104",
+                "email": "eve@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 1,
+                "email": "",
+                "specialty": "Villainy",
+                "name": "Dr. No"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/appointment/bulk/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "HTTP Error",
+              "message": {
+                "message": "Bulk creation failed",
+                "errors": [
+                  {
+                    "index": 1,
+                    "error": "Doctor Dr. No (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+                  }
+                ]
+              },
+              "detail": {
+                "message": "Bulk creation failed",
+                "errors": [
+                  {
+                    "index": 1,
+                    "error": "Doctor Dr. No (id 1) already has appointment 1 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:15:00 to 2025-06-02 09:45:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+                  }
+                ]
+              }
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "GET",
+            "path": "/appointment/count/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "count": 0
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/appointment/bulk/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "created_count": 2,
+              "created_ids": [
+                1,
+                2
+              ],
+              "message": "Successfully created 2 Appointment entities"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "GET",
+            "path": "/appointment/count/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "count": 2
+            },
+            "truncated": false,
+            "reads_back": [],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "bulk-overlap-atomic"
+      }
+    },
+    {
+      "scenario_id": "doctor-reassign-overlap",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/patient/",
+            "json": {
+              "name": "Fay Kim",
+              "birthDate": "1999-09-09",
+              "phone": "+1 555 0105",
+              "email": "fay@example.com"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. One",
+              "specialty": "First"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/doctor/",
+            "json": {
+              "name": "Dr. Two",
+              "specialty": "Second"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "With One",
+              "status": "SCHEDULED",
+              "doctor": "{{1.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/appointment/",
+            "json": {
+              "startTime": "2025-06-02T09:00:00",
+              "durationMinutes": 30,
+              "reason": "With Two",
+              "status": "SCHEDULED",
+              "doctor": "{{2.doctor.id}}",
+              "patient": "{{0.patient.id}}"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/doctor/{{2.doctor.id}}/",
+            "json": {
+              "name": "Dr. Two",
+              "specialty": "Second",
+              "appointments_1": [
+                "{{3.appointment.id}}",
+                "{{4.appointment.id}}"
+              ]
+            },
+            "expected_status": 400
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointment.doctor_id": "{{1.doctor.id}}"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/doctor/{{2.doctor.id}}/appointments_1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "appointments_1_count": 1
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/patient/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "patient": {
+                "name": "Fay Kim",
+                "id": 1,
+                "birthDate": "1999-09-09",
+                "phone": "+1 555 0105",
+                "email": "fay@example.com"
+              },
+              "staff_ids": [],
+              "appointments_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 1,
+                "email": "",
+                "specialty": "First",
+                "name": "Dr. One"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/doctor/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor": {
+                "id": 2,
+                "email": "",
+                "specialty": "Second",
+                "name": "Dr. Two"
+              },
+              "staff_ids": [],
+              "appointments_1_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "With One",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "With Two",
+                "id": 2,
+                "doctor_id": 2,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "PUT",
+            "path": "/doctor/2/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Doctor Dr. Two (id 2) already has appointment 2 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Dr. Two (id 2) already has appointment 2 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Dr. Two (id 2) already has appointment 2 starting at 2025-06-02 09:00:00 (30 minutes), which overlaps the requested time 2025-06-02 09:00:00 to 2025-06-02 09:30:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "GET",
+            "path": "/appointment/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "appointment": {
+                "reason": "With One",
+                "id": 1,
+                "doctor_id": 1,
+                "startTime": "2025-06-02T09:00:00",
+                "durationMinutes": 30,
+                "status": "SCHEDULED",
+                "patient_id": 1
+              },
+              "staff_ids": [],
+              "prescription_ids": []
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "GET",
+            "path": "/doctor/2/appointments_1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "doctor_id": 2,
+              "appointments_1_count": 1,
+              "appointments_1": [
+                {
+                  "reason": "With Two",
+                  "id": 2,
+                  "doctor_id": 2,
+                  "startTime": "2025-06-02T09:00:00",
+                  "durationMinutes": 30,
+                  "status": "SCHEDULED",
+                  "patient_id": 1
+                }
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              4
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "doctor-reassign-overlap"
+      }
+    },
+    {
       "scenario_id": "clinic-crud-happy-path",
       "scenario": {
         "requests": [
           {
-            "expected_fields": {
-              "staff.name": "Alice Admin",
-              "staff.role": "receptionist"
-            },
+            "method": "POST",
+            "path": "/staff/",
             "json": {
               "email": "alice@clinic.test",
               "name": "Alice Admin",
               "role": "receptionist"
             },
-            "method": "POST",
-            "path": "/staff/"
+            "expected_fields": {
+              "staff.name": "Alice Admin",
+              "staff.role": "receptionist"
+            }
           },
           {
-            "expected_fields": {
-              "patient.birthDate": "1985-04-12",
-              "patient.email": "bob@clinic.test",
-              "patient.name": "Bob Patient"
-            },
+            "method": "POST",
+            "path": "/patient/",
             "json": {
               "birthDate": "1985-04-12",
               "email": "bob@clinic.test",
               "name": "Bob Patient"
             },
-            "method": "POST",
-            "path": "/patient/"
+            "expected_fields": {
+              "patient.birthDate": "1985-04-12",
+              "patient.email": "bob@clinic.test",
+              "patient.name": "Bob Patient"
+            }
           },
           {
-            "expected_fields": {
-              "doctor.name": "Dana Doctor",
-              "doctor.specialty": "cardiology"
-            },
+            "method": "POST",
+            "path": "/doctor/",
             "json": {
-              "name": "Dana Doctor",
+              "name": "Dr. Carol",
               "specialty": "cardiology"
             },
-            "method": "POST",
-            "path": "/doctor/"
-          },
-          {
             "expected_fields": {
-              "appointment.doctor_id": "{{2.doctor.id}}",
-              "appointment.durationMinutes": 30,
-              "appointment.patient_id": "{{1.patient.id}}",
-              "appointment.status": "SCHEDULED"
-            },
-            "json": {
-              "doctor": "{{2.doctor.id}}",
-              "durationMinutes": 30,
-              "patient": "{{1.patient.id}}",
-              "reason": "Chest pain check",
-              "startTime": "2025-07-01T09:30:00",
-              "status": "SCHEDULED"
-            },
-            "method": "POST",
-            "path": "/appointment/"
-          },
-          {
-            "expected_fields": {
-              "appointment.reason": "Chest pain check",
-              "appointment.startTime": "2025-07-01T09:30:00",
-              "appointment.status": "SCHEDULED"
-            },
-            "method": "GET",
-            "path": "/appointment/{{3.appointment.id}}/"
-          },
-          {
-            "expected_fields": {
-              "appointment_id": "{{3.appointment.id}}",
-              "medication": "Aspirin"
-            },
-            "json": {
-              "appointment": "{{3.appointment.id}}",
-              "dosage": "100mg",
-              "instructions": "Once daily",
-              "medication": "Aspirin"
-            },
-            "method": "POST",
-            "path": "/prescription/"
-          },
-          {
-            "expected_fields": {
-              "appointments_1_ids.0": "{{3.appointment.id}}",
-              "doctor.name": "Dana Doctor",
+              "doctor.name": "Dr. Carol",
               "doctor.specialty": "cardiology"
-            },
-            "method": "GET",
-            "path": "/doctor/{{2.doctor.id}}/"
+            }
           },
           {
-            "expected_fields": {
-              "appointments_ids.0": "{{3.appointment.id}}",
-              "patient.name": "Bob Patient"
-            },
-            "method": "GET",
-            "path": "/patient/{{1.patient.id}}/"
-          },
-          {
-            "expected_fields": {
-              "appointment.durationMinutes": 45,
-              "appointment.status": "DONE"
-            },
+            "method": "POST",
+            "path": "/appointment/",
             "json": {
+              "startTime": "2025-07-01T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Consultation",
+              "status": "SCHEDULED",
               "doctor": "{{2.doctor.id}}",
-              "durationMinutes": 45,
               "patient": "{{1.patient.id}}",
-              "reason": "Chest pain check",
-              "startTime": "2025-07-01T09:30:00",
-              "status": "DONE"
+              "managedByStaff": [
+                "{{0.staff.id}}"
+              ]
             },
-            "method": "PUT",
-            "path": "/appointment/{{3.appointment.id}}/"
+            "expected_fields": {
+              "appointment.startTime": "2025-07-01T09:00:00",
+              "appointment.durationMinutes": 30,
+              "appointment.reason": "Consultation",
+              "appointment.status": "SCHEDULED",
+              "appointment.doctor_id": "{{2.doctor.id}}",
+              "appointment.patient_id": "{{1.patient.id}}"
+            }
           },
           {
-            "expected_fields": {
-              "appointment.status": "DONE"
-            },
-            "method": "GET",
-            "path": "/appointment/{{3.appointment.id}}/"
-          },
-          {
-            "expected_fields": {
-              "doctor.specialty": "neurology"
-            },
+            "method": "POST",
+            "path": "/prescription/",
             "json": {
-              "name": "Dana Doctor",
-              "specialty": "neurology"
+              "medication": "Ibuprofen",
+              "dosage": "200mg",
+              "instructions": "After meals",
+              "appointment": "{{3.appointment.id}}"
             },
-            "method": "PUT",
-            "path": "/doctor/{{2.doctor.id}}/"
+            "expected_fields": {
+              "medication": "Ibuprofen",
+              "appointment_id": "{{3.appointment.id}}"
+            }
           },
           {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
             "expected_fields": {
-              "patient.name": "Bob Patient Jr"
-            },
+              "appointment.reason": "Consultation",
+              "prescription_ids": [
+                "{{4.id}}"
+              ]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/patient/{{1.patient.id}}/",
             "json": {
               "birthDate": "1985-04-12",
-              "email": "bob@clinic.test",
-              "name": "Bob Patient Jr"
+              "email": "bob.new@clinic.test",
+              "name": "Bob Patient",
+              "phone": "+1 555 0123"
             },
-            "method": "PUT",
-            "path": "/patient/{{1.patient.id}}/"
+            "expected_fields": {
+              "patient.email": "bob.new@clinic.test",
+              "patient.phone": "+1 555 0123"
+            }
           },
           {
-            "expected_status": 200,
             "method": "GET",
-            "path": "/doctor/search/"
+            "path": "/patient/{{1.patient.id}}/",
+            "expected_fields": {
+              "patient.name": "Bob Patient",
+              "patient.phone": "+1 555 0123",
+              "appointments_ids": [
+                "{{3.appointment.id}}"
+              ]
+            }
+          },
+          {
+            "method": "PUT",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "json": {
+              "startTime": "2025-07-01T09:00:00",
+              "durationMinutes": 30,
+              "reason": "Consultation",
+              "status": "DONE",
+              "doctor": "{{2.doctor.id}}",
+              "patient": "{{1.patient.id}}"
+            },
+            "expected_fields": {
+              "appointment.status": "DONE"
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/appointment/{{3.appointment.id}}/",
+            "expected_fields": {
+              "appointment.status": "DONE"
+            }
           }
         ],
         "backend": null
       },
-      "correction_history": [
-        {
-          "reason": "Staff and Patient POST/PUT responses are wrapped under staff/patient keys; my assertion paths used bare field names. Fixing assertion paths only; all requests already returned 200.",
-          "previous_status": "failed"
-        }
-      ],
+      "correction_history": [],
       "report": {
         "status": "passed",
         "boot": "ok",
@@ -654,8 +2503,8 @@
               "staff": {
                 "name": "Alice Admin",
                 "role": "receptionist",
-                "id": 1,
-                "email": "alice@clinic.test"
+                "email": "alice@clinic.test",
+                "id": 1
               },
               "appointment_ids": [],
               "doctor_ids": [],
@@ -672,9 +2521,10 @@
             "status": 200,
             "json": {
               "patient": {
-                "birthDate": "1985-04-12",
                 "name": "Bob Patient",
                 "id": 1,
+                "birthDate": "1985-04-12",
+                "phone": "",
                 "email": "bob@clinic.test"
               },
               "staff_ids": [],
@@ -691,10 +2541,10 @@
             "status": 200,
             "json": {
               "doctor": {
-                "email": "",
                 "id": 1,
+                "email": "",
                 "specialty": "cardiology",
-                "name": "Dana Doctor"
+                "name": "Dr. Carol"
               },
               "staff_ids": [],
               "appointments_1_ids": []
@@ -710,15 +2560,17 @@
             "status": 200,
             "json": {
               "appointment": {
-                "reason": "Chest pain check",
                 "id": 1,
+                "reason": "Consultation",
                 "doctor_id": 1,
-                "startTime": "2025-07-01T09:30:00",
-                "durationMinutes": 30,
                 "status": "SCHEDULED",
+                "startTime": "2025-07-01T09:00:00",
+                "durationMinutes": 30,
                 "patient_id": 1
               },
-              "staff_ids": [],
+              "staff_ids": [
+                1
+              ],
               "prescription_ids": []
             },
             "truncated": false,
@@ -726,22 +2578,42 @@
           },
           {
             "index": 4,
+            "method": "POST",
+            "path": "/prescription/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "medication": "Ibuprofen",
+              "id": 1,
+              "instructions": "After meals",
+              "dosage": "200mg",
+              "appointment_id": 1
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
             "method": "GET",
             "path": "/appointment/1/",
             "failures": [],
             "status": 200,
             "json": {
               "appointment": {
-                "reason": "Chest pain check",
                 "id": 1,
+                "reason": "Consultation",
                 "doctor_id": 1,
-                "startTime": "2025-07-01T09:30:00",
-                "durationMinutes": 30,
                 "status": "SCHEDULED",
+                "startTime": "2025-07-01T09:00:00",
+                "durationMinutes": 30,
                 "patient_id": 1
               },
-              "staff_ids": [],
-              "prescription_ids": []
+              "staff_ids": [
+                1
+              ],
+              "prescription_ids": [
+                1
+              ]
             },
             "truncated": false,
             "reads_back": [
@@ -750,43 +2622,25 @@
             "failure_count": 0
           },
           {
-            "index": 5,
-            "method": "POST",
-            "path": "/prescription/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "medication": "Aspirin",
-              "id": 1,
-              "instructions": "Once daily",
-              "appointment_id": 1,
-              "dosage": "100mg"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
             "index": 6,
-            "method": "GET",
-            "path": "/doctor/1/",
+            "method": "PUT",
+            "path": "/patient/1/",
             "failures": [],
             "status": 200,
             "json": {
-              "doctor": {
-                "email": "",
+              "patient": {
+                "name": "Bob Patient",
                 "id": 1,
-                "specialty": "cardiology",
-                "name": "Dana Doctor"
+                "birthDate": "1985-04-12",
+                "phone": "+1 555 0123",
+                "email": "bob.new@clinic.test"
               },
               "staff_ids": [],
-              "appointments_1_ids": [
+              "appointments_ids": [
                 1
               ]
             },
             "truncated": false,
-            "reads_back": [
-              2
-            ],
             "failure_count": 0
           },
           {
@@ -797,10 +2651,11 @@
             "status": 200,
             "json": {
               "patient": {
-                "birthDate": "1985-04-12",
                 "name": "Bob Patient",
                 "id": 1,
-                "email": "bob@clinic.test"
+                "birthDate": "1985-04-12",
+                "phone": "+1 555 0123",
+                "email": "bob.new@clinic.test"
               },
               "staff_ids": [],
               "appointments_ids": [
@@ -821,15 +2676,17 @@
             "status": 200,
             "json": {
               "appointment": {
-                "reason": "Chest pain check",
                 "id": 1,
+                "reason": "Consultation",
                 "doctor_id": 1,
-                "startTime": "2025-07-01T09:30:00",
-                "durationMinutes": 45,
                 "status": "DONE",
+                "startTime": "2025-07-01T09:00:00",
+                "durationMinutes": 30,
                 "patient_id": 1
               },
-              "staff_ids": [],
+              "staff_ids": [
+                1
+              ],
               "prescription_ids": [
                 1
               ]
@@ -845,15 +2702,17 @@
             "status": 200,
             "json": {
               "appointment": {
-                "reason": "Chest pain check",
                 "id": 1,
+                "reason": "Consultation",
                 "doctor_id": 1,
-                "startTime": "2025-07-01T09:30:00",
-                "durationMinutes": 45,
                 "status": "DONE",
+                "startTime": "2025-07-01T09:00:00",
+                "durationMinutes": 30,
                 "patient_id": 1
               },
-              "staff_ids": [],
+              "staff_ids": [
+                1
+              ],
               "prescription_ids": [
                 1
               ]
@@ -863,77 +2722,11 @@
               3
             ],
             "failure_count": 0
-          },
-          {
-            "index": 10,
-            "method": "PUT",
-            "path": "/doctor/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "doctor": {
-                "email": "",
-                "id": 1,
-                "specialty": "neurology",
-                "name": "Dana Doctor"
-              },
-              "staff_ids": [],
-              "appointments_1_ids": [
-                1
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 11,
-            "method": "PUT",
-            "path": "/patient/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "patient": {
-                "birthDate": "1985-04-12",
-                "name": "Bob Patient Jr",
-                "id": 1,
-                "email": "bob@clinic.test"
-              },
-              "staff_ids": [],
-              "appointments_ids": [
-                1
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 12,
-            "method": "GET",
-            "path": "/doctor/search/",
-            "failures": [],
-            "status": 200,
-            "json": [
-              {
-                "email": "",
-                "id": 1,
-                "specialty": "neurology",
-                "name": "Dana Doctor"
-              }
-            ],
-            "truncated": false,
-            "reads_back": [
-              2
-            ],
-            "failure_count": 0
           }
         ],
         "assertion_failures": [],
         "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
         "backend": "web_app/backend",
-        "correction": {
-          "reason": "Staff and Patient POST/PUT responses are wrapped under staff/patient keys; my assertion paths used bare field names. Fixing assertion paths only; all requests already returned 200.",
-          "previous_status": "failed"
-        },
         "scenario_id": "clinic-crud-happy-path"
       }
     },
@@ -942,138 +2735,125 @@
       "scenario": {
         "requests": [
           {
-            "method": "POST",
-            "path": "/patient/",
-            "json": {
-              "name": "Neg Patient",
-              "email": "neg@clinic.test",
-              "birthDate": "1990-01-01"
-            },
             "expected_fields": {
               "patient.name": "Neg Patient"
-            }
+            },
+            "json": {
+              "birthDate": "1990-01-01",
+              "email": "neg@clinic.test",
+              "name": "Neg Patient"
+            },
+            "method": "POST",
+            "path": "/patient/"
           },
           {
-            "method": "POST",
-            "path": "/doctor/",
+            "expected_fields": {
+              "doctor.name": "Neg Doctor"
+            },
             "json": {
               "name": "Neg Doctor",
               "specialty": "dermatology"
             },
-            "expected_fields": {
-              "doctor.name": "Neg Doctor"
-            }
+            "method": "POST",
+            "path": "/doctor/"
           },
           {
-            "method": "POST",
-            "path": "/appointment/",
+            "expected_status": 422,
             "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "PENDING",
               "doctor": "{{1.doctor.id}}",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "SCHEDULED",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "SCHEDULED",
-              "doctor": "{{1.doctor.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
               "durationMinutes": 0,
-              "reason": "Follow-up",
-              "status": "SCHEDULED",
-              "doctor": "{{1.doctor.id}}",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
+              "patient": "{{0.patient.id}}",
+              "reason": "Bad duration",
               "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "CANCELLED",
-              "doctor": "{{1.doctor.id}}",
-              "patient": "{{0.patient.id}}"
+              "status": "SCHEDULED"
             },
+            "method": "POST",
+            "path": "/appointment/"
+          },
+          {
+            "expected_status": 422,
+            "json": {
+              "doctor": "{{1.doctor.id}}",
+              "durationMinutes": 30,
+              "patient": "{{0.patient.id}}",
+              "reason": "Bad status",
+              "startTime": "2025-08-01T10:00:00",
+              "status": "PENDING"
+            },
+            "method": "POST",
+            "path": "/appointment/"
+          },
+          {
+            "expected_status": 422,
+            "json": {
+              "doctor": "{{1.doctor.id}}",
+              "durationMinutes": 30,
+              "patient": "{{0.patient.id}}",
+              "reason": "   ",
+              "startTime": "2025-08-01T10:00:00",
+              "status": "SCHEDULED"
+            },
+            "method": "POST",
+            "path": "/appointment/"
+          },
+          {
+            "expected_status": 400,
+            "json": {
+              "doctor": "{{1.doctor.id}}",
+              "durationMinutes": 30,
+              "patient": 99999,
+              "reason": "Missing patient",
+              "startTime": "2025-08-01T10:00:00",
+              "status": "SCHEDULED"
+            },
+            "method": "POST",
+            "path": "/appointment/"
+          },
+          {
             "expected_fields": {
-              "appointment.status": "CANCELLED"
-            }
+              "appointment.status": "SCHEDULED"
+            },
+            "json": {
+              "doctor": "{{1.doctor.id}}",
+              "durationMinutes": 60,
+              "patient": "{{0.patient.id}}",
+              "reason": "Baseline visit",
+              "startTime": "2025-08-01T10:00:00",
+              "status": "SCHEDULED"
+            },
+            "method": "POST",
+            "path": "/appointment/"
           },
           {
-            "method": "DELETE",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_status": 409
+            "expected_status": 400,
+            "json": {
+              "doctor": "{{1.doctor.id}}",
+              "durationMinutes": 30,
+              "patient": "{{0.patient.id}}",
+              "reason": "Overlapping visit",
+              "startTime": "2025-08-01T10:30:00",
+              "status": "SCHEDULED"
+            },
+            "method": "POST",
+            "path": "/appointment/"
           },
           {
-            "method": "DELETE",
-            "path": "/patient/{{0.patient.id}}/",
-            "expected_status": 409
-          },
-          {
-            "method": "GET",
-            "path": "/doctor/{{1.doctor.id}}/",
             "expected_fields": {
-              "doctor.specialty": "dermatology",
-              "appointments_1_ids.0": "{{6.appointment.id}}"
-            }
-          },
-          {
+              "count": 1
+            },
             "method": "GET",
-            "path": "/patient/{{0.patient.id}}/",
-            "expected_fields": {
-              "patient.name": "Neg Patient",
-              "appointments_ids.0": "{{6.appointment.id}}"
-            }
+            "path": "/appointment/count/"
           },
           {
-            "method": "DELETE",
-            "path": "/appointment/{{6.appointment.id}}/",
-            "expected_status": 200
-          },
-          {
-            "method": "DELETE",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_status": 200
-          },
-          {
-            "method": "DELETE",
-            "path": "/patient/{{0.patient.id}}/",
-            "expected_status": 200
-          },
-          {
-            "method": "GET",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_status": 404
+            "expected_status": 422,
+            "json": {
+              "birthDate": "1990-01-01",
+              "email": "blank@clinic.test",
+              "name": "Blank Phone",
+              "phone": "   "
+            },
+            "method": "POST",
+            "path": "/patient/"
           }
         ],
         "backend": null
@@ -1091,9 +2871,10 @@
             "status": 200,
             "json": {
               "patient": {
-                "birthDate": "1990-01-01",
                 "name": "Neg Patient",
                 "id": 1,
+                "birthDate": "1990-01-01",
+                "phone": "",
                 "email": "neg@clinic.test"
               },
               "staff_ids": [],
@@ -1111,8 +2892,8 @@
             "json": {
               "doctor": {
                 "id": 1,
-                "specialty": "dermatology",
                 "email": "",
+                "specialty": "dermatology",
                 "name": "Neg Doctor"
               },
               "staff_ids": [],
@@ -1123,87 +2904,6 @@
           },
           {
             "index": 2,
-            "method": "POST",
-            "path": "/appointment/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "status"
-                  ],
-                  "msg": "Input should be 'SCHEDULED', 'DONE' or 'CANCELLED'",
-                  "input": "PENDING",
-                  "ctx": {
-                    "expected": "'SCHEDULED', 'DONE' or 'CANCELLED'"
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 3,
-            "method": "POST",
-            "path": "/appointment/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "missing",
-                  "loc": [
-                    "body",
-                    "doctor"
-                  ],
-                  "msg": "Field required",
-                  "input": {
-                    "startTime": "2025-08-01T10:00:00",
-                    "durationMinutes": 20,
-                    "reason": "Follow-up",
-                    "status": "SCHEDULED",
-                    "patient": 1
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 4,
-            "method": "POST",
-            "path": "/appointment/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "missing",
-                  "loc": [
-                    "body",
-                    "patient"
-                  ],
-                  "msg": "Field required",
-                  "input": {
-                    "startTime": "2025-08-01T10:00:00",
-                    "durationMinutes": 20,
-                    "reason": "Follow-up",
-                    "status": "SCHEDULED",
-                    "doctor": 1
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 5,
             "method": "POST",
             "path": "/appointment/",
             "failures": [],
@@ -1228,6 +2928,70 @@
             "failure_count": 0
           },
           {
+            "index": 3,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 422,
+            "json": {
+              "detail": [
+                {
+                  "type": "enum",
+                  "loc": [
+                    "body",
+                    "status"
+                  ],
+                  "msg": "Input should be 'SCHEDULED', 'DONE' or 'CANCELLED'",
+                  "input": "PENDING",
+                  "ctx": {
+                    "expected": "'SCHEDULED', 'DONE' or 'CANCELLED'"
+                  }
+                }
+              ]
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 422,
+            "json": {
+              "detail": [
+                {
+                  "type": "value_error",
+                  "loc": [
+                    "body",
+                    "reason"
+                  ],
+                  "msg": "Value error, must not be empty",
+                  "input": "   ",
+                  "ctx": {
+                    "error": {}
+                  }
+                }
+              ]
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "POST",
+            "path": "/appointment/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Patient not found",
+              "message": "Patient not found",
+              "detail": "Patient not found"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
             "index": 6,
             "method": "POST",
             "path": "/appointment/",
@@ -1235,12 +2999,12 @@
             "status": 200,
             "json": {
               "appointment": {
-                "reason": "Follow-up",
                 "id": 1,
+                "reason": "Baseline visit",
                 "doctor_id": 1,
+                "status": "SCHEDULED",
                 "startTime": "2025-08-01T10:00:00",
-                "durationMinutes": 20,
-                "status": "CANCELLED",
+                "durationMinutes": 60,
                 "patient_id": 1
               },
               "staff_ids": [],
@@ -1251,141 +3015,54 @@
           },
           {
             "index": 7,
-            "method": "DELETE",
-            "path": "/doctor/1/",
+            "method": "POST",
+            "path": "/appointment/",
             "failures": [],
-            "status": 409,
+            "status": 400,
             "json": {
-              "error": "Cannot delete Doctor 1: Appointment 1 requires at least 1 doctor",
-              "message": "Cannot delete Doctor 1: Appointment 1 requires at least 1 doctor",
-              "detail": "Cannot delete Doctor 1: Appointment 1 requires at least 1 doctor"
+              "error": "Doctor Neg Doctor (id 1) already has appointment 1 starting at 2025-08-01 10:00:00 (60 minutes), which overlaps the requested time 2025-08-01 10:30:00 to 2025-08-01 11:00:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "message": "Doctor Neg Doctor (id 1) already has appointment 1 starting at 2025-08-01 10:00:00 (60 minutes), which overlaps the requested time 2025-08-01 10:30:00 to 2025-08-01 11:00:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment.",
+              "detail": "Doctor Neg Doctor (id 1) already has appointment 1 starting at 2025-08-01 10:00:00 (60 minutes), which overlaps the requested time 2025-08-01 10:30:00 to 2025-08-01 11:00:00. A doctor cannot have two overlapping appointments (cancelled ones aside). Choose another time or doctor, or cancel the conflicting appointment."
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 8,
-            "method": "DELETE",
-            "path": "/patient/1/",
+            "method": "GET",
+            "path": "/appointment/count/",
             "failures": [],
-            "status": 409,
+            "status": 200,
             "json": {
-              "error": "Cannot delete Patient 1: Appointment 1 requires at least 1 patient",
-              "message": "Cannot delete Patient 1: Appointment 1 requires at least 1 patient",
-              "detail": "Cannot delete Patient 1: Appointment 1 requires at least 1 patient"
+              "count": 1
             },
             "truncated": false,
+            "reads_back": [],
             "failure_count": 0
           },
           {
             "index": 9,
-            "method": "GET",
-            "path": "/doctor/1/",
+            "method": "POST",
+            "path": "/patient/",
             "failures": [],
-            "status": 200,
+            "status": 422,
             "json": {
-              "doctor": {
-                "id": 1,
-                "specialty": "dermatology",
-                "email": "",
-                "name": "Neg Doctor"
-              },
-              "staff_ids": [],
-              "appointments_1_ids": [
-                1
+              "detail": [
+                {
+                  "type": "value_error",
+                  "loc": [
+                    "body",
+                    "phone"
+                  ],
+                  "msg": "Value error, must not be empty",
+                  "input": "   ",
+                  "ctx": {
+                    "error": {}
+                  }
+                }
               ]
             },
             "truncated": false,
-            "reads_back": [
-              1
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 10,
-            "method": "GET",
-            "path": "/patient/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "patient": {
-                "birthDate": "1990-01-01",
-                "name": "Neg Patient",
-                "id": 1,
-                "email": "neg@clinic.test"
-              },
-              "staff_ids": [],
-              "appointments_ids": [
-                1
-              ]
-            },
-            "truncated": false,
-            "reads_back": [
-              0
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 11,
-            "method": "DELETE",
-            "path": "/appointment/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "id": 1,
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "CANCELLED",
-              "doctor_id": 1,
-              "patient_id": 1
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 12,
-            "method": "DELETE",
-            "path": "/doctor/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "id": 1,
-              "specialty": "dermatology",
-              "name": "Neg Doctor",
-              "email": ""
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 13,
-            "method": "DELETE",
-            "path": "/patient/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "id": 1,
-              "birthDate": "1990-01-01",
-              "name": "Neg Patient",
-              "email": "neg@clinic.test"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 14,
-            "method": "GET",
-            "path": "/doctor/1/",
-            "failures": [],
-            "status": 404,
-            "json": {
-              "error": "Doctor not found",
-              "message": "Doctor not found",
-              "detail": "Doctor not found"
-            },
-            "truncated": false,
-            "reads_back": [],
             "failure_count": 0
           }
         ],
@@ -1400,13 +3077,13 @@
   "model_conversion_issues": [],
   "model_assembly_issues": [],
   "usage": {
-    "api_calls": 19,
-    "input_tokens": 183669,
-    "output_tokens": 12061,
+    "api_calls": 31,
+    "input_tokens": 290864,
+    "output_tokens": 35658,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 366662,
-    "total_tokens": 562392,
-    "estimated_cost_usd": 0.3573,
+    "cache_read_tokens": 834235,
+    "total_tokens": 1160757,
+    "estimated_cost_usd": 0.6593,
     "billed_to_user": false,
     "model": "free/Qwen/Qwen4-Max",
     "pricing": {
@@ -1425,16 +3102,8 @@
   },
   "validation_issues": [
     {
-      "severity": "blocker",
-      "message": "regression: api scenario clinic-crud-happy passed on the previous version and fails now: {\"assertion_failures\": [{\"index\": 0, \"message\": \"JSON path 'patient.phone' was not present; the top-level keys are 'patient', 'staff_ids', 'appointments_ids'\"}, {\"index\": 7, \"message\": \"JSON path 'patient.phone' was not present; the top-level keys are 'patient', 'staff_ids', 'appointments_ids'\"}], \"request_errors\": []}. Its requests: [{\"method\": \"POST\", \"path\": \"/patient/\", \"json\": {\"name\": \"Ada Lovelace\", \"birthDate\": \"1990-04-15\", \"phone\": \"+1 555 0100\", \"email\": \"ada@example.com\"}, \"expected_status\": 200, \"expected_fields\": {\"patient.name\": \"Ada Lovelace\", \"patient.birthDate\": \"1990-04-15\", \"patient.phone\": \"+1 555 0100\", \"patient.email\": \"ada@example.com\"}}, {\"method\": \"POST\", \"path\": \"/doctor/\", \"json\": {\"name\": \"Dr. Hous. Restore that behaviour; if this run's request changed it, run the corrected workflow with test_api under scenario_id 'clinic-crud-happy', which replaces this one."
-    },
-    {
       "severity": "warning",
       "message": "screen warning: [web_app/frontend] created a Staff through the API (POST /staff/) and the API lists it, but its text (p1-staff-name, p1-staff-role (+1 more)) was not found in the page text or form fields of any of the 6 opened screen(s); no opened screen loads GET /staff/"
-    },
-    {
-      "severity": "blocker",
-      "message": "requirement partial: R1 \u2014 Staff can manage patients with name, birth date, phone and email \u2014 counterexample: POST /patient/: phone is not part of the schema or model; no phone value can be stored or returned for a patient (Judged again with web_app/backend/routers/staff.py, web_app/backend/pydantic_classes.py, web_app/backend/routers/patient.py, web_app/backend/sql_alchemy.py, web_app/backend/main_api.py, web_app/frontend/src/App.tsx shown: Patient CRUD routes exist and persist name, email and birthDate (create_patient/update_patient set these attributes; Person/Patient columns cover name, email, birthDate). However, no phone attribute exists anywhere in the shown model code: PersonCreate defines only email and name, PatientCreate adds only birthDate, and the Person/Patient SQLAlchemy models have no phone column. The patient router never reads or stores a phone value, so the explicitly required phone attribute cannot be managed. It was implemented when the previous run ended.); inspect and complete the missing behaviour"
     }
   ],
   "acceptance_matrix": {
@@ -1490,6 +3159,12 @@
       "seeded": true
     },
     {
+      "path": ".agent-trace/fca4dbe596f5213190210d0056f12746.json",
+      "size": 69866,
+      "source": "llm",
+      "seeded": true
+    },
+    {
       "path": ".agent-trace/fcbc2e6d37f31bf66ae54c43f6c60deb.json",
       "size": 68751,
       "source": "llm",
@@ -1497,7 +3172,7 @@
     },
     {
       "path": ".agent-trace/index.json",
-      "size": 343,
+      "size": 513,
       "source": "llm",
       "seeded": true
     },
@@ -1540,14 +3215,21 @@
       "source": "generator"
     },
     {
+      "path": "web_app/backend/appointment_rules.py",
+      "size": 4517,
+      "source": "llm",
+      "llm_modified": true
+    },
+    {
       "path": "web_app/backend/bal_stdlib.py",
       "size": 4728,
       "source": "generator"
     },
     {
       "path": "web_app/backend/database.py",
-      "size": 3351,
-      "source": "generator"
+      "size": 3908,
+      "source": "generator",
+      "llm_modified": true
     },
     {
       "path": "web_app/backend/main_api.py",
@@ -1556,7 +3238,7 @@
     },
     {
       "path": "web_app/backend/pydantic_classes.py",
-      "size": 3477,
+      "size": 4057,
       "source": "generator",
       "llm_modified": true
     },
@@ -1572,20 +3254,21 @@
     },
     {
       "path": "web_app/backend/routers/appointment.py",
-      "size": 24183,
+      "size": 25582,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/backend/routers/doctor.py",
-      "size": 19782,
+      "size": 20572,
       "source": "generator",
       "llm_modified": true
     },
     {
       "path": "web_app/backend/routers/patient.py",
-      "size": 19752,
-      "source": "generator"
+      "size": 19894,
+      "source": "generator",
+      "llm_modified": true
     },
     {
       "path": "web_app/backend/routers/person.py",
@@ -1604,8 +3287,9 @@
     },
     {
       "path": "web_app/backend/sql_alchemy.py",
-      "size": 8088,
-      "source": "generator"
+      "size": 8175,
+      "source": "generator",
+      "llm_modified": true
     },
     {
       "path": "web_app/docker-compose.yml",
@@ -1829,7 +3513,7 @@
     },
     {
       "path": "web_app/frontend/src/pages/Patients.tsx",
-      "size": 10020,
+      "size": 10568,
       "source": "generator",
       "llm_modified": true
     },
@@ -1856,11 +3540,11 @@
     }
   ],
   "output_summary": {
-    "total_files": 71,
+    "total_files": 73,
     "from_generator": 63,
-    "from_llm": 8,
-    "generator_files_edited_by_llm": 8,
-    "total_bytes": 776488
+    "from_llm": 10,
+    "generator_files_edited_by_llm": 11,
+    "total_bytes": 855144
   },
   "tool_calls": [
     {
@@ -1876,36 +3560,16 @@
       "turn": 1,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/doctor.py"
+        "path": "web_app/backend/routers/appointment.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 1,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "phone",
-        "path": "web_app/frontend/src",
-        "context_lines": 2
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 2,
       "tool": "read_file",
       "input": {
         "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 2,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Patients.tsx"
       },
       "success": true,
       "status": "ok"
@@ -1923,7 +3587,7 @@
       "turn": 2,
       "tool": "read_file",
       "input": {
-        "path": "web_app/frontend/src/pages/Doctors.tsx"
+        "path": "web_app/backend/routers/patient.py"
       },
       "success": true,
       "status": "ok"
@@ -1932,7 +3596,25 @@
       "turn": 2,
       "tool": "read_file",
       "input": {
-        "path": "web_app/frontend/src/App.tsx"
+        "path": "web_app/frontend/src/pages/Patients.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 2,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/api/generated/types.ts"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/database.py"
       },
       "success": true,
       "status": "ok"
@@ -1941,609 +3623,35 @@
       "turn": 3,
       "tool": "search_in_files",
       "input": {
-        "pattern": "phone",
-        "path": "web_app/backend",
-        "file_glob": "*.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 3,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/Patients.tsx",
-        "edits": [
-          {
-            "old_text": "                  {\n                    \"label\": \"Phone\",\n                    \"column_type\": \"field\",\n                    \"field\": \"phone\",\n                    \"type\": \"str\",\n                    \"required\": true\n                  },\n",
-            "new_text": ""
-          },
-          {
-            "old_text": "                  {\n                    \"column_type\": \"field\",\n                    \"field\": \"phone\",\n                    \"label\": \"phone\",\n                    \"type\": \"str\",\n                    \"required\": true,\n                    \"defaultValue\": null,\n                    \"nullable\": false\n                  },\n",
-            "new_text": ""
-          }
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 3,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/doctor.py",
-        "edits": [
-          {
-            "old_text": "    name: str = None,\n    phone: str = None,\n    specialty: str = None,",
-            "new_text": "    name: str = None,\n    specialty: str = None,"
-          },
-          {
-            "old_text": "    if phone is not None:\n        query = query.filter(Doctor.phone.ilike(f\"%{phone}%\"))\n",
-            "new_text": ""
-          },
-          {
-            "old_text": "        email=doctor_data.email or \"\",        name=doctor_data.name,        phone=doctor_data.phone or \"\",        specialty=doctor_data.specialty        )",
-            "new_text": "        email=doctor_data.email or \"\",        name=doctor_data.name,        specialty=doctor_data.specialty        )"
-          },
-          {
-            "old_text": "                email=item_data.email or \"\",                name=item_data.name,                phone=item_data.phone or \"\",                specialty=item_data.specialty            )",
-            "new_text": "                email=item_data.email or \"\",                name=item_data.name,                specialty=item_data.specialty            )"
-          },
-          {
-            "old_text": "    setattr(db_doctor, 'name', doctor_data.name)\n    setattr(db_doctor, 'phone', doctor_data.phone or \"\")\n",
-            "new_text": "    setattr(db_doctor, 'name', doctor_data.name)\n"
-          }
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 3,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/pydantic_classes.py",
-        "edits": [
-          {
-            "old_text": "        if v is None:  # optional on subclasses (e.g. Doctor's email/phone)",
-            "new_text": "        if v is None:  # optional on subclasses (e.g. Doctor's email)"
-          },
-          {
-            "old_text": "    # The specification scopes doctor management to name + specialty; the\n    # inherited Person email/phone stay optional contact extras.\n    email: Optional[str] = None\n    phone: Optional[str] = None\n",
-            "new_text": "    # The specification scopes doctor management to name + specialty; the\n    # inherited Person email stays an optional contact extra.\n    email: Optional[str] = None\n"
-          }
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 4,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py up",
-        "timeout": 180
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 4,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "clinic-crud-happy-path",
-        "requests": [
-          {
-            "method": "POST",
-            "path": "/staff/",
-            "json": {
-              "name": "Alice Admin",
-              "email": "alice@clinic.test",
-              "role": "receptionist"
-            },
-            "expected_fields": {
-              "name": "Alice Admin",
-              "role": "receptionist"
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/patient/",
-            "json": {
-              "name": "Bob Patient",
-              "email": "bob@clinic.test",
-              "birthDate": "1985-04-12"
-            },
-            "expected_fields": {
-              "name": "Bob Patient",
-              "birthDate": "1985-04-12",
-              "email": "bob@clinic.test"
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/doctor/",
-            "json": {
-              "name": "Dana Doctor",
-              "specialty": "cardiology"
-            },
-            "expected_fields": {
-              "doctor.name": "Dana Doctor",
-              "doctor.specialty": "cardiology"
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-07-01T09:30:00",
-              "durationMinutes": 30,
-              "reason": "Chest pain check",
-              "status": "SCHEDULED",
-              "doctor": "{{2.doctor.id}}",
-              "patient": "{{1.id}}"
-            },
-            "expected_fields": {
-              "appointment.status": "SCHEDULED",
-              "appointment.durationMinutes": 30,
-              "appointment.doctor_id": "{{2.doctor.id}}",
-              "appointment.patient_id": "{{1.id}}"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/appointment/{{3.appointment.id}}/",
-            "expected_fields": {
-              "appointment.reason": "Chest pain check",
-              "appointment.status": "SCHEDULED",
-              "appointment.startTime": "2025-07-01T09:30:00"
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/prescription/",
-            "json": {
-              "medication": "Aspirin",
-              "dosage": "100mg",
-              "instructions": "Once daily",
-              "appointment": "{{3.appointment.id}}"
-            },
-            "expected_fields": {
-              "medication": "Aspirin",
-              "appointment_id": "{{3.appointment.id}}"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/doctor/{{2.doctor.id}}/",
-            "expected_fields": {
-              "doctor.name": "Dana Doctor",
-              "doctor.specialty": "cardiology",
-              "appointments_1_ids.0": "{{3.appointment.id}}"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/patient/{{1.id}}/",
-            "expected_fields": {
-              "patient.name": "Bob Patient",
-              "appointments_ids.0": "{{3.appointment.id}}"
-            }
-          },
-          {
-            "method": "PUT",
-            "path": "/appointment/{{3.appointment.id}}/",
-            "json": {
-              "startTime": "2025-07-01T09:30:00",
-              "durationMinutes": 45,
-              "reason": "Chest pain check",
-              "status": "DONE",
-              "doctor": "{{2.doctor.id}}",
-              "patient": "{{1.id}}"
-            },
-            "expected_fields": {
-              "appointment.status": "DONE",
-              "appointment.durationMinutes": 45
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/appointment/{{3.appointment.id}}/",
-            "expected_fields": {
-              "appointment.status": "DONE"
-            }
-          },
-          {
-            "method": "PUT",
-            "path": "/doctor/{{2.doctor.id}}/",
-            "json": {
-              "name": "Dana Doctor",
-              "specialty": "neurology"
-            },
-            "expected_fields": {
-              "doctor.specialty": "neurology"
-            }
-          },
-          {
-            "method": "PUT",
-            "path": "/patient/{{1.id}}/",
-            "json": {
-              "name": "Bob Patient Jr",
-              "email": "bob@clinic.test",
-              "birthDate": "1985-04-12"
-            },
-            "expected_fields": {
-              "name": "Bob Patient Jr"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/doctor/search/",
-            "expected_status": 200
-          }
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 5,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "clinic-crud-happy-path",
-        "correction_reason": "Staff and Patient POST/PUT responses are wrapped under staff/patient keys; my assertion paths used bare field names. Fixing assertion paths only; all requests already returned 200.",
-        "requests": [
-          {
-            "expected_fields": {
-              "staff.name": "Alice Admin",
-              "staff.role": "receptionist"
-            },
-            "json": {
-              "email": "alice@clinic.test",
-              "name": "Alice Admin",
-              "role": "receptionist"
-            },
-            "method": "POST",
-            "path": "/staff/"
-          },
-          {
-            "expected_fields": {
-              "patient.birthDate": "1985-04-12",
-              "patient.email": "bob@clinic.test",
-              "patient.name": "Bob Patient"
-            },
-            "json": {
-              "birthDate": "1985-04-12",
-              "email": "bob@clinic.test",
-              "name": "Bob Patient"
-            },
-            "method": "POST",
-            "path": "/patient/"
-          },
-          {
-            "expected_fields": {
-              "doctor.name": "Dana Doctor",
-              "doctor.specialty": "cardiology"
-            },
-            "json": {
-              "name": "Dana Doctor",
-              "specialty": "cardiology"
-            },
-            "method": "POST",
-            "path": "/doctor/"
-          },
-          {
-            "expected_fields": {
-              "appointment.doctor_id": "{{2.doctor.id}}",
-              "appointment.durationMinutes": 30,
-              "appointment.patient_id": "{{1.patient.id}}",
-              "appointment.status": "SCHEDULED"
-            },
-            "json": {
-              "doctor": "{{2.doctor.id}}",
-              "durationMinutes": 30,
-              "patient": "{{1.patient.id}}",
-              "reason": "Chest pain check",
-              "startTime": "2025-07-01T09:30:00",
-              "status": "SCHEDULED"
-            },
-            "method": "POST",
-            "path": "/appointment/"
-          },
-          {
-            "expected_fields": {
-              "appointment.reason": "Chest pain check",
-              "appointment.startTime": "2025-07-01T09:30:00",
-              "appointment.status": "SCHEDULED"
-            },
-            "method": "GET",
-            "path": "/appointment/{{3.appointment.id}}/"
-          },
-          {
-            "expected_fields": {
-              "appointment_id": "{{3.appointment.id}}",
-              "medication": "Aspirin"
-            },
-            "json": {
-              "appointment": "{{3.appointment.id}}",
-              "dosage": "100mg",
-              "instructions": "Once daily",
-              "medication": "Aspirin"
-            },
-            "method": "POST",
-            "path": "/prescription/"
-          },
-          {
-            "expected_fields": {
-              "appointments_1_ids.0": "{{3.appointment.id}}",
-              "doctor.name": "Dana Doctor",
-              "doctor.specialty": "cardiology"
-            },
-            "method": "GET",
-            "path": "/doctor/{{2.doctor.id}}/"
-          },
-          {
-            "expected_fields": {
-              "appointments_ids.0": "{{3.appointment.id}}",
-              "patient.name": "Bob Patient"
-            },
-            "method": "GET",
-            "path": "/patient/{{1.patient.id}}/"
-          },
-          {
-            "expected_fields": {
-              "appointment.durationMinutes": 45,
-              "appointment.status": "DONE"
-            },
-            "json": {
-              "doctor": "{{2.doctor.id}}",
-              "durationMinutes": 45,
-              "patient": "{{1.patient.id}}",
-              "reason": "Chest pain check",
-              "startTime": "2025-07-01T09:30:00",
-              "status": "DONE"
-            },
-            "method": "PUT",
-            "path": "/appointment/{{3.appointment.id}}/"
-          },
-          {
-            "expected_fields": {
-              "appointment.status": "DONE"
-            },
-            "method": "GET",
-            "path": "/appointment/{{3.appointment.id}}/"
-          },
-          {
-            "expected_fields": {
-              "doctor.specialty": "neurology"
-            },
-            "json": {
-              "name": "Dana Doctor",
-              "specialty": "neurology"
-            },
-            "method": "PUT",
-            "path": "/doctor/{{2.doctor.id}}/"
-          },
-          {
-            "expected_fields": {
-              "patient.name": "Bob Patient Jr"
-            },
-            "json": {
-              "birthDate": "1985-04-12",
-              "email": "bob@clinic.test",
-              "name": "Bob Patient Jr"
-            },
-            "method": "PUT",
-            "path": "/patient/{{1.patient.id}}/"
-          },
-          {
-            "expected_status": 200,
-            "method": "GET",
-            "path": "/doctor/search/"
-          }
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 5,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "clinic-invalid-input-and-guards",
-        "requests": [
-          {
-            "method": "POST",
-            "path": "/patient/",
-            "json": {
-              "name": "Neg Patient",
-              "email": "neg@clinic.test",
-              "birthDate": "1990-01-01"
-            },
-            "expected_fields": {
-              "patient.name": "Neg Patient"
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/doctor/",
-            "json": {
-              "name": "Neg Doctor",
-              "specialty": "dermatology"
-            },
-            "expected_fields": {
-              "doctor.name": "Neg Doctor"
-            }
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "PENDING",
-              "doctor": "{{1.doctor.id}}",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "SCHEDULED",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "SCHEDULED",
-              "doctor": "{{1.doctor.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 0,
-              "reason": "Follow-up",
-              "status": "SCHEDULED",
-              "doctor": "{{1.doctor.id}}",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_status": 422
-          },
-          {
-            "method": "POST",
-            "path": "/appointment/",
-            "json": {
-              "startTime": "2025-08-01T10:00:00",
-              "durationMinutes": 20,
-              "reason": "Follow-up",
-              "status": "CANCELLED",
-              "doctor": "{{1.doctor.id}}",
-              "patient": "{{0.patient.id}}"
-            },
-            "expected_fields": {
-              "appointment.status": "CANCELLED"
-            }
-          },
-          {
-            "method": "DELETE",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_status": 409
-          },
-          {
-            "method": "DELETE",
-            "path": "/patient/{{0.patient.id}}/",
-            "expected_status": 409
-          },
-          {
-            "method": "GET",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_fields": {
-              "doctor.specialty": "dermatology",
-              "appointments_1_ids.0": "{{6.appointment.id}}"
-            }
-          },
-          {
-            "method": "GET",
-            "path": "/patient/{{0.patient.id}}/",
-            "expected_fields": {
-              "patient.name": "Neg Patient",
-              "appointments_ids.0": "{{6.appointment.id}}"
-            }
-          },
-          {
-            "method": "DELETE",
-            "path": "/appointment/{{6.appointment.id}}/",
-            "expected_status": 200
-          },
-          {
-            "method": "DELETE",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_status": 200
-          },
-          {
-            "method": "DELETE",
-            "path": "/patient/{{0.patient.id}}/",
-            "expected_status": 200
-          },
-          {
-            "method": "GET",
-            "path": "/doctor/{{1.doctor.id}}/",
-            "expected_status": 404
-          }
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 6,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py down"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 6,
-      "tool": "validate_app",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 6,
-      "tool": "task_list",
-      "input": {
-        "done": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 8,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "phone",
+        "pattern": "error|detail|Alert",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
         "output_mode": "content"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 8,
-      "tool": "test_api",
+      "turn": 3,
+      "tool": "read_file",
       "input": {
-        "action": "get",
-        "scenario_id": "clinic-crud-happy-path"
+        "path": "web_app/backend/routers/doctor.py"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 9,
+      "turn": 4,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "offset": 938,
+        "limit": 30
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 4,
       "tool": "test_api",
       "input": {
         "action": "list"
@@ -2552,7 +3660,212 @@
       "status": "ok"
     },
     {
+      "turn": 5,
+      "tool": "write_file",
+      "input": {
+        "path": "web_app/backend/appointment_rules.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/appointment.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/doctor.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/patient.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/database.py",
+        "old_text": "    Base.metadata.create_all(bind=engine)\n    return SessionLocal"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/sql_alchemy.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/pydantic_classes.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 6,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Patients.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 6,
+      "tool": "run_command",
+      "input": {
+        "command": "python .besser_probe.py up"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "clinic-crud-happy"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "overlap-create-refused"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "overlap-update-refused"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "cancelled-aside-and-restore"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "bulk-overlap-atomic"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "doctor-reassign-overlap"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 8,
+      "tool": "task_list",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 8,
+      "tool": "validate_app",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
       "turn": 10,
+      "tool": "read_model",
+      "input": {
+        "name": "Patient"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 10,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/pydantic_classes.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 11,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/sql_alchemy.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 11,
+      "tool": "test_api",
+      "input": {
+        "action": "get",
+        "scenario_id": "clinic-crud-happy-path"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 12,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/patient.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 12,
+      "tool": "test_api",
+      "input": {
+        "action": "list"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 13,
       "tool": "read_file",
       "input": {
         "path": "web_app/frontend/src/pages/Patients.tsx"
@@ -2561,25 +3874,129 @@
       "status": "ok"
     },
     {
-      "turn": 10,
+      "turn": 13,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/patient.py",
-        "offset": 120,
-        "limit": 60
+        "path": "web_app/frontend/src/api/generated/types.ts"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 11,
-      "tool": "task_list",
+      "turn": 14,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "phone",
+        "output_mode": "content",
+        "context_lines": 2
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 15,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/appointment.py",
+        "offset": 140,
+        "limit": 80
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 15,
+      "tool": "test_api",
+      "input": {
+        "action": "get",
+        "scenario_id": "clinic-crud-happy"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 16,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "email",
+        "path": "web_app/backend/routers/doctor.py",
+        "context_lines": 2
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 16,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/database.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 17,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/patient.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 17,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/pydantic_classes.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 18,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/api/generated/types.ts"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 18,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Patients.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 19,
+      "tool": "run_command",
       "input": {},
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 12,
+      "turn": 20,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "clinic-crud-happy-path"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 21,
+      "tool": "test_api",
+      "input": {
+        "scenario_id": "clinic-invalid-input-and-guards"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 22,
       "tool": "validate_app",
       "input": {},
       "success": true,
@@ -2610,9 +4027,11 @@
     ]
   },
   "model_drift": {
-    "status": "none",
+    "status": "found",
     "classes": [],
-    "attributes": [],
+    "attributes": [
+      "Patient.phone"
+    ],
     "enumerations": [],
     "literals": [],
     "associations": [],
@@ -2626,35 +4045,21 @@
   "model_change": {
     "verdict": "small",
     "basis": "attributes",
-    "gone": 0.053,
-    "removed": [
-      "Person.phone"
-    ],
+    "gone": 0.0,
+    "removed": [],
     "added": [],
     "renamed": [],
-    "changes": [
-      "Person.phone removed"
-    ]
+    "changes": []
   },
-  "regenerated_files": [
-    "web_app/backend/API.md",
-    "web_app/backend/api_contract.json",
-    "web_app/backend/pydantic_classes.py",
-    "web_app/backend/routers/patient.py",
-    "web_app/backend/routers/person.py",
-    "web_app/backend/routers/staff.py",
-    "web_app/backend/sql_alchemy.py",
-    "web_app/frontend/src/api/generated/types.ts"
-  ],
-  "left_to_agent": [
-    {
-      "path": "web_app/backend/routers/doctor.py",
-      "reason": "edits_conflict"
-    }
-  ],
-  "seed_regressions": [
-    "regression: api scenario clinic-crud-happy passed on the previous version and fails now: {\"assertion_failures\": [{\"index\": 0, \"message\": \"JSON path 'patient.phone' was not present; the top-level keys are 'patient', 'staff_ids', 'appointments_ids'\"}, {\"index\": 7, \"message\": \"JSON path 'patient.phone' was not present; the top-level keys are 'patient', 'staff_ids', 'appointments_ids'\"}], \"request_errors\": []}. Its requests: [{\"method\": \"POST\", \"path\": \"/patient/\", \"json\": {\"name\": \"Ada Lovelace\", \"birthDate\": \"1990-04-15\", \"phone\": \"+1 555 0100\", \"email\": \"ada@example.com\"}, \"expected_status\": 200, \"expected_fields\": {\"patient.name\": \"Ada Lovelace\", \"patient.birthDate\": \"1990-04-15\", \"patient.phone\": \"+1 555 0100\", \"patient.email\": \"ada@example.com\"}}, {\"method\": \"POST\", \"path\": \"/doctor/\", \"json\": {\"name\": \"Dr. Hous. Restore that behaviour; if this run's request changed it, run the corrected workflow with test_api under scenario_id 'clinic-crud-happy', which replaces this one."
-  ],
+  "recipe_shortened": {
+    "bytes_before": 170041,
+    "budget_bytes": 131072,
+    "tool_call_inputs_cut": 22,
+    "api_bodies_cut": 0,
+    "tool_calls_dropped": 0,
+    "api_workflows_cut": 0,
+    "note": "Shortened to fit 131072 bytes, with 22 tool call inputs cut: kept 50 of 50 tool calls"
+  },
   "secret_findings": 0,
   "secret_findings_detail": {
     "count": 0,
@@ -2666,7 +4071,7 @@
   "run": {
     "mode": "modify",
     "mode_reason": "edit of a previous result",
-    "base_run_id": "fcbc2e6d37f31bf66ae54c43f6c60deb",
+    "base_run_id": "fca4dbe596f5213190210d0056f12746",
     "target": "web_app",
     "target_decided_by": "approved plan",
     "frontend_requested": true,
@@ -2702,91 +4107,89 @@
       "turns": 120
     },
     "stopped_by": "finished",
-    "stop_message": "The app was generated, but unresolved implementation or verification issues remain; it is not verified complete.",
+    "stop_message": null,
     "not_done": null,
-    "outcome": "completed_with_blockers",
+    "outcome": "completed",
     "outcome_before_no_change": null,
-    "warnings": [
-      "The app was generated, but unresolved implementation or verification issues remain; it is not verified complete."
-    ],
-    "duration_seconds": 219.1,
+    "warnings": [],
+    "duration_seconds": 530.3,
     "phase_seconds": {
-      "select": 33.3,
-      "plan": 6.5,
-      "customise": 96.1,
-      "validate": 83.1
+      "select": 35.2,
+      "plan": 5.6,
+      "customise": 260.5,
+      "validate": 228.9
     },
     "phase_usage": {
       "select": {
-        "api_calls": 2,
-        "input_tokens": 3489,
-        "output_tokens": 220,
+        "api_calls": 3,
+        "input_tokens": 5086,
+        "output_tokens": 360,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
-        "estimated_cost_usd": 0.006223
+        "estimated_cost_usd": 0.009249
       },
       "plan": {
         "api_calls": 1,
-        "input_tokens": 5051,
-        "output_tokens": 377,
+        "input_tokens": 5171,
+        "output_tokens": 343,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
-        "estimated_cost_usd": 0.009273
+        "estimated_cost_usd": 0.0093
       },
       "customise": {
-        "api_calls": 7,
-        "input_tokens": 54389,
-        "output_tokens": 6313,
+        "api_calls": 9,
+        "input_tokens": 77559,
+        "output_tokens": 20785,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 247190,
-        "estimated_cost_usd": 0.128531
+        "cache_read_tokens": 430475,
+        "estimated_cost_usd": 0.242157
       },
       "validate": {
-        "api_calls": 9,
-        "input_tokens": 120740,
-        "output_tokens": 5151,
+        "api_calls": 18,
+        "input_tokens": 203048,
+        "output_tokens": 14170,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 119472,
-        "estimated_cost_usd": 0.21325
+        "cache_read_tokens": 403760,
+        "estimated_cost_usd": 0.398619
       }
     },
-    "estimated_cost_usd": 0.3573,
+    "estimated_cost_usd": 0.6593,
     "counts": {
-      "turns": 13,
-      "tool_calls": 26,
-      "files_written": 0,
-      "files_edited": 3,
-      "blockers": 2,
+      "turns": 23,
+      "tool_calls": 50,
+      "files_written": 1,
+      "files_edited": 8,
+      "blockers": 0,
       "not_confirmed": 0
     },
-    "changed_files": 10,
+    "changed_files": 8,
     "not_verified": [],
-    "workflows_run": 5,
+    "workflows_run": 11,
     "lines": {
-      "total": 17362,
-      "generator": 14022,
-      "ai": 182,
+      "total": 17548,
+      "generator": 14020,
+      "ai": 370,
       "human": 0,
       "unknown": 0,
       "package_manager": 3158,
       "ai_external": 0,
-      "ai_this_run": 4
+      "ai_this_run": 188
     },
     "attribution": {
       "status": "ok",
       "reason": null,
-      "previous_state_run_id": "fcbc2e6d37f31bf66ae54c43f6c60deb"
+      "previous_state_run_id": "fca4dbe596f5213190210d0056f12746"
     },
     "besser_version": "9.0.0",
     "besser_build": "92a3175cd34d2124f63635b63706136736099eb7",
-    "request_chars": 1069,
-    "request_sha256": "sha256:4e84a4c10831738e0074b303b907fcf56cbcfd2247adbff0801a1707d7e6c6c8",
-    "run_id": "fca4dbe596f5213190210d0056f12746",
-    "started_at": "2026-12-08T16:56:39+00:00",
-    "ended_at": "2026-12-08T17:00:18+00:00",
+    "request_chars": 1356,
+    "request_sha256": "sha256:af1d8332b1caf09f46c4cbf814e309bb0424ab1d89b4d3b31c0e3f63edd6ac53",
+    "run_id": "67fb7de046a08feda0d12828193ed558",
+    "started_at": "2026-12-08T17:03:33+00:00",
+    "ended_at": "2026-12-08T17:12:23+00:00",
     "seed_source": {
       "kind": "workspace",
-      "run_id": "fcbc2e6d37f31bf66ae54c43f6c60deb",
+      "run_id": "fca4dbe596f5213190210d0056f12746",
       "commit_sha": null
     },
     "excluded_from_delivery": {
@@ -2802,9 +4205,17 @@
     "verified": [
       {
         "kind": "requirement",
+        "id": "R1",
+        "what": "Staff can manage patients with name, birth date, phone and email",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/patient.py: db_patient = Patient( and web_app/backend/routers/patient.py: email=patient_data.email, name=patient_data.name, \u2026[truncated]; Cited in the source; API: a passing workflow called POST /patient/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
         "id": "R2",
         "what": "Staff can manage doctors with name and specialty",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: specialty: str and web_app/backend/routers/doctor.py: setattr(db_doctor, 'specialty', doctor_data.specialty) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /doctor/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/doctor.py: email=doctor_data.email or \"\", name=doctor_data.name, specialty=doctor_data.specialty ) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /doctor/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -2812,7 +4223,7 @@
         "kind": "requirement",
         "id": "R3",
         "what": "Staff can manage appointments with start time, duration in minutes, reason and status",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: durationMinutes: int = Field(gt=0) and web_app/backend/pydantic_classes.py: startTime: datetime and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /appointment/bulk/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/appointment.py: durationMinutes=item_data.durationMinutes, reason=item_data.reason, startTime=item_data.startTime, \u2026[truncated]; Cited in the source; API: a passing workflow called POST /appointment/bulk/, the cited route",
         "why": null,
         "traceRef": null
       },
@@ -2820,7 +4231,71 @@
         "kind": "requirement",
         "id": "R5",
         "what": "An appointment links one patient and one doctor",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: doctor: int # N:1 Relationship (mandatory) and web_app/backend/pydantic_classes.py: patient: int # N:1 \u2026[truncated]; Cited in the source; API: a passing workflow called POST /appointment/bulk/, the cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: doctor: int # N:1 Relationship (mandatory) and web_app/backend/pydantic_classes.py: patient: int # N:1 \u2026[truncated]; Cited in the source; API: a passing workflow called POST /appointment/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R7",
+        "what": "A doctor cannot have two overlapping appointments (cancelled ones aside).",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/appointment_rules.py: return a0 < b1 and b0 < a1 and web_app/backend/appointment_rules.py: Appointment.status != \u2026[truncated]; Cited in the source; API: a passing workflow called POST /appointment/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R8",
+        "what": "Refuse an appointment that would overlap another of the same doctor's non-cancelled appointments with a clear message.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/appointment.py: raise HTTPException(status_code=400, detail=overlap) and web_app/backend/appointment_rules.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /appointment/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "clinic-crud-happy",
+        "what": "Test workflow 'clinic-crud-happy'",
+        "how": "a test the agent wrote passed: 9 request(s) run against the app: POST /patient/, POST /doctor/, POST /staff/, POST /appointment/, POST /prescription/, GET /patient/{{0.patient.id}}/, GET /appointment/{{3.appointment.id}}/, PUT /patient/{{0.patient.id}}/, GET /patient/{{0.patient.id}}/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "overlap-create-refused",
+        "what": "Test workflow 'overlap-create-refused'",
+        "how": "a test the agent wrote passed: 9 request(s) run against the app: POST /patient/, POST /doctor/, POST /doctor/, POST /appointment/, POST /appointment/, GET /appointment/count/, POST /appointment/, POST /appointment/, GET /doctor/{{1.doctor.id}}/appointments_1/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "overlap-update-refused",
+        "what": "Test workflow 'overlap-update-refused'",
+        "how": "a test the agent wrote passed: 11 request(s) run against the app: POST /patient/, POST /doctor/, POST /appointment/, POST /appointment/, PUT /appointment/{{3.appointment.id}}/, GET /appointment/{{3.appointment.id}}/, PUT /appointment/{{2.appointment.id}}/, GET /appointment/{{2.appointment.id}}/, PUT \u2026[truncated]",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "cancelled-aside-and-restore",
+        "what": "Test workflow 'cancelled-aside-and-restore'",
+        "how": "a test the agent wrote passed: 8 request(s) run against the app: POST /patient/, POST /doctor/, POST /appointment/, POST /appointment/, PUT /appointment/{{3.appointment.id}}/, GET /appointment/{{3.appointment.id}}/, PUT /appointment/{{3.appointment.id}}/, GET /appointment/{{3.appointment.id}}/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "bulk-overlap-atomic",
+        "what": "Test workflow 'bulk-overlap-atomic'",
+        "how": "a test the agent wrote passed: 6 request(s) run against the app: POST /patient/, POST /doctor/, POST /appointment/bulk/, GET /appointment/count/, POST /appointment/bulk/, GET /appointment/count/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "doctor-reassign-overlap",
+        "what": "Test workflow 'doctor-reassign-overlap'",
+        "how": "a test the agent wrote passed: 8 request(s) run against the app: POST /patient/, POST /doctor/, POST /doctor/, POST /appointment/, POST /appointment/, PUT /doctor/{{2.doctor.id}}/, GET /appointment/{{3.appointment.id}}/, GET /doctor/{{2.doctor.id}}/appointments_1/",
         "why": null,
         "traceRef": null
       },
@@ -2828,7 +4303,7 @@
         "kind": "api_workflow",
         "id": "clinic-crud-happy-path",
         "what": "Test workflow 'clinic-crud-happy-path'",
-        "how": "a test the agent wrote passed: 13 request(s) run against the app: POST /staff/, POST /patient/, POST /doctor/, POST /appointment/, GET /appointment/{{3.appointment.id}}/, POST /prescription/, GET /doctor/{{2.doctor.id}}/, GET /patient/{{1.patient.id}}/, PUT /appointment/{{3.appointment.id}}/, GET \u2026[truncated]",
+        "how": "a test the agent wrote passed: 10 request(s) run against the app: POST /staff/, POST /patient/, POST /doctor/, POST /appointment/, POST /prescription/, GET /appointment/{{3.appointment.id}}/, PUT /patient/{{1.patient.id}}/, GET /patient/{{1.patient.id}}/, PUT /appointment/{{3.appointment.id}}/, GET \u2026[truncated]",
         "why": null,
         "traceRef": null
       },
@@ -2836,7 +4311,7 @@
         "kind": "api_workflow",
         "id": "clinic-invalid-input-and-guards",
         "what": "Test workflow 'clinic-invalid-input-and-guards'",
-        "how": "a test the agent wrote passed: 15 request(s) run against the app: POST /patient/, POST /doctor/, POST /appointment/, POST /appointment/, POST /appointment/, POST /appointment/, POST /appointment/, DELETE /doctor/{{1.doctor.id}}/, DELETE /patient/{{0.patient.id}}/, GET /doctor/{{1.doctor.id}}/, GET \u2026[truncated]",
+        "how": "a test the agent wrote passed: 10 request(s) run against the app: POST /patient/, POST /doctor/, POST /appointment/, POST /appointment/, POST /appointment/, POST /appointment/, POST /appointment/, POST /appointment/, GET /appointment/count/, POST /patient/",
         "why": null,
         "traceRef": null
       }
@@ -2846,7 +4321,7 @@
         "kind": "requirement",
         "id": "R4",
         "what": "Appointment status is one of scheduled/done/cancelled",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: class AppointmentStatus(Enum): and web_app/backend/pydantic_classes.py: SCHEDULED = \"SCHEDULED\" and \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/pydantic_classes.py: class AppointmentStatus(Enum): and web_app/backend/pydantic_classes.py: CANCELLED = \"CANCELLED\" and \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
         "why": null,
         "traceRef": null
       },
@@ -2860,16 +4335,7 @@
       }
     ],
     "notVerified": [],
-    "shippedUnenforced": [
-      {
-        "kind": "requirement",
-        "id": "R1",
-        "what": "Staff can manage patients with name, birth date, phone and email",
-        "how": null,
-        "why": "the delivered code implements it only partly; POST /patient/: phone is not part of the schema or model; no phone value can be stored or returned for a patient",
-        "traceRef": null
-      }
-    ],
+    "shippedUnenforced": [],
     "failed": [],
     "advisory": [
       {
@@ -2882,10 +4348,10 @@
       }
     ],
     "counts": {
-      "verified": 5,
+      "verified": 14,
       "foundInCode": 2,
       "notVerified": 0,
-      "shippedUnenforced": 1,
+      "shippedUnenforced": 0,
       "failed": 0,
       "advisory": 1
     }
@@ -2894,18 +4360,20 @@
     {
       "id": "oi-e44db26f13ef",
       "kind": "requirement",
-      "state": "not_met",
+      "state": "closed",
       "what": "Staff can manage patients with name, birth date, phone and email",
       "first_seen_run": "fca4dbe596f5213190210d0056f12746",
-      "last_seen_run": "fca4dbe596f5213190210d0056f12746"
+      "last_seen_run": "fca4dbe596f5213190210d0056f12746",
+      "closed_in_run": "67fb7de046a08feda0d12828193ed558"
     },
     {
       "id": "oi-d2f0b39f51c7",
       "kind": "check",
-      "state": "blocker",
+      "state": "closed",
       "what": "The test workflow 'clinic-crud-happy' passed on the previous version and fails now.",
       "first_seen_run": "fca4dbe596f5213190210d0056f12746",
-      "last_seen_run": "fca4dbe596f5213190210d0056f12746"
+      "last_seen_run": "fca4dbe596f5213190210d0056f12746",
+      "closed_in_run": "67fb7de046a08feda0d12828193ed558"
     }
   ],
   "besser_version": "9.0.0"

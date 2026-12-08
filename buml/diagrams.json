@@ -3758,25 +3758,64 @@
           "role": "assistant",
           "content": "The Spec-Driven Agent finished with 2 unresolved blockers; the result is incomplete: The app was generated, but 2 unresolved implementation or verification issue(s) remain. The generated app is not verified complete. New since the previous version, a regression: The test workflow 'clinic-crud-happy' passed on the previous version and fails now.. You can start another run to finish the remaining changes.",
           "at": "2026-12-08T17:00:18.438Z"
+        },
+        {
+          "role": "user",
+          "content": "Change the app behaviour: a doctor cannot have two overlapping appointments (cancelled ones aside). Refuse such an appointment with a clear message.",
+          "at": "2026-12-08T17:02:59.944Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T17:03:05.346Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 6070,
+            "outputTokens": 239,
+            "cachedTokens": 5483,
+            "costUsd": 0.000233
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T17:03:33.326Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T17:03:33.458Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Updated **8** files of your application. **81%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T17:12:24.156Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent finished updating your application.",
+          "at": "2026-12-08T17:12:24.181Z"
         }
       ],
-      "updatedAt": "2026-12-08T17:00:19.938Z"
+      "updatedAt": "2026-12-08T17:12:26.547Z"
     },
     "assistantUsage": {
       "34dfb5dc-1991-4191-ac0e-f7dfcf43db4f": {
-        "turns": 6,
-        "inputTokens": 84896,
-        "outputTokens": 15708,
-        "cachedTokens": 32929,
-        "costUsd": 0.086083,
+        "turns": 7,
+        "inputTokens": 90966,
+        "outputTokens": 15947,
+        "cachedTokens": 38412,
+        "costUsd": 0.086316,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 6,
-            "inputTokens": 65521,
-            "outputTokens": 3820,
-            "cachedTokens": 32929,
-            "costUsd": 0.005499,
+            "turns": 7,
+            "inputTokens": 71591,
+            "outputTokens": 4059,
+            "cachedTokens": 38412,
+            "costUsd": 0.005732,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -3799,7 +3838,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T16:56:14.047Z"
+        "updatedAt": "2026-12-08T17:03:05.333Z"
       }
     },
     "attribution": {
@@ -3929,7 +3968,7 @@
       }
     }
   },
-  "exportedAt": "2026-12-08T17:02:08.440Z",
+  "exportedAt": "2026-12-08T17:16:31.693Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",

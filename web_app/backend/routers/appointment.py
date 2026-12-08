@@ -8,6 +8,7 @@ from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from bal_stdlib import *
+from appointment_rules import doctor_overlap_conflict
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -152,6 +153,13 @@ async def create_appointment(appointment_data: AppointmentCreate, database: Sess
             raise HTTPException(status_code=400, detail="Patient not found")
     else:
         raise HTTPException(status_code=400, detail="Patient ID is required")
+    # A doctor cannot have two overlapping appointments (cancelled ones aside).
+    overlap = doctor_overlap_conflict(
+        database, appointment_data.doctor, appointment_data.startTime,
+        appointment_data.durationMinutes, appointment_data.status,
+    )
+    if overlap:
+        raise HTTPException(status_code=400, detail=overlap)
     if appointment_data.managedByStaff:
         for id in appointment_data.managedByStaff:
             # Entity already validated before creation
@@ -221,6 +229,15 @@ async def bulk_create_appointment(items: list[AppointmentCreate], database: Sess
                 raise ValueError(f"Doctor with id {item_data.doctor} not found")
             if not database.query(Patient).filter(Patient.id == item_data.patient).first():
                 raise ValueError(f"Patient with id {item_data.patient} not found")
+            # Overlap rule also applies within the batch: earlier items are
+            # already flushed, so the shared check sees them; any error below
+            # rolls the whole batch back.
+            overlap = doctor_overlap_conflict(
+                database, item_data.doctor, item_data.startTime,
+                item_data.durationMinutes, item_data.status,
+            )
+            if overlap:
+                raise ValueError(overlap)
 
             db_appointment = Appointment(
                 durationMinutes=item_data.durationMinutes,                reason=item_data.reason,                startTime=item_data.startTime,                status=item_data.status.name,                doctor_id=item_data.doctor,                patient_id=item_data.patient            )
@@ -281,6 +298,17 @@ async def update_appointment(appointment_id: int, appointment_data: AppointmentC
     db_appointment = database.query(Appointment).filter(Appointment.id == appointment_id).first()
     if db_appointment is None:
         raise HTTPException(status_code=404, detail="Appointment not found")
+
+    # Overlap rule on every edit (time, duration, doctor, or status back from
+    # CANCELLED); the record being edited is excluded from the check.
+    target_doctor_id = appointment_data.doctor if appointment_data.doctor is not None else db_appointment.doctor_id
+    overlap = doctor_overlap_conflict(
+        database, target_doctor_id, appointment_data.startTime,
+        appointment_data.durationMinutes, appointment_data.status,
+        exclude_id=db_appointment.id,
+    )
+    if overlap:
+        raise HTTPException(status_code=400, detail=overlap)
 
     setattr(db_appointment, 'durationMinutes', appointment_data.durationMinutes)
     setattr(db_appointment, 'reason', appointment_data.reason)

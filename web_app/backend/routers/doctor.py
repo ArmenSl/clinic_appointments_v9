@@ -8,6 +8,7 @@ from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from bal_stdlib import *
+from appointment_rules import doctor_reassign_conflict
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -143,10 +144,17 @@ async def create_doctor(doctor_data: DoctorCreate, database: Session = Depends(g
 
     if doctor_data.appointments_1:
         # Validate that all Appointment IDs exist
+        related_appointments = []
         for related_appointment_id in doctor_data.appointments_1:
             related_appointment = database.query(Appointment).filter(Appointment.id == related_appointment_id).first()
             if not related_appointment:
                 raise HTTPException(status_code=400, detail=f"Appointment with id {related_appointment_id} not found")
+            related_appointments.append(related_appointment)
+
+        # Reassignment must not create overlapping appointments for this doctor.
+        overlap = doctor_reassign_conflict(database, db_doctor.id, related_appointments)
+        if overlap:
+            raise HTTPException(status_code=400, detail=overlap)
 
         # Update the related entities with the new foreign key
         database.query(Appointment).filter(Appointment.id.in_(doctor_data.appointments_1)).update(
@@ -266,6 +274,13 @@ async def update_doctor(doctor_id: int, doctor_data: DoctorCreate, database: Ses
             if not related_appointment:
                 raise HTTPException(status_code=400, detail="Appointment with id " + str(related_appointment_id) + " not found")
         if appointments_1_to_attach:
+            # Reassignment must not create overlapping appointments for this doctor.
+            overlap = doctor_reassign_conflict(
+                database, db_doctor.id,
+                database.query(Appointment).filter(Appointment.id.in_(appointments_1_to_attach)).all(),
+            )
+            if overlap:
+                raise HTTPException(status_code=400, detail=overlap)
             database.query(Appointment).filter(Appointment.id.in_(appointments_1_to_attach)).update(
                 {Appointment.doctor_id: db_doctor.id}, synchronize_session=False
             )

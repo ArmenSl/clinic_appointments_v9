@@ -8,11 +8,8 @@ Built with [BESSER](https://github.com/BESSER-PEARL/BESSER). BESSER rewrites thi
 
 ### Recent work
 
+- 2026-12-08: `Change the app behaviour: a doctor cannot have two overlapping appointments (cancelled ones aside). Refuse such an appointment with a clear message.`
 - 2026-12-08: `Update the generated app with these model changes.`
 - 2026-12-08: `Update the generated app with these model changes.`
 - 2026-12-08: `A clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled;…`
-
-### Still open when the last run ended
-
-- Not in the code: `Staff can manage patients with name, birth date, phone and email`
 <!-- besser:end -->

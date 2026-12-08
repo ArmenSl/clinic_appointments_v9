@@ -33,6 +33,15 @@ def init_db():
     _configure_sqlite_engine(engine)
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     Base.metadata.create_all(bind=engine)
+    # patient.phone was added after the scaffold (the spec lists phone among
+    # the patient fields); create_all does not alter existing tables.
+    from sqlalchemy import inspect as sa_inspect, text
+    inspector = sa_inspect(engine)
+    if "patient" in inspector.get_table_names():
+        patient_columns = {col["name"] for col in inspector.get_columns("patient")}
+        if "phone" not in patient_columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE patient ADD COLUMN phone VARCHAR DEFAULT '' NOT NULL"))
     return SessionLocal
 
 # Initialize database session

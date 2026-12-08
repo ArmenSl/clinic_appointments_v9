@@ -115,6 +115,7 @@ class Patient(Person):
     __tablename__ = "patient"
     id: Mapped_[int] = mapped_column(primary_key=True)
     birthDate: Mapped_[dt_date] = mapped_column(Date_)
+    phone: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
     __mapper_args__ = {
         "polymorphic_identity": "patient",
         "concrete": True,

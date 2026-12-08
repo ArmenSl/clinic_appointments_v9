@@ -64,8 +64,22 @@ class StaffCreate(PersonCreate):
 
 class PatientCreate(PersonCreate):
     birthDate: date
+    # The specification manages patients with name, birth date, phone and email.
+    # Phone stays an optional contact detail: omitting it must not refuse a
+    # patient (the create endpoint used to accept bodies without phone).
+    phone: Optional[str] = None
     appointments: Optional[List[int]] = None  # 1:N Relationship
     managedByStaff: Optional[List[int]] = None  # N:M Relationship (optional)
+
+    @field_validator('phone')
+    @classmethod
+    def validate_Patient_phone_not_blank(cls, v):
+        """When provided, a text attribute must not be empty or only whitespace."""
+        if v is None:
+            return v
+        if not v.strip():
+            raise ValueError("must not be empty")
+        return v
 
 
 class DoctorCreate(PersonCreate):
