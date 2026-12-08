@@ -88,6 +88,14 @@ patients = Table_(
 )
 
 # Tables definition
+class Prescription(Base):
+    __tablename__ = "prescription"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    medication: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    dosage: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    instructions: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    appointment_id: Mapped_[int] = mapped_column(ForeignKey_("appointment.id"))
+
 class Person(AbstractConcreteBase, Base):
     strict_attrs = True
     id: Mapped_[int] = mapped_column(primary_key=True)
@@ -133,6 +141,10 @@ class Appointment(Base):
     patient_id: Mapped_[int] = mapped_column(ForeignKey_("patient.id"))
 
 
+#--- Relationships of the prescription table
+
+Prescription.appointment: Mapped_["Appointment"] = relationship("Appointment", back_populates="prescription", uselist=False, foreign_keys=[Prescription.appointment_id])
+
 #--- Relationships of the staff table
 Staff.appointments_2: Mapped_[List_["Appointment"]] = relationship("Appointment", secondary=appointments_2, back_populates="managedByStaff")
 Staff.doctors: Mapped_[List_["Doctor"]] = relationship("Doctor", secondary=doctors, back_populates="managedByStaff_1")
@@ -152,6 +164,7 @@ Appointment.doctor: Mapped_["Doctor"] = relationship("Doctor", back_populates="a
 Appointment.managedByStaff: Mapped_[List_["Staff"]] = relationship("Staff", secondary=appointments_2, back_populates="appointments_2")
 
 Appointment.patient: Mapped_["Patient"] = relationship("Patient", back_populates="appointments", uselist=False, foreign_keys=[Appointment.patient_id])
+Appointment.prescription: Mapped_[List_["Prescription"]] = relationship("Prescription", back_populates="appointment", foreign_keys=[Prescription.appointment_id])
 
 # Database connection (override the default with the DATABASE_URL environment variable)
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./data/Class_Diagram.db")  # SQLite connection

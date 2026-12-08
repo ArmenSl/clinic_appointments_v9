@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
+from routers import prescription as prescription_router
 from routers import person as person_router
 from routers import staff as staff_router
 from routers import patient as patient_router
@@ -26,6 +27,8 @@ app = FastAPI(
     redoc_url="/redoc",
     openapi_tags=[
         {"name": "System", "description": "System health and statistics"},
+        {"name": "Prescription", "description": "Operations for Prescription entities"},
+        {"name": "Prescription Relationships", "description": "Manage Prescription relationships"},
         {"name": "Person", "description": "Operations for Person entities"},
         {"name": "Staff", "description": "Operations for Staff entities"},
         {"name": "Staff Relationships", "description": "Manage Staff relationships"},
@@ -146,6 +149,7 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 #
 ############################################
 
+app.include_router(prescription_router.router)
 app.include_router(person_router.router)
 app.include_router(staff_router.router)
 app.include_router(patient_router.router)
@@ -197,6 +201,7 @@ def health_check(database: Session = Depends(get_db)):
 def get_statistics(database: Session = Depends(get_db)):
     """Get database statistics for all entities"""
     stats = {}
+    stats["prescription_count"] = database.query(Prescription).count()
     stats["person_count"] = database.query(Person).count()
     stats["staff_count"] = database.query(Staff).count()
     stats["patient_count"] = database.query(Patient).count()

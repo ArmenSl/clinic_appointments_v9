@@ -67,6 +67,16 @@ const Appointments: React.FC = () => {
             "color": "#0B77D1",
             "borderRadius": "14px"
           }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/appointments"); }} href="/appointments" {...{"data-navigate-to": "appointments"}}>{"Appointments"}</a>
+        <a id="link_20" style={{
+            "padding": "8px 16px",
+            "fontSize": "0.9rem",
+            "fontWeight": "500",
+            "textDecoration": "none",
+            "transition": "all 0.2s",
+            "background": "transparent",
+            "color": "#5b7a7a",
+            "borderRadius": "14px"
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/prescriptions"); }} href="/prescriptions" {...{"data-navigate-to": "prescriptions"}}>{"Prescriptions"}</a>
       </div>
     </nav>
     <main id="container_main_4" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
@@ -83,6 +93,7 @@ const Appointments: React.FC = () => {
         <a id="a_17" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/patients"); }} href="/patients">{"Patients"}</a>
         <a id="a_18" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/doctors"); }} href="/doctors">{"Doctors"}</a>
         <a id="a_19" className="app-active" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/appointments"); }} href="/appointments">{"Appointments"}</a>
+        <a id="a_20" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/prescriptions"); }} href="/prescriptions">{"Prescriptions"}</a>
       </section>
       <section id="container_section_13" className="app-shell">
         <h2 id="h2_17" className="app-eyebrow">{"Scheduling guidance"}</h2>
@@ -161,6 +172,18 @@ const Appointments: React.FC = () => {
                     "entity": "Doctor",
                     "type": "str",
                     "required": true
+                  },
+                  {
+                    "label": "Prescriptions",
+                    "column_type": "lookup",
+                    "path": "prescription",
+                    "field": "prescription",
+                    "lookup_field": "medication",
+                    "target_field": "id",
+                    "target_type": "int",
+                    "entity": "Prescription",
+                    "type": "list",
+                    "required": false
                   }
                 ],
                 "formColumns": [

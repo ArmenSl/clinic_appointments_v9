@@ -123,6 +123,13 @@
           "required": true
         },
         {
+          "name": "prescription",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
           "name": "managedByStaff",
           "type": "int",
           "many": true,
@@ -162,11 +169,23 @@
           "type": "Staff",
           "many": true,
           "nullable": false
+        },
+        {
+          "name": "prescription",
+          "type": "Prescription",
+          "many": true,
+          "nullable": false
         }
       ],
       "record_ids": [
         {
           "name": "staff_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "prescription_ids",
           "type": "int",
           "many": true,
           "nullable": false
@@ -481,6 +500,92 @@
         }
       ],
       "detailed": [],
+      "record_ids": []
+    },
+    {
+      "name": "Prescription",
+      "path": "/prescription/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "prescription_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "dosage",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "instructions",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "medication",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "appointment_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "dosage",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "instructions",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "medication",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "appointment",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [
+        {
+          "name": "appointment",
+          "type": "Appointment",
+          "many": false,
+          "nullable": true
+        }
+      ],
       "record_ids": []
     },
     {
@@ -898,6 +1003,29 @@
       },
       "end": "managedByStaff",
       "target": "Staff"
+    },
+    {
+      "entity": "Appointment",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/appointment/{appointment_id}/prescription/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Prescription",
+        "key": "prescription",
+        "owner_key": "appointment_id"
+      },
+      "end": "prescription",
+      "target": "Prescription"
     },
     {
       "entity": "Doctor",
@@ -1682,6 +1810,215 @@
       "response": {
         "kind": "record",
         "entity": "Person"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/prescription/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Prescription",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/prescription/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/prescription/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Prescription"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/prescription/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "dosage",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "instructions",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "medication",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Prescription"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/prescription/{prescription_id}/",
+      "path_params": [
+        {
+          "name": "prescription_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Prescription",
+        "key": "prescription"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/prescription/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Prescription"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Prescription"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/prescription/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Prescription"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/prescription/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/prescription/{prescription_id}/",
+      "path_params": [
+        {
+          "name": "prescription_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Prescription"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Prescription"
+      }
+    },
+    {
+      "entity": "Prescription",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/prescription/{prescription_id}/",
+      "path_params": [
+        {
+          "name": "prescription_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Prescription"
       }
     },
     {

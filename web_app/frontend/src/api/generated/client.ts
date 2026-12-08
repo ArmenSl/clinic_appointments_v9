@@ -159,6 +159,11 @@ export const appointmentApi = {
         await apiRequest("DELETE", `/appointment/${apiSegment(appointment_id)}/managedByStaff/${apiSegment(staff_id)}/`);
       },
     },
+    prescription: {
+      /** GET /appointment/{appointment_id}/prescription/: the related Prescription records. */
+      list: async (appointment_id: number): Promise<T.Prescription[]> =>
+        (await apiRequest<{ prescription: T.Prescription[] }>("GET", `/appointment/${apiSegment(appointment_id)}/prescription/`)).prescription,
+    },
   },
 };
 
@@ -296,6 +301,41 @@ export const personApi = {
   /** DELETE /person/bulk/ */
   bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
     apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/person/bulk/", { body: ids }),
+};
+
+/** The Prescription routes (/prescription/). */
+export const prescriptionApi = {
+  /** GET /prescription/ */
+  list: (): Promise<T.Prescription[]> => apiRequest<T.Prescription[]>("GET", "/prescription/"),
+  /** GET /prescription/?detailed=true: each record with its related records. */
+  listDetailed: (): Promise<T.PrescriptionDetailed[]> =>
+    apiRequest<T.PrescriptionDetailed[]>("GET", "/prescription/", { query: { detailed: true } }),
+  /** GET /prescription/count/ */
+  count: async (): Promise<number> => (await apiRequest<{ count: number }>("GET", "/prescription/count/")).count,
+  /** GET /prescription/paginated/: `limit` records from `skip` on (defaults 0 and 100). */
+  page: (query: { skip?: number; limit?: number } = {}): Promise<ApiPage<T.Prescription>> =>
+    apiRequest<ApiPage<T.Prescription>>("GET", "/prescription/paginated/", { query: { skip: query.skip, limit: query.limit } }),
+  /** GET /prescription/search/ */
+  search: (filters: T.PrescriptionSearch): Promise<T.Prescription[]> =>
+    apiRequest<T.Prescription[]>("GET", "/prescription/search/", { query: filters }),
+  /** GET /prescription/{prescription_id}/ */
+  get: async (prescription_id: number): Promise<T.Prescription> =>
+    (await apiRequest<{ prescription: T.Prescription }>("GET", `/prescription/${apiSegment(prescription_id)}/`)).prescription,
+  /** POST /prescription/ */
+  create: async (body: T.PrescriptionCreate): Promise<T.Prescription> =>
+    apiRequest<T.Prescription>("POST", `/prescription/`, { body }),
+  /** POST /prescription/bulk/ */
+  bulkCreate: (items: T.PrescriptionCreate[]): Promise<ApiBulkCreateResult<number>> =>
+    apiRequest<ApiBulkCreateResult<number>>("POST", "/prescription/bulk/", { body: items }),
+  /** PUT /prescription/{prescription_id}/: replaces every field. */
+  update: async (prescription_id: number, body: T.PrescriptionCreate): Promise<T.Prescription> =>
+    apiRequest<T.Prescription>("PUT", `/prescription/${apiSegment(prescription_id)}/`, { body }),
+  /** DELETE /prescription/{prescription_id}/: returns the deleted record. */
+  delete: (prescription_id: number): Promise<T.Prescription> =>
+    apiRequest<T.Prescription>("DELETE", `/prescription/${apiSegment(prescription_id)}/`),
+  /** DELETE /prescription/bulk/ */
+  bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
+    apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/prescription/bulk/", { body: ids }),
 };
 
 /** The Staff routes (/staff/). */

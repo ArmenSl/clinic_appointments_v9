@@ -69,6 +69,16 @@ const Dashboard: React.FC = () => {
             "color": "#5b7a7a",
             "borderRadius": "14px"
           }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/appointments"); }} href="/appointments" {...{"data-navigate-to": "appointments"}}>{"Appointments"}</a>
+        <a id="link_5" style={{
+            "padding": "8px 16px",
+            "fontSize": "0.9rem",
+            "fontWeight": "500",
+            "textDecoration": "none",
+            "transition": "all 0.2s",
+            "background": "transparent",
+            "color": "#5b7a7a",
+            "borderRadius": "14px"
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/prescriptions"); }} href="/prescriptions" {...{"data-navigate-to": "prescriptions"}}>{"Prescriptions"}</a>
       </div>
     </nav>
     <main id="container_main" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
@@ -88,6 +98,7 @@ const Dashboard: React.FC = () => {
         <a id="a_3" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/patients"); }} href="/patients">{"Patients"}</a>
         <a id="a_4" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/doctors"); }} href="/doctors">{"Doctors"}</a>
         <a id="a_5" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/appointments"); }} href="/appointments">{"Appointments"}</a>
+        <a id="a_prescriptions" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/prescriptions"); }} href="/prescriptions">{"Prescriptions"}</a>
       </section>
       <section id="container_section_2" className="ds-section">
         <div id="container_div_3" className="ds-grid-3">

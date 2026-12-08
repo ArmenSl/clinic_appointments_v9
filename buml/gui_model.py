@@ -29,6 +29,7 @@ Patient = Class(name="Patient")
 Doctor = Class(name="Doctor")
 Staff = Class(name="Staff")
 Appointment = Class(name="Appointment")
+Prescription = Class(name="Prescription")
 
 # Person class attributes and methods
 Person_name: Property = Property(name="name", type=StringType)
@@ -54,6 +55,12 @@ Appointment_durationMinutes: Property = Property(name="durationMinutes", type=In
 Appointment_reason: Property = Property(name="reason", type=StringType)
 Appointment_status: Property = Property(name="status", type=AppointmentStatus)
 Appointment.attributes={Appointment_durationMinutes, Appointment_reason, Appointment_startTime, Appointment_status}
+
+# Prescription class attributes and methods
+Prescription_medication: Property = Property(name="medication", type=StringType, visibility="private")
+Prescription_dosage: Property = Property(name="dosage", type=StringType, visibility="private")
+Prescription_instructions: Property = Property(name="instructions", type=StringType, visibility="private")
+Prescription.attributes={Prescription_dosage, Prescription_instructions, Prescription_medication}
 
 # Relationships
 patient: BinaryAssociation = BinaryAssociation(
@@ -91,6 +98,13 @@ appointments_2: BinaryAssociation = BinaryAssociation(
         Property(name="appointments_2", type=Appointment, multiplicity=Multiplicity(0, 9999))
     }
 )
+Prescription_Appointment: BinaryAssociation = BinaryAssociation(
+    name="Prescription_Appointment",
+    ends={
+        Property(name="prescription", type=Prescription, multiplicity=Multiplicity(0, 9999)),
+        Property(name="appointment", type=Appointment, multiplicity=Multiplicity(1, 1))
+    }
+)
 
 # Generalizations
 gen_Patient_Person = Generalization(general=Person, specific=Patient)
@@ -100,8 +114,8 @@ gen_Staff_Person = Generalization(general=Person, specific=Staff)
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Person, Patient, Doctor, Staff, Appointment, AppointmentStatus},
-    associations={patient, doctor, patients, doctors, appointments_2},
+    types={Person, Patient, Doctor, Staff, Appointment, Prescription, AppointmentStatus},
+    associations={patient, doctor, patients, doctors, appointments_2, Prescription_Appointment},
     generalizations={gen_Patient_Person, gen_Doctor_Person, gen_Staff_Person},
     metadata=None
 )
@@ -192,10 +206,20 @@ link_4 = Link(
     display_order=3,
     custom_attributes={"href": "/appointments", "data-navigate-to": "appointments"}
 )
+link_5 = Link(
+    name="link_5",
+    description="Link element",
+    label="Prescriptions",
+    url="/prescriptions",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/prescriptions", "data-navigate-to": "prescriptions"}
+)
 component = ViewContainer(
     name="Component",
     description=" component",
-    view_elements={link, link_2, link_3, link_4},
+    view_elements={link, link_2, link_3, link_4, link_5},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -773,8 +797,8 @@ text_2 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1d3a3a", color_palette="default")),
     display_order=0
 )
-link_5 = Link(
-    name="link_5",
+link_6 = Link(
+    name="link_6",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -783,8 +807,8 @@ link_5 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_6 = Link(
-    name="link_6",
+link_7 = Link(
+    name="link_7",
     description="Link element",
     label="Patients",
     url="/patients",
@@ -793,8 +817,8 @@ link_6 = Link(
     display_order=1,
     custom_attributes={"href": "/patients", "data-navigate-to": "patients"}
 )
-link_7 = Link(
-    name="link_7",
+link_8 = Link(
+    name="link_8",
     description="Link element",
     label="Doctors",
     url="/doctors",
@@ -803,8 +827,8 @@ link_7 = Link(
     display_order=2,
     custom_attributes={"href": "/doctors", "data-navigate-to": "doctors"}
 )
-link_8 = Link(
-    name="link_8",
+link_9 = Link(
+    name="link_9",
     description="Link element",
     label="Appointments",
     url="/appointments",
@@ -813,10 +837,20 @@ link_8 = Link(
     display_order=3,
     custom_attributes={"href": "/appointments", "data-navigate-to": "appointments"}
 )
+link_10 = Link(
+    name="link_10",
+    description="Link element",
+    label="Prescriptions",
+    url="/prescriptions",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/prescriptions", "data-navigate-to": "prescriptions"}
+)
 component_2 = ViewContainer(
     name="Component_2",
     description=" component",
-    view_elements={link_5, link_6, link_7, link_8},
+    view_elements={link_6, link_7, link_8, link_9, link_10},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -1078,8 +1112,8 @@ text_3 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1d3a3a", color_palette="default")),
     display_order=0
 )
-link_9 = Link(
-    name="link_9",
+link_11 = Link(
+    name="link_11",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -1088,8 +1122,8 @@ link_9 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_10 = Link(
-    name="link_10",
+link_12 = Link(
+    name="link_12",
     description="Link element",
     label="Patients",
     url="/patients",
@@ -1098,8 +1132,8 @@ link_10 = Link(
     display_order=1,
     custom_attributes={"href": "/patients", "data-navigate-to": "patients"}
 )
-link_11 = Link(
-    name="link_11",
+link_13 = Link(
+    name="link_13",
     description="Link element",
     label="Doctors",
     url="/doctors",
@@ -1108,8 +1142,8 @@ link_11 = Link(
     display_order=2,
     custom_attributes={"href": "/doctors", "data-navigate-to": "doctors"}
 )
-link_12 = Link(
-    name="link_12",
+link_14 = Link(
+    name="link_14",
     description="Link element",
     label="Appointments",
     url="/appointments",
@@ -1118,10 +1152,20 @@ link_12 = Link(
     display_order=3,
     custom_attributes={"href": "/appointments", "data-navigate-to": "appointments"}
 )
+link_15 = Link(
+    name="link_15",
+    description="Link element",
+    label="Prescriptions",
+    url="/prescriptions",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/prescriptions", "data-navigate-to": "prescriptions"}
+)
 component_3 = ViewContainer(
     name="Component_3",
     description=" component",
-    view_elements={link_9, link_10, link_11, link_12},
+    view_elements={link_11, link_12, link_13, link_14, link_15},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -1391,8 +1435,8 @@ text_4 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1d3a3a", color_palette="default")),
     display_order=0
 )
-link_13 = Link(
-    name="link_13",
+link_16 = Link(
+    name="link_16",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -1401,8 +1445,8 @@ link_13 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_14 = Link(
-    name="link_14",
+link_17 = Link(
+    name="link_17",
     description="Link element",
     label="Patients",
     url="/patients",
@@ -1411,8 +1455,8 @@ link_14 = Link(
     display_order=1,
     custom_attributes={"href": "/patients", "data-navigate-to": "patients"}
 )
-link_15 = Link(
-    name="link_15",
+link_18 = Link(
+    name="link_18",
     description="Link element",
     label="Doctors",
     url="/doctors",
@@ -1421,8 +1465,8 @@ link_15 = Link(
     display_order=2,
     custom_attributes={"href": "/doctors", "data-navigate-to": "doctors"}
 )
-link_16 = Link(
-    name="link_16",
+link_19 = Link(
+    name="link_19",
     description="Link element",
     label="Appointments",
     url="/appointments",
@@ -1431,10 +1475,20 @@ link_16 = Link(
     display_order=3,
     custom_attributes={"href": "/appointments", "data-navigate-to": "appointments"}
 )
+link_20 = Link(
+    name="link_20",
+    description="Link element",
+    label="Prescriptions",
+    url="/prescriptions",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/prescriptions", "data-navigate-to": "prescriptions"}
+)
 component_4 = ViewContainer(
     name="Component_4",
     description=" component",
-    view_elements={link_13, link_14, link_15, link_16},
+    view_elements={link_16, link_17, link_18, link_19, link_20},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -1671,9 +1725,354 @@ main_4 = ViewContainer(
 )
 wrapper_4.view_elements = {nav_4, main_4}
 
+
+# Screen: wrapper_5
+wrapper_5 = Screen(name="wrapper_5", description="Prescriptions", view_elements=set(), route_path="/prescriptions", screen_size="Medium")
+wrapper_5_styling_size = Size(font_family="\'Inter\', system-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif", min_height="100vh")
+wrapper_5_styling_pos = Position()
+wrapper_5_styling_color = Color(background_color="#f2f9f9", text_color="#1d3a3a", color_palette="default")
+wrapper_5_styling = Styling(size=wrapper_5_styling_size, position=wrapper_5_styling_pos, color=wrapper_5_styling_color)
+wrapper_5.styling = wrapper_5_styling
+wrapper_5.component_id = "page-prescriptions"
+text_5 = Text(
+    name="text_5",
+    content="Clinic Appointments",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1d3a3a", color_palette="default")),
+    display_order=0
+)
+link_21 = Link(
+    name="link_21",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+)
+link_22 = Link(
+    name="link_22",
+    description="Link element",
+    label="Patients",
+    url="/patients",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/patients", "data-navigate-to": "patients"}
+)
+link_23 = Link(
+    name="link_23",
+    description="Link element",
+    label="Doctors",
+    url="/doctors",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/doctors", "data-navigate-to": "doctors"}
+)
+link_24 = Link(
+    name="link_24",
+    description="Link element",
+    label="Appointments",
+    url="/appointments",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5b7a7a", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/appointments", "data-navigate-to": "appointments"}
+)
+link_25 = Link(
+    name="link_25",
+    description="Link element",
+    label="Prescriptions",
+    url="/prescriptions",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(11, 119, 209, 0.1)", text_color="#0B77D1", color_palette="default", border_radius="14px")),
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/prescriptions", "data-navigate-to": "prescriptions"}
+)
+component_5 = ViewContainer(
+    name="Component_5",
+    description=" component",
+    view_elements={link_21, link_22, link_23, link_24, link_25},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    display_order=1
+)
+component_5_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+component_5.layout = component_5_layout
+nav_5 = ViewContainer(
+    name="nav_5",
+    description="nav container",
+    view_elements={text_5, component_5},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', system-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3e6e5", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="container_nav_5",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"]
+)
+nav_5_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+nav_5.layout = nav_5_layout
+h1_5 = Text(
+    name="h1_5",
+    content="Prescriptions",
+    description="Text element",
+    tag_name="h1",
+    display_order=0,
+    css_classes=["ds-heading"]
+)
+p_12 = Text(
+    name="p_12",
+    content="Review and manage prescriptions linked to appointments.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+th = Text(
+    name="th",
+    content="medication",
+    description="Text element",
+    tag_name="th",
+    display_order=0
+)
+th_2 = Text(
+    name="th_2",
+    content="dosage",
+    description="Text element",
+    tag_name="th",
+    display_order=1
+)
+th_3 = Text(
+    name="th_3",
+    content="instructions",
+    description="Text element",
+    tag_name="th",
+    display_order=2
+)
+th_4 = Text(
+    name="th_4",
+    content="Appointment",
+    description="Text element",
+    tag_name="th",
+    display_order=3
+)
+tr = ViewContainer(
+    name="tr",
+    description="tr container",
+    view_elements={th, th_2, th_3, th_4},
+    component_id="container_tr",
+    tag_name="tr",
+    display_order=0
+)
+thead = ViewContainer(
+    name="thead",
+    description="thead container",
+    view_elements={tr},
+    component_id="container_thead",
+    tag_name="thead",
+    display_order=0
+)
+td = Text(
+    name="td",
+    content="Amoxicillin",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_2 = Text(
+    name="td_2",
+    content="500 mg",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_3 = Text(
+    name="td_3",
+    content="Take as directed",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_4 = Text(
+    name="td_4",
+    content="Appointment",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_2 = ViewContainer(
+    name="tr_2",
+    description="tr container",
+    view_elements={td, td_2, td_3, td_4},
+    component_id="container_tr_2",
+    tag_name="tr",
+    display_order=0
+)
+td_5 = Text(
+    name="td_5",
+    content="Lisinopril",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_6 = Text(
+    name="td_6",
+    content="10 mg",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_7 = Text(
+    name="td_7",
+    content="Take once daily",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_8 = Text(
+    name="td_8",
+    content="Appointment",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_3 = ViewContainer(
+    name="tr_3",
+    description="tr container",
+    view_elements={td_5, td_6, td_7, td_8},
+    component_id="container_tr_3",
+    tag_name="tr",
+    display_order=1
+)
+td_9 = Text(
+    name="td_9",
+    content="Ibuprofen",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_10 = Text(
+    name="td_10",
+    content="200 mg",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_11 = Text(
+    name="td_11",
+    content="Take with food",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_12 = Text(
+    name="td_12",
+    content="Appointment",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_4 = ViewContainer(
+    name="tr_4",
+    description="tr container",
+    view_elements={td_9, td_10, td_11, td_12},
+    component_id="container_tr_4",
+    tag_name="tr",
+    display_order=2
+)
+td_13 = Text(
+    name="td_13",
+    content="Metformin",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_14 = Text(
+    name="td_14",
+    content="500 mg",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_15 = Text(
+    name="td_15",
+    content="Take with meals",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_16 = Text(
+    name="td_16",
+    content="Appointment",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_5 = ViewContainer(
+    name="tr_5",
+    description="tr container",
+    view_elements={td_13, td_14, td_15, td_16},
+    component_id="container_tr_5",
+    tag_name="tr",
+    display_order=3
+)
+tbody = ViewContainer(
+    name="tbody",
+    description="tbody container",
+    view_elements={tr_2, tr_3, tr_4, tr_5},
+    component_id="container_tbody",
+    tag_name="tbody",
+    display_order=1
+)
+table = ViewContainer(
+    name="table",
+    description="table component",
+    view_elements={thead, tbody},
+    tag_name="table",
+    display_order=0,
+    css_classes=["ds-table"]
+)
+div_35 = ViewContainer(
+    name="div_35",
+    description="div container",
+    view_elements={table},
+    component_id="container_div_35",
+    tag_name="div",
+    display_order=0,
+    css_classes=["ds-table-wrap"]
+)
+div_34 = ViewContainer(
+    name="div_34",
+    description="div container",
+    view_elements={div_35},
+    component_id="container_div_34",
+    tag_name="div",
+    display_order=2,
+    css_classes=["ds-card"]
+)
+section_15 = ViewContainer(
+    name="section_15",
+    description="section container",
+    view_elements={h1_5, p_12, div_34},
+    component_id="container_section_15",
+    tag_name="section",
+    display_order=0,
+    css_classes=["ds-section"]
+)
+main_5 = ViewContainer(
+    name="main_5",
+    description="main container",
+    view_elements={section_15},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="container_main_5",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"]
+)
+wrapper_5.view_elements = {nav_5, main_5}
+
 gui_module = Module(
     name="GUI_Module",
-    screens={wrapper, wrapper_2, wrapper_3, wrapper_4}
+    screens={wrapper, wrapper_2, wrapper_3, wrapper_4, wrapper_5}
 )
 
 # GUI Model

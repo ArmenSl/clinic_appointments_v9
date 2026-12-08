@@ -19,22 +19,23 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 
 - Primary key `id` (int); path parameter `appointment_id` (int).
 - Record (what reads return): `id` int, `durationMinutes` int, `reason` str, `startTime` datetime, `status` "SCHEDULED" | "DONE" | "CANCELLED", `doctor_id` int, `patient_id` int
-- `AppointmentCreate` (POST and PUT body; PUT replaces every field): `durationMinutes` (int, required), `reason` (str, required), `startTime` (datetime, required), `status` ("SCHEDULED" | "DONE" | "CANCELLED", required), `managedByStaff` (int[], optional, nullable), `doctor` (int, required), `patient` (int, required)
-- `?detailed=true` adds: `doctor` Doctor | null, `patient` Patient | null, `managedByStaff` Staff[]
+- `AppointmentCreate` (POST and PUT body; PUT replaces every field): `durationMinutes` (int, required), `reason` (str, required), `startTime` (datetime, required), `status` ("SCHEDULED" | "DONE" | "CANCELLED", required), `prescription` (int[], optional, nullable), `managedByStaff` (int[], optional, nullable), `doctor` (int, required), `patient` (int, required)
+- `?detailed=true` adds: `doctor` Doctor | null, `patient` Patient | null, `managedByStaff` Staff[], `prescription` Prescription[]
 
 - `GET /appointment/`; query `detailed` bool = false -> `Appointment[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
 - `GET /appointment/count/` -> `{"count": int}`
 - `GET /appointment/paginated/`; query `skip` int = 0, `limit` int = 100, `detailed` bool = false -> `{"total": int, "skip": int, "limit": int, "data": Appointment[]}`; with `detailed=true` and relations each item of `data` is shaped like GET by id
 - `GET /appointment/search/`; query `durationMinutes` int, `reason` str (substring match) -> `Appointment[]` (a JSON array)
-- `GET /appointment/{appointment_id}/` -> `{"appointment": Appointment, "staff_ids": int[]}` (the record is under `"appointment"`)
-- `POST /appointment/`; body `AppointmentCreate` -> `{"appointment": Appointment, "staff_ids": int[]}` (the record is under `"appointment"`)
+- `GET /appointment/{appointment_id}/` -> `{"appointment": Appointment, "staff_ids": int[], "prescription_ids": int[]}` (the record is under `"appointment"`)
+- `POST /appointment/`; body `AppointmentCreate` -> `{"appointment": Appointment, "staff_ids": int[], "prescription_ids": int[]}` (the record is under `"appointment"`)
 - `POST /appointment/bulk/`; body `AppointmentCreate[]` (a JSON array) -> `{"created_count": int, "created_ids": int[], "message": str}`
 - `DELETE /appointment/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
-- `PUT /appointment/{appointment_id}/`; body `AppointmentCreate` -> `{"appointment": Appointment, "staff_ids": int[]}` (the record is under `"appointment"`)
+- `PUT /appointment/{appointment_id}/`; body `AppointmentCreate` -> `{"appointment": Appointment, "staff_ids": int[], "prescription_ids": int[]}` (the record is under `"appointment"`)
 - `DELETE /appointment/{appointment_id}/` -> `Appointment` record
 - `POST /appointment/{appointment_id}/managedByStaff/{staff_id}/` -> `{"message": str}`
 - `DELETE /appointment/{appointment_id}/managedByStaff/{staff_id}/` -> `{"message": str}`
 - `GET /appointment/{appointment_id}/managedByStaff/` -> `{"appointment_id": id, "managedByStaff_count": int, "managedByStaff": Staff[]}`
+- `GET /appointment/{appointment_id}/prescription/` -> `{"appointment_id": id, "prescription_count": int, "prescription": Prescription[]}`
 
 ## Doctor
 
@@ -94,6 +95,24 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /person/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /person/{person_id}/`; body `PersonCreate` -> `Person` record
 - `DELETE /person/{person_id}/` -> `Person` record
+
+## Prescription
+
+- Primary key `id` (int); path parameter `prescription_id` (int).
+- Record (what reads return): `id` int, `dosage` str, `instructions` str, `medication` str, `appointment_id` int
+- `PrescriptionCreate` (POST and PUT body; PUT replaces every field): `dosage` (str, required), `instructions` (str, required), `medication` (str, required), `appointment` (int, required)
+- `?detailed=true` adds: `appointment` Appointment | null
+
+- `GET /prescription/`; query `detailed` bool = false -> `Prescription[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
+- `GET /prescription/count/` -> `{"count": int}`
+- `GET /prescription/paginated/`; query `skip` int = 0, `limit` int = 100, `detailed` bool = false -> `{"total": int, "skip": int, "limit": int, "data": Prescription[]}`; with `detailed=true` and relations each item of `data` is shaped like GET by id
+- `GET /prescription/search/`; query `dosage` str (substring match), `instructions` str (substring match), `medication` str (substring match) -> `Prescription[]` (a JSON array)
+- `GET /prescription/{prescription_id}/` -> `{"prescription": Prescription}` (the record is under `"prescription"`)
+- `POST /prescription/`; body `PrescriptionCreate` -> `Prescription` record
+- `POST /prescription/bulk/`; body `PrescriptionCreate[]` (a JSON array) -> `{"created_count": int, "created_ids": int[], "message": str}`
+- `DELETE /prescription/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
+- `PUT /prescription/{prescription_id}/`; body `PrescriptionCreate` -> `Prescription` record
+- `DELETE /prescription/{prescription_id}/` -> `Prescription` record
 
 ## Staff
 

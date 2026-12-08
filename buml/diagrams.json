@@ -28,7 +28,7 @@
           "id": "e265eafb-e3e6-43c2-bb36-9ce30f71e916",
           "title": "Class Diagram",
           "model": {
-            "id": "pzgy8jz3ax",
+            "id": "zz1at1d5ode",
             "version": "4.0.0",
             "title": "ClinicAppointments",
             "type": "ClassDiagram",
@@ -233,6 +233,44 @@
                   "width": 220,
                   "height": 140
                 }
+              },
+              {
+                "id": "class_zjp12cegl_mxexh7l9_ten",
+                "width": 220,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": 490,
+                  "y": -528
+                },
+                "data": {
+                  "name": "Prescription",
+                  "attributes": [
+                    {
+                      "id": "attr_c5khgxlo4_mxexh7l9_3vv",
+                      "name": "medication",
+                      "attributeType": "str",
+                      "visibility": "private"
+                    },
+                    {
+                      "id": "attr_f7ruvdefu_mxexh7l9_0ui",
+                      "name": "dosage",
+                      "attributeType": "str",
+                      "visibility": "private"
+                    },
+                    {
+                      "id": "attr_h5crtn8vx_mxexh7l9_b52",
+                      "name": "instructions",
+                      "attributeType": "str",
+                      "visibility": "private"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 140
+                }
               }
             ],
             "edges": [
@@ -386,11 +424,30 @@
                   "sourceNavigable": true,
                   "targetNavigable": true
                 }
+              },
+              {
+                "id": "rel_o5exnpfyd_mxexh7l9_stt",
+                "source": "class_zjp12cegl_mxexh7l9_ten",
+                "target": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                "type": "ClassBidirectional",
+                "sourceHandle": "left",
+                "targetHandle": "right",
+                "data": {
+                  "name": "",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "",
+                  "targetRole": "",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
               }
             ],
             "assessments": {}
           },
-          "lastUpdate": "2026-12-08T16:26:05.461Z"
+          "lastUpdate": "2026-12-08T16:43:04.291Z"
         }
       ],
       "GUINoCodeDiagram": [
@@ -555,6 +612,29 @@
                                     {
                                       "type": "textnode",
                                       "content": "Appointments"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/prescriptions",
+                                    "data-navigate-to": "prescriptions"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Prescriptions"
                                     }
                                   ]
                                 }
@@ -1226,6 +1306,29 @@
                                       "content": "Appointments"
                                     }
                                   ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/prescriptions",
+                                    "data-navigate-to": "prescriptions"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Prescriptions"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -1608,6 +1711,29 @@
                                     {
                                       "type": "textnode",
                                       "content": "Appointments"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/prescriptions",
+                                    "data-navigate-to": "prescriptions"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Prescriptions"
                                     }
                                   ]
                                 }
@@ -2003,6 +2129,29 @@
                                       "content": "Appointments"
                                     }
                                   ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/prescriptions",
+                                    "data-navigate-to": "prescriptions"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Prescriptions"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -2219,6 +2368,378 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "Prescriptions",
+                "route_path": "/prescriptions",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f2f9f9",
+                        "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                        "color": "#1d3a3a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3e6e5",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1d3a3a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Clinic Appointments"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/patients",
+                                    "data-navigate-to": "patients"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Patients"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/doctors",
+                                    "data-navigate-to": "doctors"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Doctors"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/appointments",
+                                    "data-navigate-to": "appointments"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Appointments"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/prescriptions",
+                                    "data-navigate-to": "prescriptions"
+                                  },
+                                  "style": {
+                                    "color": "#0B77D1",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "rgba(11, 119, 209, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Prescriptions"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "ds-section"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "attributes": {
+                                    "class": "ds-heading"
+                                  },
+                                  "content": "Prescriptions",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Review and manage prescriptions linked to appointments.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "table",
+                                          "attributes": {
+                                            "class": "ds-table"
+                                          },
+                                          "components": [
+                                            {
+                                              "tagName": "thead",
+                                              "components": [
+                                                {
+                                                  "tagName": "tr",
+                                                  "components": [
+                                                    {
+                                                      "tagName": "th",
+                                                      "content": "medication"
+                                                    },
+                                                    {
+                                                      "tagName": "th",
+                                                      "content": "dosage"
+                                                    },
+                                                    {
+                                                      "tagName": "th",
+                                                      "content": "instructions"
+                                                    },
+                                                    {
+                                                      "tagName": "th",
+                                                      "content": "Appointment"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "tagName": "tbody",
+                                              "components": [
+                                                {
+                                                  "tagName": "tr",
+                                                  "components": [
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Amoxicillin"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "500 mg"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Take as directed"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Appointment"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "tagName": "tr",
+                                                  "components": [
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Lisinopril"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "10 mg"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Take once daily"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Appointment"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "tagName": "tr",
+                                                  "components": [
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Ibuprofen"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "200 mg"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Take with food"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Appointment"
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "tagName": "tr",
+                                                  "components": [
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Metformin"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "500 mg"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Take with meals"
+                                                    },
+                                                    {
+                                                      "tagName": "td",
+                                                      "content": "Appointment"
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ],
+                "id": "page-prescriptions"
               }
             ],
             "styles": [
@@ -3016,7 +3537,7 @@
             "symbols": [],
             "version": "0.21.13"
           },
-          "lastUpdate": "2026-12-08T16:26:53.372Z",
+          "lastUpdate": "2026-12-08T16:43:09.283Z",
           "references": {
             "ClassDiagram": "e265eafb-e3e6-43c2-bb36-9ce30f71e916"
           }
@@ -3114,25 +3635,88 @@
           "role": "assistant",
           "content": "Spec-Driven Agent generation finished successfully.",
           "at": "2026-12-08T16:33:35.564Z"
+        },
+        {
+          "role": "user",
+          "content": "Change the model: add a class Prescription (medication, dosage, instructions); each prescription belongs to one appointment, and an appointment can have several prescriptions. Add a Prescriptions table screen.",
+          "at": "2026-12-08T16:42:45.428Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applied 2 changes:\n- Added the **Prescription** class with attributes: `medication`, `dosage`, `instructions`.\n- Added relationship to **Prescription \u2192 Appointment**.",
+          "at": "2026-12-08T16:43:03.998Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Added a new page named **Prescriptions**.",
+          "at": "2026-12-08T16:43:09.289Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 20360,
+            "outputTokens": 1502,
+            "cachedTokens": 5483,
+            "costUsd": 0.002294
+          }
+        },
+        {
+          "role": "user",
+          "content": "Update the generated app with these model changes.",
+          "at": "2026-12-08T16:43:39.541Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T16:43:54.941Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 6056,
+            "outputTokens": 338,
+            "cachedTokens": 6053,
+            "costUsd": 0.00023
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T16:44:28.072Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T16:44:28.217Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Updated **15** files of your application. **85%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T16:48:38.605Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent finished updating your application.",
+          "at": "2026-12-08T16:48:38.687Z"
         }
       ],
-      "updatedAt": "2026-12-08T16:33:37.065Z"
+      "updatedAt": "2026-12-08T16:48:40.188Z"
     },
     "assistantUsage": {
       "34dfb5dc-1991-4191-ac0e-f7dfcf43db4f": {
-        "turns": 2,
-        "inputTokens": 30983,
-        "outputTokens": 12429,
-        "cachedTokens": 5483,
-        "costUsd": 0.081522,
+        "turns": 4,
+        "inputTokens": 57399,
+        "outputTokens": 14269,
+        "cachedTokens": 17019,
+        "costUsd": 0.084046,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 2,
-            "inputTokens": 11608,
-            "outputTokens": 541,
-            "cachedTokens": 5483,
-            "costUsd": 0.000938,
+            "turns": 4,
+            "inputTokens": 38024,
+            "outputTokens": 2381,
+            "cachedTokens": 17019,
+            "costUsd": 0.003462,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -3155,7 +3739,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T16:26:57.275Z"
+        "updatedAt": "2026-12-08T16:43:54.931Z"
       }
     },
     "attribution": {
@@ -3239,6 +3823,18 @@
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
       },
+      "attr_c5khgxlo4_mxexh7l9_3vv": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:53:47Z"
+      },
+      "attr_f7ruvdefu_mxexh7l9_0ui": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:53:47Z"
+      },
+      "attr_h5crtn8vx_mxexh7l9_b52": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:53:47Z"
+      },
       "b2359816-e6a8-4cd6-b79d-882a75466ae4": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
@@ -3255,6 +3851,10 @@
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
       },
+      "class_zjp12cegl_mxexh7l9_ten": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:53:47Z"
+      },
       "f4907336-96ae-4d87-aa0c-deb839d7fcc6": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
@@ -3266,10 +3866,14 @@
       "fd560ec3-2c73-438a-aaf5-620c898e1702": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "rel_o5exnpfyd_mxexh7l9_stt": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:53:47Z"
       }
     }
   },
-  "exportedAt": "2026-12-08T16:33:41.660Z",
+  "exportedAt": "2026-12-08T16:53:42.958Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",

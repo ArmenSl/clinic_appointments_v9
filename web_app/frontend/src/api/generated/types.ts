@@ -25,6 +25,7 @@ export interface AppointmentCreate {
   reason: string;
   startTime: string;
   status: AppointmentStatus;
+  prescription?: number[] | null;
   managedByStaff?: number[] | null;
   doctor: number;
   patient: number;
@@ -35,6 +36,7 @@ export interface AppointmentDetailed extends Appointment {
   doctor: Doctor | null;
   patient: Patient | null;
   managedByStaff: Staff[];
+  prescription: Prescription[];
 }
 
 /** Filters of GET /appointment/search/: text matches a substring, any other value exactly. */
@@ -129,6 +131,35 @@ export interface PersonSearch {
   email?: string;
   name?: string;
   phone?: string;
+}
+
+/** Prescription as every read returns it. */
+export interface Prescription {
+  id: number;
+  dosage: string;
+  instructions: string;
+  medication: string;
+  appointment_id: number;
+}
+
+/** The body that creates or updates Prescription (PUT replaces every field). */
+export interface PrescriptionCreate {
+  dosage: string;
+  instructions: string;
+  medication: string;
+  appointment: number;
+}
+
+/** Prescription with its related records (GET /prescription/?detailed=true). */
+export interface PrescriptionDetailed extends Prescription {
+  appointment: Appointment | null;
+}
+
+/** Filters of GET /prescription/search/: text matches a substring, any other value exactly. */
+export interface PrescriptionSearch {
+  dosage?: string;
+  instructions?: string;
+  medication?: string;
 }
 
 /** Staff as every read returns it. */

@@ -52,6 +52,12 @@ def get_all_appointment(detailed: bool = False, database: Session = Depends(get_
                 related_staff_dict = related_staff_obj.__dict__.copy()
                 related_staff_dict.pop('_sa_instance_state', None)
                 item_dict['managedByStaff'].append(related_staff_dict)
+            related_prescription_list = database.query(Prescription).filter(Prescription.appointment_id == db_appointment.id).all()
+            item_dict['prescription'] = []
+            for related_prescription_obj in related_prescription_list:
+                related_prescription_dict = related_prescription_obj.__dict__.copy()
+                related_prescription_dict.pop('_sa_instance_state', None)
+                item_dict['prescription'].append(related_prescription_dict)
 
             result.append(item_dict)
         return result
@@ -85,10 +91,11 @@ def get_paginated_appointment(skip: int = 0, limit: int = 100, detailed: bool = 
     result = []
     for db_appointment in appointment_list:
         related_staff_ids = database.query(appointments_2.c["managedByStaff"]).filter(appointments_2.c["appointments_2"] == db_appointment.id).all()
+        prescription_ids = database.query(Prescription.id).filter(Prescription.appointment_id == db_appointment.id).all()
         item_data = {
             "appointment": db_appointment,
             "staff_ids": [x[0] for x in related_staff_ids],
-        }
+            "prescription_ids": [x[0] for x in prescription_ids]        }
         result.append(item_data)
     return {
         "total": total,
@@ -121,10 +128,11 @@ async def get_appointment(appointment_id: int, database: Session = Depends(get_d
         raise HTTPException(status_code=404, detail="Appointment not found")
 
     related_staff_ids = database.query(appointments_2.c["managedByStaff"]).filter(appointments_2.c["appointments_2"] == db_appointment.id).all()
+    prescription_ids = database.query(Prescription.id).filter(Prescription.appointment_id == db_appointment.id).all()
     response_data = {
         "appointment": db_appointment,
         "staff_ids": [x[0] for x in related_staff_ids],
-}
+        "prescription_ids": [x[0] for x in prescription_ids]}
     return response_data
 
 
@@ -158,6 +166,18 @@ async def create_appointment(appointment_data: AppointmentCreate, database: Sess
     database.flush()
     database.refresh(db_appointment)
 
+    if appointment_data.prescription:
+        # Validate that all Prescription IDs exist
+        for related_prescription_id in appointment_data.prescription:
+            related_prescription = database.query(Prescription).filter(Prescription.id == related_prescription_id).first()
+            if not related_prescription:
+                raise HTTPException(status_code=400, detail=f"Prescription with id {related_prescription_id} not found")
+
+        # Update the related entities with the new foreign key
+        database.query(Prescription).filter(Prescription.id.in_(appointment_data.prescription)).update(
+            {Prescription.appointment_id: db_appointment.id}, synchronize_session=False
+        )
+        database.flush()
 
 
     if appointment_data.managedByStaff:
@@ -171,10 +191,11 @@ async def create_appointment(appointment_data: AppointmentCreate, database: Sess
 
 
     related_staff_ids = database.query(appointments_2.c["managedByStaff"]).filter(appointments_2.c["appointments_2"] == db_appointment.id).all()
+    prescription_ids = database.query(Prescription.id).filter(Prescription.appointment_id == db_appointment.id).all()
     response_data = {
         "appointment": db_appointment,
         "staff_ids": [x[0] for x in related_staff_ids],
-    }
+        "prescription_ids": [x[0] for x in prescription_ids]    }
     database.commit()
     database.refresh(db_appointment)
     return response_data
@@ -183,7 +204,7 @@ async def create_appointment(appointment_data: AppointmentCreate, database: Sess
 @router.post("/appointment/bulk/", response_model=None, tags=["Appointment"])
 async def bulk_create_appointment(items: list[AppointmentCreate], database: Session = Depends(get_db)) -> dict:
     """Create multiple Appointment entities at once"""
-    if any(getattr(item, field, None) for item in items for field in ['managedByStaff']):
+    if any(getattr(item, field, None) for item in items for field in ['managedByStaff', 'prescription']):
         raise HTTPException(status_code=422, detail="Bulk creation of Appointment with relationships is not supported; use POST /appointment/ to validate and persist its relationships")
     created_items = []
     errors = []
@@ -229,6 +250,10 @@ async def bulk_create_appointment(items: list[AppointmentCreate], database: Sess
 @router.delete("/appointment/bulk/", response_model=None, tags=["Appointment"])
 async def bulk_delete_appointment(ids: list[int], database: Session = Depends(get_db)) -> dict:
     """Delete multiple Appointment entities at once"""
+    # Aggregate deletion must account for every related lower bound. Until it
+    # shares that validation, use the guarded individual delete endpoint.
+    if ids:
+        raise HTTPException(status_code=409, detail="Bulk deletion of Appointment can violate required relationships and is not supported; use the individual DELETE /appointment/ endpoint")
     deleted_count = 0
     not_found = []
 
@@ -271,6 +296,24 @@ async def update_appointment(appointment_id: int, appointment_data: AppointmentC
         if not related_patient:
             raise HTTPException(status_code=400, detail="Patient not found")
         setattr(db_appointment, 'patient_id', appointment_data.patient)
+    if appointment_data.prescription is not None:
+        requested_prescription = set(appointment_data.prescription)
+        current_prescription = {
+            getattr(item, 'id')
+            for item in database.query(Prescription).filter(Prescription.appointment_id == db_appointment.id).all()
+        }
+        prescription_to_detach = current_prescription - requested_prescription
+        if prescription_to_detach:
+            raise HTTPException(status_code=409, detail="Prescription " + ", ".join(str(item) for item in sorted(prescription_to_detach)) + " requires a appointment: reassign it instead of removing it")
+        prescription_to_attach = requested_prescription - current_prescription
+        for related_prescription_id in prescription_to_attach:
+            related_prescription = database.query(Prescription).filter(Prescription.id == related_prescription_id).first()
+            if not related_prescription:
+                raise HTTPException(status_code=400, detail="Prescription with id " + str(related_prescription_id) + " not found")
+        if prescription_to_attach:
+            database.query(Prescription).filter(Prescription.id.in_(prescription_to_attach)).update(
+                {Prescription.appointment_id: db_appointment.id}, synchronize_session=False
+            )
     if appointment_data.managedByStaff is not None:
         existing_related_staff_ids = [assoc._mapping["managedByStaff"] for assoc in database.execute(
             appointments_2.select().where(appointments_2.c["appointments_2"] == db_appointment.id))]
@@ -292,10 +335,11 @@ async def update_appointment(appointment_id: int, appointment_data: AppointmentC
     database.refresh(db_appointment)
 
     related_staff_ids = database.query(appointments_2.c["managedByStaff"]).filter(appointments_2.c["appointments_2"] == db_appointment.id).all()
+    prescription_ids = database.query(Prescription.id).filter(Prescription.appointment_id == db_appointment.id).all()
     response_data = {
         "appointment": db_appointment,
         "staff_ids": [x[0] for x in related_staff_ids],
-    }
+        "prescription_ids": [x[0] for x in prescription_ids]    }
     return response_data
 
 
@@ -307,6 +351,11 @@ def appointment_delete_conflict(db_appointment, deleting=None, wholes=()):
     if deleting is None:
         state = sa_inspect(db_appointment)
         deleting = [db_appointment] + [item[0] for item in state.mapper.cascade_iterator("delete", state)]
+    related_prescription = db_appointment.prescription
+    for related in (list(related_prescription) if isinstance(related_prescription, list) else [item for item in [related_prescription] if item is not None]):
+        remaining = 0
+        if related not in deleting and remaining < 1:
+            return "Prescription " + str(getattr(related, 'id')) + " requires at least 1 appointment"
     return None
 
 
@@ -401,5 +450,20 @@ async def get_managedByStaff_of_appointment(appointment_id: int, database: Sessi
         "managedByStaff": related_staff_list
     }
 
+
+@router.get("/appointment/{appointment_id}/prescription/", response_model=None, tags=["Appointment Relationships"])
+async def get_prescription_of_appointment(appointment_id: int, database: Session = Depends(get_db)):
+    """Get all Prescription entities related to this Appointment through prescription"""
+    db_appointment = database.query(Appointment).filter(Appointment.id == appointment_id).first()
+    if db_appointment is None:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+
+    prescription_list = database.query(Prescription).filter(Prescription.appointment_id == appointment_id).all()
+
+    return {
+        "appointment_id": appointment_id,
+        "prescription_count": len(prescription_list),
+        "prescription": prescription_list
+    }
 
 

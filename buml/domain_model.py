@@ -29,6 +29,7 @@ Patient = Class(name="Patient")
 Doctor = Class(name="Doctor")
 Staff = Class(name="Staff")
 Appointment = Class(name="Appointment")
+Prescription = Class(name="Prescription")
 
 # Person class attributes and methods
 Person_name: Property = Property(name="name", type=StringType)
@@ -54,6 +55,12 @@ Appointment_durationMinutes: Property = Property(name="durationMinutes", type=In
 Appointment_reason: Property = Property(name="reason", type=StringType)
 Appointment_status: Property = Property(name="status", type=AppointmentStatus)
 Appointment.attributes={Appointment_durationMinutes, Appointment_reason, Appointment_startTime, Appointment_status}
+
+# Prescription class attributes and methods
+Prescription_medication: Property = Property(name="medication", type=StringType, visibility="private")
+Prescription_dosage: Property = Property(name="dosage", type=StringType, visibility="private")
+Prescription_instructions: Property = Property(name="instructions", type=StringType, visibility="private")
+Prescription.attributes={Prescription_dosage, Prescription_instructions, Prescription_medication}
 
 # Relationships
 patient: BinaryAssociation = BinaryAssociation(
@@ -91,6 +98,13 @@ appointments_2: BinaryAssociation = BinaryAssociation(
         Property(name="appointments_2", type=Appointment, multiplicity=Multiplicity(0, 9999))
     }
 )
+Prescription_Appointment: BinaryAssociation = BinaryAssociation(
+    name="Prescription_Appointment",
+    ends={
+        Property(name="prescription", type=Prescription, multiplicity=Multiplicity(0, 9999)),
+        Property(name="appointment", type=Appointment, multiplicity=Multiplicity(1, 1))
+    }
+)
 
 # Generalizations
 gen_Patient_Person = Generalization(general=Person, specific=Patient)
@@ -100,8 +114,8 @@ gen_Staff_Person = Generalization(general=Person, specific=Staff)
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Person, Patient, Doctor, Staff, Appointment, AppointmentStatus},
-    associations={patient, doctor, patients, doctors, appointments_2},
+    types={Person, Patient, Doctor, Staff, Appointment, Prescription, AppointmentStatus},
+    associations={patient, doctor, patients, doctors, appointments_2, Prescription_Appointment},
     generalizations={gen_Patient_Person, gen_Doctor_Person, gen_Staff_Person},
     metadata=None
 )

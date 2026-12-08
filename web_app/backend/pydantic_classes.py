@@ -17,6 +17,21 @@ class AppointmentStatus(Enum):
 ############################################
 # Classes are defined here
 ############################################
+class PrescriptionCreate(BaseModel):
+    dosage: str
+    instructions: str
+    medication: str
+    appointment: int  # N:1 Relationship (mandatory)
+
+    @field_validator('dosage', 'instructions', 'medication')
+    @classmethod
+    def validate_Prescription_text_not_blank(cls, v):
+        """A required text attribute must not be empty or only whitespace."""
+        if not v.strip():
+            raise ValueError("must not be empty")
+        return v
+
+
 class PersonCreate(ABC, BaseModel):
     email: str
     name: str
@@ -80,6 +95,7 @@ class AppointmentCreate(BaseModel):
     managedByStaff: Optional[List[int]] = None  # N:M Relationship (optional)
     doctor: int  # N:1 Relationship (mandatory)
     patient: int  # N:1 Relationship (mandatory)
+    prescription: Optional[List[int]] = None  # 1:N Relationship
 
     @field_validator('reason')
     @classmethod
