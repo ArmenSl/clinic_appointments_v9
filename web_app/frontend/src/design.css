@@ -1,0 +1,83 @@
+/* A design is written against the browser's defaults, which the Tailwind reset
+   imported by index.css (layer base) removes. Restore the ones a page shows:
+   the sizes and weights of headings and the look of a plain button. The rules
+   stay in that layer, so the design's own rules and utility classes win; text
+   colour keeps inheriting, and the runtime components (.bsr-runtime: tables,
+   charts, maps, dialogs) keep their own look. */
+@layer base {
+  .app-main :is(h1, h2, h3, h4, h5, h6):not(.bsr-runtime *) {
+    font-size: revert;
+    font-weight: revert;
+  }
+  .app-main button:not(.bsr-runtime *) {
+    background-color: revert;
+    border: revert;
+    border-radius: revert;
+    padding: revert;
+  }
+}
+
+/* Design stylesheet carried over from the GUI model (GUIModel.stylesheet). */
+*{box-sizing:border-box}
+:root{--ds-primary:#0B77D1;--ds-secondary:#56c0bd;--ds-accent:#148C84;--ds-surface:#ffffff;--ds-background:#f2f9f9;--ds-text:#1d3a3a;--ds-muted:#5b7a7a;--ds-border:#d3e6e5;--ds-radius:14px;--ds-shadow:0 4px 16px rgba(11, 119, 209, 0.12);--ds-space-md:1.25rem;--ds-space-lg:2rem;--ds-font:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;--ds-font-heading:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif}
+.ds-page{margin:0;background-color:#f2f9f9;color:#1d3a3a;font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem;font-weight:400;line-height:1.65;min-height:100vh}
+.ds-container{max-width:1160px;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem;width:100%}
+.ds-section{padding-top:5rem;padding-bottom:5rem;padding-left:1.25rem;padding-right:1.25rem}
+.assistant-main > .ds-section{padding-top:2rem;padding-bottom:2rem}
+.ds-nav{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-top:0.75rem;padding-bottom:0.75rem;padding-left:1.25rem;padding-right:1.25rem;background-color:#ffffff;border-bottom:1px solid #d3e6e5}
+.ds-hero{background:linear-gradient(160deg, #e8f7f6 0%, #d2efee 100%);color:#1d3a3a;padding-top:5rem;padding-bottom:5rem;padding-left:1.25rem;padding-right:1.25rem;text-align:left}
+.ds-hero .ds-heading{color:#1d3a3a}
+.ds-heading{margin:0 0 0.75rem 0;font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:2rem;font-weight:600;line-height:1.15;letter-spacing:-0.02em;color:#1d3a3a}
+.ds-hero h1.ds-heading, .ds-hero .ds-heading{font-size:2.85rem;font-weight:600;letter-spacing:-0.03em;line-height:1.08;max-width:22ch}
+.ds-card{background-color:#ffffff;border:1px solid #d3e6e5;border-radius:14px;padding:2rem;box-shadow:0 1px 2px rgba(29, 58, 58, 0.05), 0 4px 16px rgba(29, 58, 58, 0.06);transition:box-shadow .2s ease, transform .2s ease}
+.ds-card:hover{box-shadow:0 2px 4px rgba(29, 58, 58, 0.06), 0 12px 32px rgba(29, 58, 58, 0.1);transform:translateY(-1px)}
+.ds-grid-2{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:2rem}
+.ds-grid-3{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:2rem}
+@media (max-width: 768px){.ds-grid-2{grid-template-columns:1fr}.ds-grid-3{grid-template-columns:1fr}}
+.ds-kpi{display:flex;flex-direction:column;gap:0.375rem;background-color:#ffffff;border:1px solid #d3e6e5;border-radius:14px;padding:2rem;box-shadow:0 1px 2px rgba(29, 58, 58, 0.05), 0 4px 16px rgba(29, 58, 58, 0.06);transition:box-shadow .2s ease, transform .2s ease}
+.ds-kpi:hover{box-shadow:0 2px 4px rgba(29, 58, 58, 0.06), 0 12px 32px rgba(29, 58, 58, 0.1);transform:translateY(-1px)}
+.ds-kpi-value{font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:2.85rem;font-weight:700;line-height:1.05;letter-spacing:-0.02em;color:#0B77D1}
+.ds-kpi-label{font-size:0.875rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#5b7a7a}
+.ds-table-wrap{overflow-x:auto;background-color:#ffffff;border:1px solid #d3e6e5;border-radius:14px}
+.ds-table{width:100%;border-collapse:collapse;background-color:#ffffff;border:1px solid #d3e6e5;border-radius:14px;overflow:hidden;font-size:1.0625rem;color:#1d3a3a}
+.ds-table th{text-align:left;padding:0.75rem 1rem;background-color:#f2f9f9;border-bottom:2px solid #d3e6e5;font-weight:600;font-size:0.8125rem;letter-spacing:0.02em;text-transform:uppercase;color:#5b7a7a}
+.ds-table td{padding:0.75rem 1rem;border-bottom:1px solid #d3e6e5}
+.ds-table tbody tr:last-child td{border-bottom:none}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.375rem;padding:0.625rem 1.25rem;border:1px solid #d3e6e5;border-radius:14px;background-color:#ffffff;color:#1d3a3a;font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .15s ease, border-color .15s ease, filter .15s ease, transform .15s ease}
+.ds-btn:hover{border-color:#5b7a7a;background-color:#f2f9f9}
+.ds-btn-primary{background:#0B77D1;border-color:#0B77D1;color:#ffffff}
+.ds-btn-primary:hover{filter:brightness(1.08);background:#0B77D1;border-color:#0B77D1;transform:translateY(-1px)}
+.ds-notice{display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1.25rem;background-color:rgba(20, 140, 132, 0.12);border-left:4px solid #148C84;border-radius:14px;color:#1d3a3a;font-size:1.0625rem}
+.ds-badge{display:inline-block;padding:0.125rem 0.5rem;background-color:rgba(20, 140, 132, 0.12);border-radius:999px;color:#148C84;font-size:0.875rem;font-weight:600}
+.ds-field{display:flex;flex-direction:column;gap:0.375rem;margin-bottom:1.25rem}
+.ds-label{font-size:0.875rem;font-weight:600;color:#1d3a3a}
+.ds-input{width:100%;padding:0.5rem 0.75rem;background-color:#ffffff;border:1px solid #d3e6e5;border-radius:14px;color:#1d3a3a;font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:1.0625rem}
+.ds-input:focus{outline:none;border-color:#0B77D1;box-shadow:0 0 0 3px rgba(11, 119, 209, 0.15)}
+.ds-footer{background-color:#56c0bd;color:#ffffff;padding:3rem 1.25rem;font-size:0.875rem}
+.assistant-nav-header{background:#fff;border-bottom:1px solid var(--ds-border);box-shadow:0 2px 18px rgba(20,55,85,.04)}
+.app-head{max-width:1240px;margin:0 auto;padding:38px 28px 25px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+.app-head h1{font-family:'Inter',system-ui,sans-serif;font-size:clamp(27px,3vw,38px);letter-spacing:-.045em;margin:5px 0 8px}
+.app-head p{color:#586d7e;margin:0;line-height:1.6}
+.app-eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0b77d1}
+.app-nav{max-width:1240px;margin:0 auto 20px;padding:0 28px;display:flex;gap:8px;flex-wrap:wrap}
+.app-nav a{padding:10px 16px;border-radius:11px;text-decoration:none;color:#456174;font-weight:650;transition:background .2s,color .2s}
+.app-nav a:hover,.app-nav a:focus-visible{background:#e6f3fc;color:#075b9e;outline:none}
+.app-nav a.app-active{background:#0b77d1;color:white}
+.app-shell{max-width:1240px;margin:0 auto;padding:0 28px 44px}
+.app-shell .ds-section{margin-bottom:24px}
+.app-panel{background:#fff;border:1px solid var(--ds-border);border-radius:18px;padding:24px;box-shadow:0 12px 38px rgba(19,65,95,.045)}
+.app-panel h2,.app-panel h3{margin:0 0 8px;font-size:19px;letter-spacing:-.025em}
+.app-panel p{color:#607385;line-height:1.55}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.app-banner{background:linear-gradient(115deg,#083d68,#0b77d1 66%,#36a9b7);color:#fff;border-radius:20px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.app-banner h2{margin:0 0 7px;font-size:21px}
+.app-banner p{margin:0;color:#dceefa}
+.app-banner a{background:white;color:#075b9e;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:750;white-space:nowrap}
+.app-banner a:hover{background:#e8f5ff}
+.app-note{font-size:13px;color:#617586}
+.app-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app-actions a{font-weight:700;text-decoration:none}
+.app-actions a:hover{text-decoration:underline}
+.app-panel .ds-table-wrap{overflow-x:auto}
+.app-panel :focus-visible,.app-head :focus-visible{outline:3px solid #69c7e3;outline-offset:3px}
+@media (max-width:700px){.app-head{align-items:start;flex-direction:column;padding:25px 18px 18px}.app-nav{padding:0 18px;overflow:auto;flex-wrap:nowrap}.app-shell{padding:0 18px 32px}.app-grid{grid-template-columns:1fr}.app-banner{align-items:start;flex-direction:column}.app-panel{padding:18px}}

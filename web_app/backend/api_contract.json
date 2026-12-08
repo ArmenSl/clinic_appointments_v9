@@ -1,0 +1,2157 @@
+{
+  "contract_version": 1,
+  "model": "Class_Diagram",
+  "base_url": {
+    "env": "VITE_API_URL",
+    "default": "http://localhost:8000"
+  },
+  "trailing_slash": true,
+  "errors": [
+    {
+      "status": "4xx/5xx raised by a route",
+      "body": {
+        "error": "str",
+        "message": "str | object",
+        "detail": "str | object"
+      }
+    },
+    {
+      "status": "422 request validation",
+      "body": {
+        "detail": "[{loc: (str | int)[], msg: str, type: str}]"
+      }
+    },
+    {
+      "status": "500 unhandled exception",
+      "body": "text: Internal Server Error"
+    }
+  ],
+  "enums": {
+    "AppointmentStatus": [
+      "SCHEDULED",
+      "DONE",
+      "CANCELLED"
+    ]
+  },
+  "links": {},
+  "entities": [
+    {
+      "name": "Appointment",
+      "path": "/appointment/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "durationMinutes",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "reason",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "startTime",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "AppointmentStatus",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "doctor_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "patient_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "durationMinutes",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "startTime",
+          "type": "datetime",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "AppointmentStatus",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "managedByStaff",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "doctor",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "patient",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [
+        {
+          "name": "doctor",
+          "type": "Doctor",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "patient",
+          "type": "Patient",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "managedByStaff",
+          "type": "Staff",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "staff_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Doctor",
+      "path": "/doctor/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "specialty",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "specialty",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "appointments_1",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "managedByStaff_1",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "managedByStaff_1",
+          "type": "Staff",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "appointments_1",
+          "type": "Appointment",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "staff_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "appointments_1_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Patient",
+      "path": "/patient/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "birthDate",
+          "type": "date",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "birthDate",
+          "type": "date",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "appointments",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "managedByStaff",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "managedByStaff",
+          "type": "Staff",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "appointments",
+          "type": "Appointment",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "staff_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "appointments_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Person",
+      "path": "/person/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "abstract": true,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [],
+      "record_ids": []
+    },
+    {
+      "name": "Staff",
+      "path": "/staff/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "appointments_2",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "doctors",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "patients",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "appointments_2",
+          "type": "Appointment",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "doctors",
+          "type": "Doctor",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "patients",
+          "type": "Patient",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "appointment_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "doctor_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "patient_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/appointment/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Appointment",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/appointment/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/appointment/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Appointment"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/appointment/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "durationMinutes",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "reason",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Appointment"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/appointment/{appointment_id}/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Appointment",
+        "key": "appointment"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/appointment/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Appointment"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Appointment",
+        "key": "appointment"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/appointment/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Appointment"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/appointment/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/appointment/{appointment_id}/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Appointment"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Appointment",
+        "key": "appointment"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/appointment/{appointment_id}/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Appointment"
+      }
+    },
+    {
+      "entity": "Appointment",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/appointment/{appointment_id}/managedByStaff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedByStaff",
+      "target": "Staff"
+    },
+    {
+      "entity": "Appointment",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/appointment/{appointment_id}/managedByStaff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedByStaff",
+      "target": "Staff"
+    },
+    {
+      "entity": "Appointment",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/appointment/{appointment_id}/managedByStaff/",
+      "path_params": [
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Staff",
+        "key": "managedByStaff",
+        "owner_key": "appointment_id"
+      },
+      "end": "managedByStaff",
+      "target": "Staff"
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/doctor/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Doctor",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/doctor/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/doctor/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Doctor"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/doctor/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "specialty",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Doctor"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/doctor/{doctor_id}/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Doctor",
+        "key": "doctor"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/doctor/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Doctor"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Doctor",
+        "key": "doctor"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/doctor/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Doctor"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/doctor/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/doctor/{doctor_id}/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Doctor"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Doctor",
+        "key": "doctor"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/doctor/{doctor_id}/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Doctor"
+      }
+    },
+    {
+      "entity": "Doctor",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/doctor/{doctor_id}/managedByStaff_1/{staff_id}/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedByStaff_1",
+      "target": "Staff"
+    },
+    {
+      "entity": "Doctor",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/doctor/{doctor_id}/managedByStaff_1/{staff_id}/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedByStaff_1",
+      "target": "Staff"
+    },
+    {
+      "entity": "Doctor",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/doctor/{doctor_id}/managedByStaff_1/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Staff",
+        "key": "managedByStaff_1",
+        "owner_key": "doctor_id"
+      },
+      "end": "managedByStaff_1",
+      "target": "Staff"
+    },
+    {
+      "entity": "Doctor",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/doctor/{doctor_id}/appointments_1/",
+      "path_params": [
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Appointment",
+        "key": "appointments_1",
+        "owner_key": "doctor_id"
+      },
+      "end": "appointments_1",
+      "target": "Appointment"
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/patient/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Patient",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/patient/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/patient/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Patient"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/patient/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Patient"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/patient/{patient_id}/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Patient",
+        "key": "patient"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/patient/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Patient"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Patient",
+        "key": "patient"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/patient/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Patient"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/patient/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/patient/{patient_id}/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Patient"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Patient",
+        "key": "patient"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/patient/{patient_id}/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Patient"
+      }
+    },
+    {
+      "entity": "Patient",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/patient/{patient_id}/managedByStaff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedByStaff",
+      "target": "Staff"
+    },
+    {
+      "entity": "Patient",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/patient/{patient_id}/managedByStaff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedByStaff",
+      "target": "Staff"
+    },
+    {
+      "entity": "Patient",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/patient/{patient_id}/managedByStaff/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Staff",
+        "key": "managedByStaff",
+        "owner_key": "patient_id"
+      },
+      "end": "managedByStaff",
+      "target": "Staff"
+    },
+    {
+      "entity": "Patient",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/patient/{patient_id}/appointments/",
+      "path_params": [
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Appointment",
+        "key": "appointments",
+        "owner_key": "patient_id"
+      },
+      "end": "appointments",
+      "target": "Appointment"
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/person/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Person",
+        "detailed": null
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/person/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/person/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/person/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/person/{person_id}/",
+      "path_params": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Person",
+        "key": "person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/person/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/person/{person_id}/",
+      "path_params": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Person"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/person/{person_id}/",
+      "path_params": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Staff",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/staff/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/staff/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/staff/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "phone",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "role",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/staff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Staff",
+        "key": "staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/staff/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Staff"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Staff",
+        "key": "staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/staff/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Staff"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/staff/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/staff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Staff"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Staff",
+        "key": "staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/staff/{staff_id}/appointments_2/{appointment_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "appointments_2",
+      "target": "Appointment"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/appointments_2/{appointment_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "appointment_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "appointments_2",
+      "target": "Appointment"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/{staff_id}/appointments_2/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Appointment",
+        "key": "appointments_2",
+        "owner_key": "staff_id"
+      },
+      "end": "appointments_2",
+      "target": "Appointment"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/staff/{staff_id}/doctors/{doctor_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "doctors",
+      "target": "Doctor"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/doctors/{doctor_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "doctor_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "doctors",
+      "target": "Doctor"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/{staff_id}/doctors/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Doctor",
+        "key": "doctors",
+        "owner_key": "staff_id"
+      },
+      "end": "doctors",
+      "target": "Doctor"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/staff/{staff_id}/patients/{patient_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "patients",
+      "target": "Patient"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/patients/{patient_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "patient_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "patients",
+      "target": "Patient"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/{staff_id}/patients/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Patient",
+        "key": "patients",
+        "owner_key": "staff_id"
+      },
+      "end": "patients",
+      "target": "Patient"
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "root",
+      "method": "GET",
+      "path": "/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "info"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "health",
+      "method": "GET",
+      "path": "/health",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "health"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "statistics",
+      "method": "GET",
+      "path": "/statistics",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "statistics"
+      }
+    }
+  ]
+}

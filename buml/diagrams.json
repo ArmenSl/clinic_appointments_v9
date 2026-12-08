@@ -7,7 +7,7 @@
     "description": "",
     "owner": "BESSER User",
     "createdAt": "2026-12-08T16:25:01.226Z",
-    "currentDiagramType": "ClassDiagram",
+    "currentDiagramType": "GUINoCodeDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
       "ObjectDiagram": 0,
@@ -22,7 +22,3007 @@
       "NNDiagram": 0,
       "BPMN": 0
     },
-    "diagrams": {},
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "e265eafb-e3e6-43c2-bb36-9ce30f71e916",
+          "title": "Class Diagram",
+          "model": {
+            "id": "pzgy8jz3ax",
+            "version": "4.0.0",
+            "title": "ClinicAppointments",
+            "type": "ClassDiagram",
+            "nodes": [
+              {
+                "id": "86fc732e-7dc2-417e-9428-466b0bd6aada",
+                "width": 220,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": -254,
+                  "y": -528
+                },
+                "data": {
+                  "name": "Person",
+                  "attributes": [
+                    {
+                      "id": "7795cb0e-0129-4f8b-ba59-b6f75b7bd909",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "b958055a-4f88-49fc-9c31-3e7c4a75ef4f",
+                      "name": "phone",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "fd560ec3-2c73-438a-aaf5-620c898e1702",
+                      "name": "email",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": [],
+                  "italic": true,
+                  "stereotype": "Abstract"
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 140
+                }
+              },
+              {
+                "id": "ad7751a7-42d8-428b-9773-04aca109108d",
+                "width": 220,
+                "height": 90,
+                "type": "class",
+                "position": {
+                  "x": -110,
+                  "y": 449
+                },
+                "data": {
+                  "name": "Patient",
+                  "attributes": [
+                    {
+                      "id": "829ee6ca-932f-42a1-97cb-2d725da4e42b",
+                      "name": "birthDate",
+                      "attributeType": "date",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 90
+                }
+              },
+              {
+                "id": "2331b52a-e2bf-482e-adb9-82ed2d39a4de",
+                "width": 220,
+                "height": 90,
+                "type": "class",
+                "position": {
+                  "x": -390,
+                  "y": 449
+                },
+                "data": {
+                  "name": "Doctor",
+                  "attributes": [
+                    {
+                      "id": "85adbb83-99f2-4724-af5d-c6bff40f6966",
+                      "name": "specialty",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 90
+                }
+              },
+              {
+                "id": "f6c271f5-d3c0-4459-b79b-7438001a8adf",
+                "width": 220,
+                "height": 90,
+                "type": "class",
+                "position": {
+                  "x": -254,
+                  "y": -258
+                },
+                "data": {
+                  "name": "Staff",
+                  "attributes": [
+                    {
+                      "id": "b2359816-e6a8-4cd6-b79d-882a75466ae4",
+                      "name": "role",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 90
+                }
+              },
+              {
+                "id": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                "width": 230,
+                "height": 165,
+                "type": "class",
+                "position": {
+                  "x": -254,
+                  "y": 58
+                },
+                "data": {
+                  "name": "Appointment",
+                  "attributes": [
+                    {
+                      "id": "50c6d978-9c68-4d5b-9540-9300a252473f",
+                      "name": "startTime",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "510405b8-fa55-4e8a-85bd-1420b30618ab",
+                      "name": "durationMinutes",
+                      "attributeType": "int",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "3e084b38-cd7a-4e61-a9cb-c8134733b8b0",
+                      "name": "reason",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "7473ff4c-7bdb-4ca3-9990-1475e04f2dcd",
+                      "name": "status",
+                      "attributeType": "AppointmentStatus",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 230,
+                  "height": 165
+                }
+              },
+              {
+                "id": "16c9b023-7591-4aa6-833e-16a3a5fc97a8",
+                "width": 220,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": 190,
+                  "y": -528
+                },
+                "data": {
+                  "name": "AppointmentStatus",
+                  "attributes": [
+                    {
+                      "id": "6a02b80e-33fe-4ba4-a141-6421a308d233",
+                      "name": "SCHEDULED",
+                      "attributeType": "",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "c16fa4e7-3950-492b-baa0-83f1ebafdc4b",
+                      "name": "DONE",
+                      "attributeType": "",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "5a5a18c5-5eed-469c-a377-cb3dccab2ba2",
+                      "name": "CANCELLED",
+                      "attributeType": "",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": [],
+                  "stereotype": "Enumeration"
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 140
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "f4907336-96ae-4d87-aa0c-deb839d7fcc6",
+                "source": "ad7751a7-42d8-428b-9773-04aca109108d",
+                "target": "86fc732e-7dc2-417e-9428-466b0bd6aada",
+                "type": "ClassInheritance",
+                "sourceHandle": "top-right",
+                "targetHandle": "bottom-right",
+                "data": {
+                  "label": "",
+                  "sourceMultiplicity": "1",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "",
+                  "targetRole": "",
+                  "isManuallyLayouted": false,
+                  "points": []
+                }
+              },
+              {
+                "id": "2a5de1d7-6011-4201-90c4-45262dbed7eb",
+                "source": "2331b52a-e2bf-482e-adb9-82ed2d39a4de",
+                "target": "86fc732e-7dc2-417e-9428-466b0bd6aada",
+                "type": "ClassInheritance",
+                "sourceHandle": "top-left",
+                "targetHandle": "bottom-left",
+                "data": {
+                  "label": "",
+                  "sourceMultiplicity": "1",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "",
+                  "targetRole": "",
+                  "isManuallyLayouted": false,
+                  "points": []
+                }
+              },
+              {
+                "id": "c1e0d8b4-69f1-4118-9485-e5afbd5cee03",
+                "source": "f6c271f5-d3c0-4459-b79b-7438001a8adf",
+                "target": "86fc732e-7dc2-417e-9428-466b0bd6aada",
+                "type": "ClassInheritance",
+                "sourceHandle": "top",
+                "targetHandle": "bottom",
+                "data": {
+                  "label": "",
+                  "sourceMultiplicity": "1",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "",
+                  "targetRole": "",
+                  "isManuallyLayouted": false,
+                  "points": []
+                }
+              },
+              {
+                "id": "ad77f124-8814-49af-9ecc-7df7b76227e2",
+                "source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                "target": "ad7751a7-42d8-428b-9773-04aca109108d",
+                "type": "ClassBidirectional",
+                "sourceHandle": "bottom-right",
+                "targetHandle": "top-left",
+                "data": {
+                  "label": "patient",
+                  "name": "patient",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "appointments",
+                  "targetRole": "patient",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "0dcae632-49df-4ac3-9f65-893c84827087",
+                "source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                "target": "2331b52a-e2bf-482e-adb9-82ed2d39a4de",
+                "type": "ClassBidirectional",
+                "sourceHandle": "bottom-left",
+                "targetHandle": "top-right",
+                "data": {
+                  "label": "doctor",
+                  "name": "doctor",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "appointments_1",
+                  "targetRole": "doctor",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "67a42fbc-6a90-4490-82ab-2eecc0559faf",
+                "source": "f6c271f5-d3c0-4459-b79b-7438001a8adf",
+                "target": "ad7751a7-42d8-428b-9773-04aca109108d",
+                "type": "ClassBidirectional",
+                "sourceHandle": "bottom-right",
+                "targetHandle": "top",
+                "data": {
+                  "label": "patients",
+                  "name": "patients",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "managedByStaff",
+                  "targetRole": "patients",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "49b0deb7-0f1b-4cab-83cc-6d6b7aadbfc2",
+                "source": "f6c271f5-d3c0-4459-b79b-7438001a8adf",
+                "target": "2331b52a-e2bf-482e-adb9-82ed2d39a4de",
+                "type": "ClassBidirectional",
+                "sourceHandle": "bottom-left",
+                "targetHandle": "top",
+                "data": {
+                  "label": "doctors",
+                  "name": "doctors",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "managedByStaff_1",
+                  "targetRole": "doctors",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "252728ae-d4ae-4e04-b9bf-7fba517a5675",
+                "source": "f6c271f5-d3c0-4459-b79b-7438001a8adf",
+                "target": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                "type": "ClassBidirectional",
+                "sourceHandle": "bottom",
+                "targetHandle": "top",
+                "data": {
+                  "label": "appointments_2",
+                  "name": "appointments_2",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "managedByStaff",
+                  "targetRole": "appointments_2",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              }
+            ],
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-08T16:26:05.461Z"
+        }
+      ],
+      "GUINoCodeDiagram": [
+        {
+          "id": "963cc1f4-b8fc-440e-b491-c30fb3f9c7f6",
+          "title": "GUI Diagram",
+          "model": {
+            "pages": [
+              {
+                "id": "page-dashboard",
+                "name": "Dashboard",
+                "route_path": "/dashboard",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f2f9f9",
+                        "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                        "color": "#1d3a3a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3e6e5",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1d3a3a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Clinic Appointments"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#0B77D1",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "rgba(11, 119, 209, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/patients",
+                                    "data-navigate-to": "patients"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Patients"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/doctors",
+                                    "data-navigate-to": "doctors"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Doctors"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/appointments",
+                                    "data-navigate-to": "appointments"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Appointments"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "header",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-eyebrow"
+                                      },
+                                      "content": "Clinic workspace",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "h1",
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "See your patient roster, care team and appointment activity in one place.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "ds-btn ds-btn-primary",
+                                        "href": "/appointments"
+                                      },
+                                      "content": "Manage appointments",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-nav"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Workspace navigation",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "class": "app-active",
+                                    "href": "/dashboard"
+                                  },
+                                  "content": "Dashboard",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/patients"
+                                  },
+                                  "content": "Patients",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/doctors"
+                                  },
+                                  "content": "Doctors",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/appointments"
+                                  },
+                                  "content": "Appointments",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "ds-section"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-grid-3"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "app-eyebrow"
+                                          },
+                                          "content": "At a glance",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-grid"
+                                          },
+                                          "components": [
+                                            {
+                                              "tagName": "div",
+                                              "attributes": {
+                                                "class": "app-panel"
+                                              },
+                                              "components": [
+                                                {
+                                                  "type": "metric-card",
+                                                  "attributes": {
+                                                    "class": "metric-card-component",
+                                                    "metric-title": "Total patients",
+                                                    "value-color": "#2c3e50",
+                                                    "value-size": "32",
+                                                    "show-trend": "false",
+                                                    "positive-color": "#27ae60",
+                                                    "negative-color": "#e74c3c",
+                                                    "format": "number",
+                                                    "data-source": "ad7751a7-42d8-428b-9773-04aca109108d",
+                                                    "aggregation": "count"
+                                                  },
+                                                  "style": {
+                                                    "width": "100%",
+                                                    "min-height": "140px",
+                                                    "margin": "8px 0"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "app-eyebrow"
+                                          },
+                                          "content": "Care team",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-panel"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Total doctors",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "2331b52a-e2bf-482e-adb9-82ed2d39a4de",
+                                                "aggregation": "count"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "app-eyebrow"
+                                          },
+                                          "content": "Scheduled care",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-panel"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Scheduled appointments",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                                                "aggregation": "count",
+                                                "filter": "status == SCHEDULED"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-shell"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "app-eyebrow"
+                                          },
+                                          "content": "Visit length",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "app-panel"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Average appointment duration in minutes",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                                                "data-field": "510405b8-fa55-4e8a-85bd-1420b30618ab",
+                                                "aggregation": "avg"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Appointment activity",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "components": [
+                                        {
+                                          "type": "pie-chart",
+                                          "attributes": {
+                                            "class": "pie-chart-component",
+                                            "chart-title": "Appointments by status",
+                                            "show-grid": "true",
+                                            "show-legend": "true",
+                                            "aggregation": "count",
+                                            "data-source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                                            "label-field": "7473ff4c-7bdb-4ca3-9990-1475e04f2dcd",
+                                            "series": "[{\"name\": \"Appointment\", \"data-source\": \"0d75432a-5b25-436e-a905-bd39e5f684f0\", \"color\": \"#00C49F\", \"data\": [{\"name\": \"SCHEDULED\", \"value\": 18, \"color\": \"#E8A547\"}, {\"name\": \"DONE\", \"value\": 34, \"color\": \"#148C84\"}, {\"name\": \"CANCELLED\", \"value\": 5, \"color\": \"#C77070\"}], \"label-field\": \"7473ff4c-7bdb-4ca3-9990-1475e04f2dcd\"}]",
+                                            "legend-position": "bottom",
+                                            "show-labels": "true",
+                                            "label-position": "inside",
+                                            "padding-angle": "0"
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "400px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Care team workload",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "components": [
+                                        {
+                                          "type": "bar-chart",
+                                          "attributes": {
+                                            "class": "bar-chart-component",
+                                            "chart-title": "Average appointment duration by doctor",
+                                            "show-grid": "true",
+                                            "show-legend": "true",
+                                            "aggregation": "avg",
+                                            "series": "[{\"name\": \"Duration minutes\", \"data-source\": \"0d75432a-5b25-436e-a905-bd39e5f684f0\", \"color\": \"#3498db\", \"data\": [{\"name\": \"Dr. Sofia Patel\", \"value\": 30, \"color\": null}, {\"name\": \"Dr. Marcus Lee\", \"value\": 45, \"color\": null}, {\"name\": \"Dr. Elena Ruiz\", \"value\": 25, \"color\": null}], \"label-field\": \"3e084b38-cd7a-4e61-a9cb-c8134733b8b0\", \"data-field\": \"510405b8-fa55-4e8a-85bd-1420b30618ab\"}]",
+                                            "bar-width": "30",
+                                            "orientation": "vertical",
+                                            "stacked": "false"
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "400px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Visit records",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "h3",
+                                      "content": "Appointments",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Review visit details here, or open the appointments screen to manage records.",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Appointment overview",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "false",
+                                            "rows-per-page": "5",
+                                            "data-source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                                            "columns": "[{\"field\": \"startTime\", \"label\": \"Start time\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"durationMinutes\", \"label\": \"Duration minutes\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reason\", \"label\": \"Reason\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"status\", \"label\": \"Status\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-appointment-dashboard",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-patients",
+                "name": "Patients",
+                "route_path": "/patients",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f2f9f9",
+                        "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                        "color": "#1d3a3a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3e6e5",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1d3a3a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Clinic Appointments"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/patients",
+                                    "data-navigate-to": "patients"
+                                  },
+                                  "style": {
+                                    "color": "#0B77D1",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "rgba(11, 119, 209, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Patients"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/doctors",
+                                    "data-navigate-to": "doctors"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Doctors"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/appointments",
+                                    "data-navigate-to": "appointments"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Appointments"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "header",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-eyebrow"
+                                      },
+                                      "content": "People in care",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "h1",
+                                      "content": "Patients",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Keep contact information and birth dates accurate for every patient.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-nav"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Workspace navigation",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/dashboard"
+                                  },
+                                  "content": "Dashboard",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "class": "app-active",
+                                    "href": "/patients"
+                                  },
+                                  "content": "Patients",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/doctors"
+                                  },
+                                  "content": "Doctors",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/appointments"
+                                  },
+                                  "content": "Appointments",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "h3",
+                                      "content": "Patient records",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Use the table controls to find, add, edit or remove a patient.",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Patient directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "ad7751a7-42d8-428b-9773-04aca109108d",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"birthDate\", \"label\": \"Birth date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-patient-patients",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Next step",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-banner"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "content": "Schedule a visit",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "p",
+                                          "content": "Choose a patient and doctor when creating an appointment.",
+                                          "type": "text",
+                                          "editable": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/appointments"
+                                      },
+                                      "content": "Open appointments",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-doctors",
+                "name": "Doctors",
+                "route_path": "/doctors",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f2f9f9",
+                        "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                        "color": "#1d3a3a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3e6e5",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1d3a3a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Clinic Appointments"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/patients",
+                                    "data-navigate-to": "patients"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Patients"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/doctors",
+                                    "data-navigate-to": "doctors"
+                                  },
+                                  "style": {
+                                    "color": "#0B77D1",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "rgba(11, 119, 209, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Doctors"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/appointments",
+                                    "data-navigate-to": "appointments"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Appointments"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "header",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-eyebrow"
+                                      },
+                                      "content": "Care team",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "h1",
+                                      "content": "Doctors",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Manage clinician specialties and the contact details used by your team.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-nav"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Workspace navigation",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/dashboard"
+                                  },
+                                  "content": "Dashboard",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/patients"
+                                  },
+                                  "content": "Patients",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "class": "app-active",
+                                    "href": "/doctors"
+                                  },
+                                  "content": "Doctors",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/appointments"
+                                  },
+                                  "content": "Appointments",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Clinician directory",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "h3",
+                                      "content": "Doctor records",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Use the table controls to find, add, edit or remove a doctor.",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Doctor directory",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "2331b52a-e2bf-482e-adb9-82ed2d39a4de",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"specialty\", \"label\": \"Specialty\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-doctor-doctors",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Scheduling",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-banner"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "content": "Review the appointment roster",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "p",
+                                          "content": "See which doctor is linked to each visit in the appointments table.",
+                                          "type": "text",
+                                          "editable": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/appointments"
+                                      },
+                                      "content": "View appointments",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-appointments",
+                "name": "Appointments",
+                "route_path": "/appointments",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#f2f9f9",
+                        "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                        "color": "#1d3a3a",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3e6e5",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1d3a3a",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Clinic Appointments"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/patients",
+                                    "data-navigate-to": "patients"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Patients"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/doctors",
+                                    "data-navigate-to": "doctors"
+                                  },
+                                  "style": {
+                                    "color": "#5b7a7a",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Doctors"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/appointments",
+                                    "data-navigate-to": "appointments"
+                                  },
+                                  "style": {
+                                    "color": "#0B77D1",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "14px",
+                                    "background-color": "rgba(11, 119, 209, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Appointments"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "header",
+                              "attributes": {
+                                "class": "app-head"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-eyebrow"
+                                      },
+                                      "content": "Visit operations",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "h1",
+                                      "content": "Appointments",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Manage scheduled, completed and cancelled visits alongside their patients and doctors.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-nav"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Workspace navigation",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/dashboard"
+                                  },
+                                  "content": "Dashboard",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/patients"
+                                  },
+                                  "content": "Patients",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "href": "/doctors"
+                                  },
+                                  "content": "Doctors",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "a",
+                                  "attributes": {
+                                    "class": "app-active",
+                                    "href": "/appointments"
+                                  },
+                                  "content": "Appointments",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Scheduling guidance",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-banner"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "content": "Check the doctor\u2019s availability",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "p",
+                                          "content": "Review existing visit times before adding or changing an appointment. Available statuses are SCHEDULED, DONE and CANCELLED.",
+                                          "type": "text",
+                                          "editable": true
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-shell"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-panel"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "h3",
+                                      "content": "Visit records",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "content": "Use the table controls to sort, find, add or edit visits. Keep cancelled visits in the register by changing their status rather than deleting them.",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "ds-table-wrap"
+                                      },
+                                      "components": [
+                                        {
+                                          "type": "table",
+                                          "attributes": {
+                                            "class": "table-component",
+                                            "chart-title": "Appointment register",
+                                            "show-header": "true",
+                                            "striped-rows": "false",
+                                            "show-pagination": "true",
+                                            "action-buttons": "true",
+                                            "rows-per-page": "5",
+                                            "data-source": "0d75432a-5b25-436e-a905-bd39e5f684f0",
+                                            "columns": "[{\"field\": \"startTime\", \"label\": \"Start time\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"durationMinutes\", \"label\": \"Duration minutes\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reason\", \"label\": \"Reason\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"status\", \"label\": \"Status\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "id": "table-appointment-appointments",
+                                            "data-method-buttons": ""
+                                          },
+                                          "style": {
+                                            "width": "100%",
+                                            "min-height": "300px",
+                                            "margin": "12px 0",
+                                            "border-radius": "12px"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "styles": [
+              {
+                "selectors": [],
+                "selectorsAdd": "*",
+                "style": {
+                  "box-sizing": "border-box"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ":root",
+                "style": {
+                  "--ds-primary": "#0B77D1",
+                  "--ds-secondary": "#56c0bd",
+                  "--ds-accent": "#148C84",
+                  "--ds-surface": "#ffffff",
+                  "--ds-background": "#f2f9f9",
+                  "--ds-text": "#1d3a3a",
+                  "--ds-muted": "#5b7a7a",
+                  "--ds-border": "#d3e6e5",
+                  "--ds-radius": "14px",
+                  "--ds-shadow": "0 4px 16px rgba(11, 119, 209, 0.12)",
+                  "--ds-space-md": "1.25rem",
+                  "--ds-space-lg": "2rem",
+                  "--ds-font": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                  "--ds-font-heading": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-page"
+                  }
+                ],
+                "style": {
+                  "margin": "0",
+                  "background-color": "#f2f9f9",
+                  "color": "#1d3a3a",
+                  "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                  "font-size": "1.0625rem",
+                  "font-weight": "400",
+                  "line-height": "1.65",
+                  "min-height": "100vh"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-container"
+                  }
+                ],
+                "style": {
+                  "max-width": "1160px",
+                  "margin": "0 auto",
+                  "padding-left": "1.25rem",
+                  "padding-right": "1.25rem",
+                  "width": "100%"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-section"
+                  }
+                ],
+                "style": {
+                  "padding-top": "5rem",
+                  "padding-bottom": "5rem",
+                  "padding-left": "1.25rem",
+                  "padding-right": "1.25rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-main > .ds-section",
+                "style": {
+                  "padding-top": "2rem",
+                  "padding-bottom": "2rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-nav"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "justify-content": "space-between",
+                  "gap": "1.25rem",
+                  "padding-top": "0.75rem",
+                  "padding-bottom": "0.75rem",
+                  "padding-left": "1.25rem",
+                  "padding-right": "1.25rem",
+                  "background-color": "#ffffff",
+                  "border-bottom": "1px solid #d3e6e5"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-hero"
+                  }
+                ],
+                "style": {
+                  "background": "linear-gradient(160deg, #e8f7f6 0%, #d2efee 100%)",
+                  "color": "#1d3a3a",
+                  "padding-top": "5rem",
+                  "padding-bottom": "5rem",
+                  "padding-left": "1.25rem",
+                  "padding-right": "1.25rem",
+                  "text-align": "left"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero .ds-heading",
+                "style": {
+                  "color": "#1d3a3a"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-heading"
+                  }
+                ],
+                "style": {
+                  "margin": "0 0 0.75rem 0",
+                  "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                  "font-size": "2rem",
+                  "font-weight": "600",
+                  "line-height": "1.15",
+                  "letter-spacing": "-0.02em",
+                  "color": "#1d3a3a"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero h1.ds-heading, .ds-hero .ds-heading",
+                "style": {
+                  "font-size": "2.85rem",
+                  "font-weight": "600",
+                  "letter-spacing": "-0.03em",
+                  "line-height": "1.08",
+                  "max-width": "22ch"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-card"
+                  }
+                ],
+                "style": {
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3e6e5",
+                  "border-radius": "14px",
+                  "padding": "2rem",
+                  "box-shadow": "0 1px 2px rgba(29, 58, 58, 0.05), 0 4px 16px rgba(29, 58, 58, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-card:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(29, 58, 58, 0.06), 0 12px 32px rgba(29, 58, 58, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+                  "gap": "2rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+                  "gap": "2rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.375rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3e6e5",
+                  "border-radius": "14px",
+                  "padding": "2rem",
+                  "box-shadow": "0 1px 2px rgba(29, 58, 58, 0.05), 0 4px 16px rgba(29, 58, 58, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-kpi:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(29, 58, 58, 0.06), 0 12px 32px rgba(29, 58, 58, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-value"
+                  }
+                ],
+                "style": {
+                  "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                  "font-size": "2.85rem",
+                  "font-weight": "700",
+                  "line-height": "1.05",
+                  "letter-spacing": "-0.02em",
+                  "color": "#0B77D1"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.875rem",
+                  "font-weight": "600",
+                  "letter-spacing": "0.04em",
+                  "text-transform": "uppercase",
+                  "color": "#5b7a7a"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table-wrap"
+                  }
+                ],
+                "style": {
+                  "overflow-x": "auto",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3e6e5",
+                  "border-radius": "14px"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "border-collapse": "collapse",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3e6e5",
+                  "border-radius": "14px",
+                  "overflow": "hidden",
+                  "font-size": "1.0625rem",
+                  "color": "#1d3a3a"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table th",
+                "style": {
+                  "text-align": "left",
+                  "padding": "0.75rem 1rem",
+                  "background-color": "#f2f9f9",
+                  "border-bottom": "2px solid #d3e6e5",
+                  "font-weight": "600",
+                  "font-size": "0.8125rem",
+                  "letter-spacing": "0.02em",
+                  "text-transform": "uppercase",
+                  "color": "#5b7a7a"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table td",
+                "style": {
+                  "padding": "0.75rem 1rem",
+                  "border-bottom": "1px solid #d3e6e5"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table tbody tr:last-child td",
+                "style": {
+                  "border-bottom": "none"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn"
+                  }
+                ],
+                "style": {
+                  "display": "inline-flex",
+                  "align-items": "center",
+                  "justify-content": "center",
+                  "gap": "0.375rem",
+                  "padding": "0.625rem 1.25rem",
+                  "border": "1px solid #d3e6e5",
+                  "border-radius": "14px",
+                  "background-color": "#ffffff",
+                  "color": "#1d3a3a",
+                  "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                  "font-size": "1.0625rem",
+                  "font-weight": "600",
+                  "text-decoration": "none",
+                  "cursor": "pointer",
+                  "transition": "background-color .15s ease, border-color .15s ease, filter .15s ease, transform .15s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn:hover",
+                "style": {
+                  "border-color": "#5b7a7a",
+                  "background-color": "#f2f9f9"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn-primary"
+                  }
+                ],
+                "style": {
+                  "background": "#0B77D1",
+                  "border-color": "#0B77D1",
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn-primary:hover",
+                "style": {
+                  "filter": "brightness(1.08)",
+                  "background": "#0B77D1",
+                  "border-color": "#0B77D1",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-notice"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "gap": "0.75rem",
+                  "padding": "0.75rem 1.25rem",
+                  "background-color": "rgba(20, 140, 132, 0.12)",
+                  "border-left": "4px solid #148C84",
+                  "border-radius": "14px",
+                  "color": "#1d3a3a",
+                  "font-size": "1.0625rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-badge"
+                  }
+                ],
+                "style": {
+                  "display": "inline-block",
+                  "padding": "0.125rem 0.5rem",
+                  "background-color": "rgba(20, 140, 132, 0.12)",
+                  "border-radius": "999px",
+                  "color": "#148C84",
+                  "font-size": "0.875rem",
+                  "font-weight": "600"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-field"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.375rem",
+                  "margin-bottom": "1.25rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.875rem",
+                  "font-weight": "600",
+                  "color": "#1d3a3a"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-input"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "padding": "0.5rem 0.75rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3e6e5",
+                  "border-radius": "14px",
+                  "color": "#1d3a3a",
+                  "font-family": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+                  "font-size": "1.0625rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-input:focus",
+                "style": {
+                  "outline": "none",
+                  "border-color": "#0B77D1",
+                  "box-shadow": "0 0 0 3px rgba(11, 119, 209, 0.15)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-footer"
+                  }
+                ],
+                "style": {
+                  "background-color": "#56c0bd",
+                  "color": "#ffffff",
+                  "padding": "3rem 1.25rem",
+                  "font-size": "0.875rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-nav-header",
+                "style": {
+                  "background": "#fff",
+                  "border-bottom": "1px solid var(--ds-border)",
+                  "box-shadow": "0 2px 18px rgba(20,55,85,.04)"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head",
+                "style": {
+                  "max-width": "1240px",
+                  "margin": "0 auto",
+                  "padding": "38px 28px 25px",
+                  "display": "flex",
+                  "align-items": "end",
+                  "justify-content": "space-between",
+                  "gap": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head h1",
+                "style": {
+                  "font-family": "'Inter',system-ui,sans-serif",
+                  "font-size": "clamp(27px,3vw,38px)",
+                  "letter-spacing": "-.045em",
+                  "margin": "5px 0 8px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head p",
+                "style": {
+                  "color": "#586d7e",
+                  "margin": "0",
+                  "line-height": "1.6"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-eyebrow",
+                "style": {
+                  "font-size": "11px",
+                  "font-weight": "800",
+                  "letter-spacing": ".16em",
+                  "text-transform": "uppercase",
+                  "color": "#0b77d1"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-nav",
+                "style": {
+                  "max-width": "1240px",
+                  "margin": "0 auto 20px",
+                  "padding": "0 28px",
+                  "display": "flex",
+                  "gap": "8px",
+                  "flex-wrap": "wrap"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-nav a",
+                "style": {
+                  "padding": "10px 16px",
+                  "border-radius": "11px",
+                  "text-decoration": "none",
+                  "color": "#456174",
+                  "font-weight": "650",
+                  "transition": "background .2s,color .2s"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-nav a:hover,.app-nav a:focus-visible",
+                "style": {
+                  "background": "#e6f3fc",
+                  "color": "#075b9e",
+                  "outline": "none"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-nav a.app-active",
+                "style": {
+                  "background": "#0b77d1",
+                  "color": "white"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-shell",
+                "style": {
+                  "max-width": "1240px",
+                  "margin": "0 auto",
+                  "padding": "0 28px 44px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-shell .ds-section",
+                "style": {
+                  "margin-bottom": "24px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel",
+                "style": {
+                  "background": "#fff",
+                  "border": "1px solid var(--ds-border)",
+                  "border-radius": "18px",
+                  "padding": "24px",
+                  "box-shadow": "0 12px 38px rgba(19,65,95,.045)"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel h2,.app-panel h3",
+                "style": {
+                  "margin": "0 0 8px",
+                  "font-size": "19px",
+                  "letter-spacing": "-.025em"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel p",
+                "style": {
+                  "color": "#607385",
+                  "line-height": "1.55"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-grid",
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(2,minmax(0,1fr))",
+                  "gap": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner",
+                "style": {
+                  "background": "linear-gradient(115deg,#083d68,#0b77d1 66%,#36a9b7)",
+                  "color": "#fff",
+                  "border-radius": "20px",
+                  "padding": "26px 30px",
+                  "display": "flex",
+                  "justify-content": "space-between",
+                  "align-items": "center",
+                  "gap": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner h2",
+                "style": {
+                  "margin": "0 0 7px",
+                  "font-size": "21px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner p",
+                "style": {
+                  "margin": "0",
+                  "color": "#dceefa"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner a",
+                "style": {
+                  "background": "white",
+                  "color": "#075b9e",
+                  "border-radius": "10px",
+                  "padding": "11px 16px",
+                  "text-decoration": "none",
+                  "font-weight": "750",
+                  "white-space": "nowrap"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner a:hover",
+                "style": {
+                  "background": "#e8f5ff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-note",
+                "style": {
+                  "font-size": "13px",
+                  "color": "#617586"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-actions",
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "gap": "10px",
+                  "flex-wrap": "wrap"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-actions a",
+                "style": {
+                  "font-weight": "700",
+                  "text-decoration": "none"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-actions a:hover",
+                "style": {
+                  "text-decoration": "underline"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel .ds-table-wrap",
+                "style": {
+                  "overflow-x": "auto"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel :focus-visible,.app-head :focus-visible",
+                "style": {
+                  "outline": "3px solid #69c7e3",
+                  "outline-offset": "3px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-head",
+                "style": {
+                  "align-items": "start",
+                  "flex-direction": "column",
+                  "padding": "25px 18px 18px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:700px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-nav",
+                "style": {
+                  "padding": "0 18px",
+                  "overflow": "auto",
+                  "flex-wrap": "nowrap"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:700px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-shell",
+                "style": {
+                  "padding": "0 18px 32px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:700px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-grid",
+                "style": {
+                  "grid-template-columns": "1fr"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:700px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner",
+                "style": {
+                  "align-items": "start",
+                  "flex-direction": "column"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:700px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel",
+                "style": {
+                  "padding": "18px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:700px)"
+              }
+            ],
+            "assets": [],
+            "symbols": [],
+            "version": "0.21.13"
+          },
+          "lastUpdate": "2026-12-08T16:26:53.372Z",
+          "references": {
+            "ClassDiagram": "e265eafb-e3e6-43c2-bb36-9ce30f71e916"
+          }
+        }
+      ]
+    },
     "settings": {
       "defaultDiagramType": "ClassDiagram",
       "autoSave": true,
@@ -42,10 +3042,234 @@
         "KnowledgeGraphDiagram": true
       },
       "preferredInterface": "agent",
-      "traceabilityEnabled": false
+      "traceabilityEnabled": false,
+      "publishAssistantConversation": true
+    },
+    "assistantConversation": {
+      "turns": [
+        {
+          "role": "user",
+          "content": "A clinic appointments app. Staff manage patients (name, birth date, phone, email), doctors (name, specialty) and appointments (start time, duration in minutes, reason, status scheduled/done/cancelled; an appointment links one patient and one doctor). Web interface with a table screen for each entity.",
+          "at": "2026-12-08T16:25:12.947Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your **ClinicAppointments** spec is ready \u2014 it captures **Person**, **Patient**, **Doctor**, **Staff**, **Appointment** and 1 more, with 8 relationship(s) linking them. Doctor's link to Appointment is now called **appointments_1**, because Person already has another link named **appointments**. Staff's link to Appointment is now called **appointments_2**, because Person already has another link named **appointments**. Doctor's link to Staff is now called **managedByStaff_1**, because Person already has another link named **managedByStaff**.",
+          "at": "2026-12-08T16:26:05.172Z",
+          "model": "gpt-5-mini",
+          "llmUsage": {
+            "model": "gpt-5-mini",
+            "provider": "openai",
+            "inputTokens": 25024,
+            "outputTokens": 12138,
+            "cachedTokens": 0,
+            "costUsd": 0.081274
+          }
+        },
+        {
+          "role": "user",
+          "content": "generate the application",
+          "at": "2026-12-08T16:26:16.554Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I built **4** screen(s) for your app: **Dashboard**, **Patients**, **Doctors**, **Appointments**. Want me to add more screens or change the layout?",
+          "at": "2026-12-08T16:26:53.384Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your screens are ready. You can now review or refine your model, or continue with generating your web app. What would you like to do?",
+          "at": "2026-12-08T16:26:53.393Z"
+        },
+        {
+          "role": "assistant",
+          "content": "BESSER will generate your application from the designed specs using its built-in generators. If some of your requirements are not supported by these generators, BESSER can use an LLM to handle them.\n\nBESSER includes a free model by default, so you can generate at no cost. For higher-quality results, you can [set up your own API key](wme:add-key) and use a stronger provider or model.\n\nDo you want to continue?",
+          "at": "2026-12-08T16:26:57.284Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 5959,
+            "outputTokens": 291,
+            "cachedTokens": 5483,
+            "costUsd": 0.000248
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T16:28:55.228Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Generating your application from your specs\u2026",
+          "at": "2026-12-08T16:28:57.308Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Generated **66** files with BESSER's `generate_web_app` generator. **85%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T16:33:35.539Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent generation finished successfully.",
+          "at": "2026-12-08T16:33:35.564Z"
+        }
+      ],
+      "updatedAt": "2026-12-08T16:33:37.065Z"
+    },
+    "assistantUsage": {
+      "34dfb5dc-1991-4191-ac0e-f7dfcf43db4f": {
+        "turns": 2,
+        "inputTokens": 30983,
+        "outputTokens": 12429,
+        "cachedTokens": 5483,
+        "costUsd": 0.081522,
+        "unpricedTurns": 0,
+        "byModel": {
+          "gpt-6-luna": {
+            "turns": 2,
+            "inputTokens": 11608,
+            "outputTokens": 541,
+            "cachedTokens": 5483,
+            "costUsd": 0.000938,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-5-mini": {
+            "turns": 1,
+            "inputTokens": 9352,
+            "outputTokens": 7585,
+            "cachedTokens": 0,
+            "costUsd": 0.017508,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-6-sol": {
+            "turns": 1,
+            "inputTokens": 10023,
+            "outputTokens": 4303,
+            "cachedTokens": 0,
+            "costUsd": 0.063076,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          }
+        },
+        "updatedAt": "2026-12-08T16:26:57.275Z"
+      }
+    },
+    "attribution": {
+      "0d75432a-5b25-436e-a905-bd39e5f684f0": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "0dcae632-49df-4ac3-9f65-893c84827087": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "16c9b023-7591-4aa6-833e-16a3a5fc97a8": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "2331b52a-e2bf-482e-adb9-82ed2d39a4de": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "252728ae-d4ae-4e04-b9bf-7fba517a5675": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "2a5de1d7-6011-4201-90c4-45262dbed7eb": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "3e084b38-cd7a-4e61-a9cb-c8134733b8b0": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "49b0deb7-0f1b-4cab-83cc-6d6b7aadbfc2": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "50c6d978-9c68-4d5b-9540-9300a252473f": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "510405b8-fa55-4e8a-85bd-1420b30618ab": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "5a5a18c5-5eed-469c-a377-cb3dccab2ba2": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "67a42fbc-6a90-4490-82ab-2eecc0559faf": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "6a02b80e-33fe-4ba4-a141-6421a308d233": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "7473ff4c-7bdb-4ca3-9990-1475e04f2dcd": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "7795cb0e-0129-4f8b-ba59-b6f75b7bd909": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "829ee6ca-932f-42a1-97cb-2d725da4e42b": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "85adbb83-99f2-4724-af5d-c6bff40f6966": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "86fc732e-7dc2-417e-9428-466b0bd6aada": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "ad7751a7-42d8-428b-9773-04aca109108d": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "ad77f124-8814-49af-9ecc-7df7b76227e2": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "b2359816-e6a8-4cd6-b79d-882a75466ae4": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "b958055a-4f88-49fc-9c31-3e7c4a75ef4f": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "c16fa4e7-3950-492b-baa0-83f1ebafdc4b": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "c1e0d8b4-69f1-4118-9485-e5afbd5cee03": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "f4907336-96ae-4d87-aa0c-deb839d7fcc6": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "f6c271f5-d3c0-4459-b79b-7438001a8adf": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      },
+      "fd560ec3-2c73-438a-aaf5-620c898e1702": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T16:33:45Z"
+      }
     }
   },
-  "exportedAt": "2026-12-08T16:25:04.640Z",
+  "exportedAt": "2026-12-08T16:33:41.660Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",
