@@ -100,7 +100,6 @@ def get_paginated_staff(skip: int = 0, limit: int = 100, detailed: bool = False,
 def search_staff(
     email: str = None,
     name: str = None,
-    phone: str = None,
     role: str = None,
     database: Session = Depends(get_db)
 ) -> list:
@@ -111,8 +110,6 @@ def search_staff(
         query = query.filter(Staff.email.ilike(f"%{email}%"))
     if name is not None:
         query = query.filter(Staff.name.ilike(f"%{name}%"))
-    if phone is not None:
-        query = query.filter(Staff.phone.ilike(f"%{phone}%"))
     if role is not None:
         query = query.filter(Staff.role.ilike(f"%{role}%"))
 
@@ -162,7 +159,7 @@ async def create_staff(staff_data: StaffCreate, database: Session = Depends(get_
                 raise HTTPException(status_code=404, detail=f"Patient with ID {id} not found")
 
     db_staff = Staff(
-        email=staff_data.email,        name=staff_data.name,        phone=staff_data.phone,        role=staff_data.role        )
+        email=staff_data.email,        name=staff_data.name,        role=staff_data.role        )
 
     database.add(db_staff)
     database.flush()
@@ -223,7 +220,7 @@ async def bulk_create_staff(items: list[StaffCreate], database: Session = Depend
             # Basic validation for each item
 
             db_staff = Staff(
-                email=item_data.email,                name=item_data.name,                phone=item_data.phone,                role=item_data.role            )
+                email=item_data.email,                name=item_data.name,                role=item_data.role            )
             database.add(db_staff)
             database.flush()  # Get ID without committing
             created_items.append(db_staff.id)
@@ -280,7 +277,6 @@ async def update_staff(staff_id: int, staff_data: StaffCreate, database: Session
 
     setattr(db_staff, 'email', staff_data.email)
     setattr(db_staff, 'name', staff_data.name)
-    setattr(db_staff, 'phone', staff_data.phone)
     setattr(db_staff, 'role', staff_data.role)
     if staff_data.appointments_2 is not None:
         existing_related_appointment_ids = [assoc._mapping["appointments_2"] for assoc in database.execute(

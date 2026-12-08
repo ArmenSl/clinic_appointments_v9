@@ -91,7 +91,6 @@ def get_paginated_patient(skip: int = 0, limit: int = 100, detailed: bool = Fals
 def search_patient(
     email: str = None,
     name: str = None,
-    phone: str = None,
     database: Session = Depends(get_db)
 ) -> list:
     """Search Patient entities by attributes"""
@@ -101,8 +100,6 @@ def search_patient(
         query = query.filter(Patient.email.ilike(f"%{email}%"))
     if name is not None:
         query = query.filter(Patient.name.ilike(f"%{name}%"))
-    if phone is not None:
-        query = query.filter(Patient.phone.ilike(f"%{phone}%"))
 
     results = query.all()
     return results
@@ -135,7 +132,7 @@ async def create_patient(patient_data: PatientCreate, database: Session = Depend
                 raise HTTPException(status_code=404, detail=f"Staff with ID {id} not found")
 
     db_patient = Patient(
-        email=patient_data.email,        name=patient_data.name,        phone=patient_data.phone,        birthDate=patient_data.birthDate        )
+        email=patient_data.email,        name=patient_data.name,        birthDate=patient_data.birthDate        )
 
     database.add(db_patient)
     database.flush()
@@ -189,7 +186,7 @@ async def bulk_create_patient(items: list[PatientCreate], database: Session = De
             # Basic validation for each item
 
             db_patient = Patient(
-                email=item_data.email,                name=item_data.name,                phone=item_data.phone,                birthDate=item_data.birthDate            )
+                email=item_data.email,                name=item_data.name,                birthDate=item_data.birthDate            )
             database.add(db_patient)
             database.flush()  # Get ID without committing
             created_items.append(db_patient.id)
@@ -250,7 +247,6 @@ async def update_patient(patient_id: int, patient_data: PatientCreate, database:
 
     setattr(db_patient, 'email', patient_data.email)
     setattr(db_patient, 'name', patient_data.name)
-    setattr(db_patient, 'phone', patient_data.phone)
     setattr(db_patient, 'birthDate', patient_data.birthDate)
     if patient_data.appointments is not None:
         requested_appointments = set(patient_data.appointments)

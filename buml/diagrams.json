@@ -28,7 +28,7 @@
           "id": "e265eafb-e3e6-43c2-bb36-9ce30f71e916",
           "title": "Class Diagram",
           "model": {
-            "id": "zz1at1d5ode",
+            "id": "45frpj0ggwz",
             "version": "4.0.0",
             "title": "ClinicAppointments",
             "type": "ClassDiagram",
@@ -36,7 +36,7 @@
               {
                 "id": "86fc732e-7dc2-417e-9428-466b0bd6aada",
                 "width": 220,
-                "height": 140,
+                "height": 110,
                 "type": "class",
                 "position": {
                   "x": -254,
@@ -48,12 +48,6 @@
                     {
                       "id": "7795cb0e-0129-4f8b-ba59-b6f75b7bd909",
                       "name": "name",
-                      "attributeType": "str",
-                      "visibility": "public"
-                    },
-                    {
-                      "id": "b958055a-4f88-49fc-9c31-3e7c4a75ef4f",
-                      "name": "phone",
                       "attributeType": "str",
                       "visibility": "public"
                     },
@@ -70,7 +64,7 @@
                 },
                 "measured": {
                   "width": 220,
-                  "height": 140
+                  "height": 110
                 }
               },
               {
@@ -447,7 +441,7 @@
             ],
             "assessments": {}
           },
-          "lastUpdate": "2026-12-08T16:43:04.291Z"
+          "lastUpdate": "2026-12-08T16:55:13.348Z"
         }
       ],
       "GUINoCodeDiagram": [
@@ -1436,21 +1430,24 @@
                             {
                               "tagName": "section",
                               "attributes": {
-                                "class": "app-shell"
+                                "class": "ds-section"
                               },
                               "components": [
                                 {
+                                  "tagName": "h2",
+                                  "attributes": {
+                                    "class": "ds-heading"
+                                  },
+                                  "content": "Patient records",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
                                   "tagName": "div",
                                   "attributes": {
-                                    "class": "app-panel"
+                                    "class": "ds-card"
                                   },
                                   "components": [
-                                    {
-                                      "tagName": "h3",
-                                      "content": "Patient records",
-                                      "type": "text",
-                                      "editable": true
-                                    },
                                     {
                                       "tagName": "p",
                                       "content": "Use the table controls to find, add, edit or remove a patient.",
@@ -1474,7 +1471,7 @@
                                             "action-buttons": "true",
                                             "rows-per-page": "5",
                                             "data-source": "ad7751a7-42d8-428b-9773-04aca109108d",
-                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"birthDate\", \"label\": \"Birth date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                            "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"birthDate\", \"label\": \"Birth date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}]",
                                             "id": "table-patient-patients",
                                             "data-method-buttons": ""
                                           },
@@ -3537,7 +3534,7 @@
             "symbols": [],
             "version": "0.21.13"
           },
-          "lastUpdate": "2026-12-08T16:43:09.283Z",
+          "lastUpdate": "2026-12-08T16:55:18.271Z",
           "references": {
             "ClassDiagram": "e265eafb-e3e6-43c2-bb36-9ce30f71e916"
           }
@@ -3698,25 +3695,88 @@
           "role": "assistant",
           "content": "Spec-Driven Agent finished updating your application.",
           "at": "2026-12-08T16:48:38.687Z"
+        },
+        {
+          "role": "user",
+          "content": "Change the model: patients no longer have a phone number. Remove the phone attribute from Patient everywhere, including the screens.",
+          "at": "2026-12-08T16:54:59.410Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Removed attribute **phone** from **Person**.",
+          "at": "2026-12-08T16:55:13.052Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Updated the **Patient records** section.",
+          "at": "2026-12-08T16:55:18.278Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 21478,
+            "outputTokens": 1083,
+            "cachedTokens": 10427,
+            "costUsd": 0.001751
+          }
+        },
+        {
+          "role": "user",
+          "content": "Update the generated app with these model changes.",
+          "at": "2026-12-08T16:56:00.167Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T16:56:14.056Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 6019,
+            "outputTokens": 356,
+            "cachedTokens": 5483,
+            "costUsd": 0.000286
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T16:56:38.782Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T16:56:38.927Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u26a0\ufe0f Updated **10** files of your application, but the run **finished with 2 unresolved implementation or verification issues**. The updated app is **not verified complete**. Top level: `README.md`, `web_app`. Start a follow-up run to address them, or use the **Download** button on the run card to save the code as-is. **1 rule you asked for is not enforced in the delivered code** \u2014 the run card lists it and why.",
+          "at": "2026-12-08T17:00:18.414Z"
+        },
+        {
+          "role": "assistant",
+          "content": "The Spec-Driven Agent finished with 2 unresolved blockers; the result is incomplete: The app was generated, but 2 unresolved implementation or verification issue(s) remain. The generated app is not verified complete. New since the previous version, a regression: The test workflow 'clinic-crud-happy' passed on the previous version and fails now.. You can start another run to finish the remaining changes.",
+          "at": "2026-12-08T17:00:18.438Z"
         }
       ],
-      "updatedAt": "2026-12-08T16:48:40.188Z"
+      "updatedAt": "2026-12-08T17:00:19.938Z"
     },
     "assistantUsage": {
       "34dfb5dc-1991-4191-ac0e-f7dfcf43db4f": {
-        "turns": 4,
-        "inputTokens": 57399,
-        "outputTokens": 14269,
-        "cachedTokens": 17019,
-        "costUsd": 0.084046,
+        "turns": 6,
+        "inputTokens": 84896,
+        "outputTokens": 15708,
+        "cachedTokens": 32929,
+        "costUsd": 0.086083,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 4,
-            "inputTokens": 38024,
-            "outputTokens": 2381,
-            "cachedTokens": 17019,
-            "costUsd": 0.003462,
+            "turns": 6,
+            "inputTokens": 65521,
+            "outputTokens": 3820,
+            "cachedTokens": 32929,
+            "costUsd": 0.005499,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -3739,7 +3799,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T16:43:54.931Z"
+        "updatedAt": "2026-12-08T16:56:14.047Z"
       }
     },
     "attribution": {
@@ -3839,10 +3899,6 @@
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
       },
-      "b958055a-4f88-49fc-9c31-3e7c4a75ef4f": {
-        "addedBy": "ArmenSl",
-        "addedAt": "2026-12-08T16:33:45Z"
-      },
       "c16fa4e7-3950-492b-baa0-83f1ebafdc4b": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T16:33:45Z"
@@ -3873,7 +3929,7 @@
       }
     }
   },
-  "exportedAt": "2026-12-08T16:53:42.958Z",
+  "exportedAt": "2026-12-08T17:02:08.440Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",

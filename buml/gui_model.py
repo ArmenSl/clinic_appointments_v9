@@ -33,9 +33,8 @@ Prescription = Class(name="Prescription")
 
 # Person class attributes and methods
 Person_name: Property = Property(name="name", type=StringType)
-Person_phone: Property = Property(name="phone", type=StringType)
 Person_email: Property = Property(name="email", type=StringType)
-Person.attributes={Person_email, Person_name, Person_phone}
+Person.attributes={Person_email, Person_name}
 
 # Patient class attributes and methods
 Patient_birthDate: Property = Property(name="birthDate", type=DateType)
@@ -961,24 +960,24 @@ section_6 = ViewContainer(
     display_order=1,
     css_classes=["app-nav"]
 )
-h3_2 = Text(
-    name="h3_2",
+h2_10 = Text(
+    name="h2_10",
     content="Patient records",
     description="Text element",
-    tag_name="h3",
-    display_order=0
+    tag_name="h2",
+    display_order=0,
+    css_classes=["ds-heading"]
 )
 p_4 = Text(
     name="p_4",
     content="Use the table controls to find, add, edit or remove a patient.",
     description="Text element",
     tag_name="p",
-    display_order=1
+    display_order=0
 )
 table_patient_patients_col_0 = FieldColumn(label="Name", field=Person_name)
 table_patient_patients_col_1 = FieldColumn(label="Birth date", field=Patient_birthDate)
-table_patient_patients_col_2 = FieldColumn(label="Phone", field=Person_phone)
-table_patient_patients_col_3 = FieldColumn(label="Email", field=Person_email)
+table_patient_patients_col_2 = FieldColumn(label="Email", field=Person_email)
 table_patient_patients = Table(
     name="table_patient_patients",
     title="Patient directory",
@@ -987,12 +986,12 @@ table_patient_patients = Table(
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
-    columns=[table_patient_patients_col_0, table_patient_patients_col_1, table_patient_patients_col_2, table_patient_patients_col_3],
+    columns=[table_patient_patients_col_0, table_patient_patients_col_1, table_patient_patients_col_2],
     styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
     component_id="table-patient-patients",
     display_order=0,
     css_classes=["table-component"],
-    custom_attributes={"chart-title": "Patient directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "ad7751a7-42d8-428b-9773-04aca109108d", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"birthDate\", \"label\": \"Birth date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"phone\", \"label\": \"Phone\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-patient-patients", "data-method-buttons": ""}
+    custom_attributes={"chart-title": "Patient directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "ad7751a7-42d8-428b-9773-04aca109108d", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"birthDate\", \"label\": \"Birth date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-patient-patients", "data-method-buttons": ""}
 )
 table_patient_patients_binding = None
 try:
@@ -1006,37 +1005,37 @@ div_21 = ViewContainer(
     view_elements={table_patient_patients},
     component_id="container_div_21",
     tag_name="div",
-    display_order=2,
+    display_order=1,
     css_classes=["ds-table-wrap"]
 )
 div_20 = ViewContainer(
     name="div_20",
     description="div container",
-    view_elements={h3_2, p_4, div_21},
+    view_elements={p_4, div_21},
     component_id="container_div_20",
     tag_name="div",
-    display_order=0,
-    css_classes=["app-panel"]
+    display_order=1,
+    css_classes=["ds-card"]
 )
 section_7 = ViewContainer(
     name="section_7",
     description="section container",
-    view_elements={div_20},
+    view_elements={h2_10, div_20},
     component_id="container_section_7",
     tag_name="section",
     display_order=2,
-    css_classes=["app-shell"]
+    css_classes=["ds-section"]
 )
-h2_10 = Text(
-    name="h2_10",
+h2_11 = Text(
+    name="h2_11",
     content="Next step",
     description="Text element",
     tag_name="h2",
     display_order=0,
     css_classes=["app-eyebrow"]
 )
-h2_11 = Text(
-    name="h2_11",
+h2_12 = Text(
+    name="h2_12",
     content="Schedule a visit",
     description="Text element",
     tag_name="h2",
@@ -1052,7 +1051,7 @@ p_5 = Text(
 div_23 = ViewContainer(
     name="div_23",
     description="div container",
-    view_elements={h2_11, p_5},
+    view_elements={h2_12, p_5},
     component_id="container_div_23",
     tag_name="div",
     display_order=0
@@ -1078,7 +1077,7 @@ div_22 = ViewContainer(
 section_8 = ViewContainer(
     name="section_8",
     description="section container",
-    view_elements={h2_10, div_22},
+    view_elements={h2_11, div_22},
     component_id="container_section_8",
     tag_name="section",
     display_order=3,
@@ -1222,8 +1221,8 @@ header_3 = ViewContainer(
     display_order=0,
     css_classes=["app-head"]
 )
-h2_12 = Text(
-    name="h2_12",
+h2_13 = Text(
+    name="h2_13",
     content="Workspace navigation",
     description="Text element",
     tag_name="h2",
@@ -1270,22 +1269,22 @@ a_14 = Link(
 section_9 = ViewContainer(
     name="section_9",
     description="section container",
-    view_elements={h2_12, a_11, a_12, a_13, a_14},
+    view_elements={h2_13, a_11, a_12, a_13, a_14},
     component_id="container_section_9",
     tag_name="section",
     display_order=1,
     css_classes=["app-nav"]
 )
-h2_13 = Text(
-    name="h2_13",
+h2_14 = Text(
+    name="h2_14",
     content="Clinician directory",
     description="Text element",
     tag_name="h2",
     display_order=0,
     css_classes=["app-eyebrow"]
 )
-h3_3 = Text(
-    name="h3_3",
+h3_2 = Text(
+    name="h3_2",
     content="Doctor records",
     description="Text element",
     tag_name="h3",
@@ -1300,8 +1299,7 @@ p_7 = Text(
 )
 table_doctor_doctors_col_0 = FieldColumn(label="Name", field=Person_name)
 table_doctor_doctors_col_1 = FieldColumn(label="Specialty", field=Doctor_specialty)
-table_doctor_doctors_col_2 = FieldColumn(label="Phone", field=Person_phone)
-table_doctor_doctors_col_3 = FieldColumn(label="Email", field=Person_email)
+table_doctor_doctors_col_2 = FieldColumn(label="Email", field=Person_email)
 table_doctor_doctors = Table(
     name="table_doctor_doctors",
     title="Doctor directory",
@@ -1310,7 +1308,7 @@ table_doctor_doctors = Table(
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
-    columns=[table_doctor_doctors_col_0, table_doctor_doctors_col_1, table_doctor_doctors_col_2, table_doctor_doctors_col_3],
+    columns=[table_doctor_doctors_col_0, table_doctor_doctors_col_1, table_doctor_doctors_col_2],
     styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
     component_id="table-doctor-doctors",
     display_order=0,
@@ -1335,7 +1333,7 @@ div_26 = ViewContainer(
 div_25 = ViewContainer(
     name="div_25",
     description="div container",
-    view_elements={h3_3, p_7, div_26},
+    view_elements={h3_2, p_7, div_26},
     component_id="container_div_25",
     tag_name="div",
     display_order=1,
@@ -1344,22 +1342,22 @@ div_25 = ViewContainer(
 section_10 = ViewContainer(
     name="section_10",
     description="section container",
-    view_elements={h2_13, div_25},
+    view_elements={h2_14, div_25},
     component_id="container_section_10",
     tag_name="section",
     display_order=2,
     css_classes=["app-shell"]
 )
-h2_14 = Text(
-    name="h2_14",
+h2_15 = Text(
+    name="h2_15",
     content="Scheduling",
     description="Text element",
     tag_name="h2",
     display_order=0,
     css_classes=["app-eyebrow"]
 )
-h2_15 = Text(
-    name="h2_15",
+h2_16 = Text(
+    name="h2_16",
     content="Review the appointment roster",
     description="Text element",
     tag_name="h2",
@@ -1375,7 +1373,7 @@ p_8 = Text(
 div_28 = ViewContainer(
     name="div_28",
     description="div container",
-    view_elements={h2_15, p_8},
+    view_elements={h2_16, p_8},
     component_id="container_div_28",
     tag_name="div",
     display_order=0
@@ -1401,7 +1399,7 @@ div_27 = ViewContainer(
 section_11 = ViewContainer(
     name="section_11",
     description="section container",
-    view_elements={h2_14, div_27},
+    view_elements={h2_15, div_27},
     component_id="container_section_11",
     tag_name="section",
     display_order=3,
@@ -1545,8 +1543,8 @@ header_4 = ViewContainer(
     display_order=0,
     css_classes=["app-head"]
 )
-h2_16 = Text(
-    name="h2_16",
+h2_17 = Text(
+    name="h2_17",
     content="Workspace navigation",
     description="Text element",
     tag_name="h2",
@@ -1593,22 +1591,22 @@ a_19 = Link(
 section_12 = ViewContainer(
     name="section_12",
     description="section container",
-    view_elements={h2_16, a_16, a_17, a_18, a_19},
+    view_elements={h2_17, a_16, a_17, a_18, a_19},
     component_id="container_section_12",
     tag_name="section",
     display_order=1,
     css_classes=["app-nav"]
 )
-h2_17 = Text(
-    name="h2_17",
+h2_18 = Text(
+    name="h2_18",
     content="Scheduling guidance",
     description="Text element",
     tag_name="h2",
     display_order=0,
     css_classes=["app-eyebrow"]
 )
-h2_18 = Text(
-    name="h2_18",
+h2_19 = Text(
+    name="h2_19",
     content="Check the doctor’s availability",
     description="Text element",
     tag_name="h2",
@@ -1624,7 +1622,7 @@ p_10 = Text(
 div_31 = ViewContainer(
     name="div_31",
     description="div container",
-    view_elements={h2_18, p_10},
+    view_elements={h2_19, p_10},
     component_id="container_div_31",
     tag_name="div",
     display_order=0
@@ -1641,14 +1639,14 @@ div_30 = ViewContainer(
 section_13 = ViewContainer(
     name="section_13",
     description="section container",
-    view_elements={h2_17, div_30},
+    view_elements={h2_18, div_30},
     component_id="container_section_13",
     tag_name="section",
     display_order=2,
     css_classes=["app-shell"]
 )
-h3_4 = Text(
-    name="h3_4",
+h3_3 = Text(
+    name="h3_3",
     content="Visit records",
     description="Text element",
     tag_name="h3",
@@ -1698,7 +1696,7 @@ div_33 = ViewContainer(
 div_32 = ViewContainer(
     name="div_32",
     description="div container",
-    view_elements={h3_4, p_11, div_33},
+    view_elements={h3_3, p_11, div_33},
     component_id="container_div_32",
     tag_name="div",
     display_order=0,

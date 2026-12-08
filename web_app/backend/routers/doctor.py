@@ -91,7 +91,6 @@ def get_paginated_doctor(skip: int = 0, limit: int = 100, detailed: bool = False
 def search_doctor(
     email: str = None,
     name: str = None,
-    phone: str = None,
     specialty: str = None,
     database: Session = Depends(get_db)
 ) -> list:
@@ -102,8 +101,6 @@ def search_doctor(
         query = query.filter(Doctor.email.ilike(f"%{email}%"))
     if name is not None:
         query = query.filter(Doctor.name.ilike(f"%{name}%"))
-    if phone is not None:
-        query = query.filter(Doctor.phone.ilike(f"%{phone}%"))
     if specialty is not None:
         query = query.filter(Doctor.specialty.ilike(f"%{specialty}%"))
 
@@ -138,7 +135,7 @@ async def create_doctor(doctor_data: DoctorCreate, database: Session = Depends(g
                 raise HTTPException(status_code=404, detail=f"Staff with ID {id} not found")
 
     db_doctor = Doctor(
-        email=doctor_data.email or "",        name=doctor_data.name,        phone=doctor_data.phone or "",        specialty=doctor_data.specialty        )
+        email=doctor_data.email or "",        name=doctor_data.name,        specialty=doctor_data.specialty        )
 
     database.add(db_doctor)
     database.flush()
@@ -192,7 +189,7 @@ async def bulk_create_doctor(items: list[DoctorCreate], database: Session = Depe
             # Basic validation for each item
 
             db_doctor = Doctor(
-                email=item_data.email or "",                name=item_data.name,                phone=item_data.phone or "",                specialty=item_data.specialty            )
+                email=item_data.email or "",                name=item_data.name,                specialty=item_data.specialty            )
             database.add(db_doctor)
             database.flush()  # Get ID without committing
             created_items.append(db_doctor.id)
@@ -253,7 +250,6 @@ async def update_doctor(doctor_id: int, doctor_data: DoctorCreate, database: Ses
 
     setattr(db_doctor, 'email', doctor_data.email or "")
     setattr(db_doctor, 'name', doctor_data.name)
-    setattr(db_doctor, 'phone', doctor_data.phone or "")
     setattr(db_doctor, 'specialty', doctor_data.specialty)
     if doctor_data.appointments_1 is not None:
         requested_appointments_1 = set(doctor_data.appointments_1)

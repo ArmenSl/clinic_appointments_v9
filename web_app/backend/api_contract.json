@@ -230,12 +230,6 @@
           "type": "str",
           "many": false,
           "nullable": false
-        },
-        {
-          "name": "phone",
-          "type": "str",
-          "many": false,
-          "nullable": false
         }
       ],
       "write": [
@@ -248,13 +242,6 @@
         },
         {
           "name": "name",
-          "type": "str",
-          "many": false,
-          "nullable": false,
-          "required": true
-        },
-        {
-          "name": "phone",
           "type": "str",
           "many": false,
           "nullable": false,
@@ -349,12 +336,6 @@
           "type": "str",
           "many": false,
           "nullable": false
-        },
-        {
-          "name": "phone",
-          "type": "str",
-          "many": false,
-          "nullable": false
         }
       ],
       "write": [
@@ -367,13 +348,6 @@
         },
         {
           "name": "name",
-          "type": "str",
-          "many": false,
-          "nullable": false,
-          "required": true
-        },
-        {
-          "name": "phone",
           "type": "str",
           "many": false,
           "nullable": false,
@@ -464,12 +438,6 @@
           "nullable": false
         },
         {
-          "name": "phone",
-          "type": "str",
-          "many": false,
-          "nullable": false
-        },
-        {
           "name": "type",
           "type": "str",
           "many": false,
@@ -486,13 +454,6 @@
         },
         {
           "name": "name",
-          "type": "str",
-          "many": false,
-          "nullable": false,
-          "required": true
-        },
-        {
-          "name": "phone",
           "type": "str",
           "many": false,
           "nullable": false,
@@ -626,12 +587,6 @@
           "type": "str",
           "many": false,
           "nullable": false
-        },
-        {
-          "name": "phone",
-          "type": "str",
-          "many": false,
-          "nullable": false
         }
       ],
       "write": [
@@ -644,13 +599,6 @@
         },
         {
           "name": "name",
-          "type": "str",
-          "many": false,
-          "nullable": false,
-          "required": true
-        },
-        {
-          "name": "phone",
           "type": "str",
           "many": false,
           "nullable": false,
@@ -1112,12 +1060,6 @@
           "match": "contains"
         },
         {
-          "name": "phone",
-          "type": "str",
-          "default": null,
-          "match": "contains"
-        },
-        {
           "name": "specialty",
           "type": "str",
           "default": null,
@@ -1421,12 +1363,6 @@
           "type": "str",
           "default": null,
           "match": "contains"
-        },
-        {
-          "name": "phone",
-          "type": "str",
-          "default": null,
-          "match": "contains"
         }
       ],
       "body": null,
@@ -1717,12 +1653,6 @@
         },
         {
           "name": "name",
-          "type": "str",
-          "default": null,
-          "match": "contains"
-        },
-        {
-          "name": "phone",
           "type": "str",
           "default": null,
           "match": "contains"
@@ -2101,12 +2031,6 @@
         },
         {
           "name": "name",
-          "type": "str",
-          "default": null,
-          "match": "contains"
-        },
-        {
-          "name": "phone",
           "type": "str",
           "default": null,
           "match": "contains"

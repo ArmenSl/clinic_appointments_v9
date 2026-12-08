@@ -33,9 +33,8 @@ Prescription = Class(name="Prescription")
 
 # Person class attributes and methods
 Person_name: Property = Property(name="name", type=StringType)
-Person_phone: Property = Property(name="phone", type=StringType)
 Person_email: Property = Property(name="email", type=StringType)
-Person.attributes={Person_email, Person_name, Person_phone}
+Person.attributes={Person_email, Person_name}
 
 # Patient class attributes and methods
 Patient_birthDate: Property = Property(name="birthDate", type=DateType)

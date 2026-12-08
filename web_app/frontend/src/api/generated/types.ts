@@ -51,14 +51,12 @@ export interface Doctor {
   specialty: string;
   email: string;
   name: string;
-  phone: string;
 }
 
 /** The body that creates or updates Doctor (PUT replaces every field). */
 export interface DoctorCreate {
   email: string;
   name: string;
-  phone: string;
   specialty: string;
   appointments_1?: number[] | null;
   managedByStaff_1?: number[] | null;
@@ -74,7 +72,6 @@ export interface DoctorDetailed extends Doctor {
 export interface DoctorSearch {
   email?: string;
   name?: string;
-  phone?: string;
   specialty?: string;
 }
 
@@ -84,14 +81,12 @@ export interface Patient {
   birthDate: string;
   email: string;
   name: string;
-  phone: string;
 }
 
 /** The body that creates or updates Patient (PUT replaces every field). */
 export interface PatientCreate {
   email: string;
   name: string;
-  phone: string;
   birthDate: string;
   appointments?: number[] | null;
   managedByStaff?: number[] | null;
@@ -107,7 +102,6 @@ export interface PatientDetailed extends Patient {
 export interface PatientSearch {
   email?: string;
   name?: string;
-  phone?: string;
 }
 
 /** Person as every read returns it. */
@@ -115,7 +109,6 @@ export interface Person {
   id: number;
   email: string;
   name: string;
-  phone: string;
   type: string | null;
 }
 
@@ -123,14 +116,12 @@ export interface Person {
 export interface PersonCreate {
   email: string;
   name: string;
-  phone: string;
 }
 
 /** Filters of GET /person/search/: text matches a substring, any other value exactly. */
 export interface PersonSearch {
   email?: string;
   name?: string;
-  phone?: string;
 }
 
 /** Prescription as every read returns it. */
@@ -168,14 +159,12 @@ export interface Staff {
   role: string;
   email: string;
   name: string;
-  phone: string;
 }
 
 /** The body that creates or updates Staff (PUT replaces every field). */
 export interface StaffCreate {
   email: string;
   name: string;
-  phone: string;
   role: string;
   appointments_2?: number[] | null;
   doctors?: number[] | null;
@@ -193,6 +182,5 @@ export interface StaffDetailed extends Staff {
 export interface StaffSearch {
   email?: string;
   name?: string;
-  phone?: string;
   role?: string;
 }

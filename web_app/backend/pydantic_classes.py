@@ -35,13 +35,12 @@ class PrescriptionCreate(BaseModel):
 class PersonCreate(ABC, BaseModel):
     email: str
     name: str
-    phone: str
 
-    @field_validator('email', 'name', 'phone')
+    @field_validator('email', 'name')
     @classmethod
     def validate_Person_text_not_blank(cls, v):
         """A required text attribute must not be empty or only whitespace."""
-        if v is None:  # optional on subclasses (e.g. Doctor's email/phone)
+        if v is None:  # optional on subclasses (e.g. Doctor's email)
             return v
         if not v.strip():
             raise ValueError("must not be empty")
@@ -71,9 +70,8 @@ class PatientCreate(PersonCreate):
 
 class DoctorCreate(PersonCreate):
     # The specification scopes doctor management to name + specialty; the
-    # inherited Person email/phone stay optional contact extras.
+    # inherited Person email stays an optional contact extra.
     email: Optional[str] = None
-    phone: Optional[str] = None
     specialty: str
     appointments_1: Optional[List[int]] = None  # 1:N Relationship
     managedByStaff_1: Optional[List[int]] = None  # N:M Relationship (optional)

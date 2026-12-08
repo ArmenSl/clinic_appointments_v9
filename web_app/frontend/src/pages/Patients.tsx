@@ -122,13 +122,6 @@ const Patients: React.FC = () => {
                     "required": true
                   },
                   {
-                    "label": "Phone",
-                    "column_type": "field",
-                    "field": "phone",
-                    "type": "str",
-                    "required": true
-                  },
-                  {
                     "label": "Email",
                     "column_type": "field",
                     "field": "email",
@@ -141,15 +134,6 @@ const Patients: React.FC = () => {
                     "column_type": "field",
                     "field": "name",
                     "label": "name",
-                    "type": "str",
-                    "required": true,
-                    "defaultValue": null,
-                    "nullable": false
-                  },
-                  {
-                    "column_type": "field",
-                    "field": "phone",
-                    "label": "phone",
                     "type": "str",
                     "required": true,
                     "defaultValue": null,

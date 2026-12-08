@@ -40,7 +40,6 @@ def get_paginated_person(skip: int = 0, limit: int = 100, detailed: bool = False
 def search_person(
     email: str = None,
     name: str = None,
-    phone: str = None,
     database: Session = Depends(get_db)
 ) -> list:
     """Search Person entities by attributes"""
@@ -50,8 +49,6 @@ def search_person(
         query = query.filter(Person.email.ilike(f"%{email}%"))
     if name is not None:
         query = query.filter(Person.name.ilike(f"%{name}%"))
-    if phone is not None:
-        query = query.filter(Person.phone.ilike(f"%{phone}%"))
 
     results = query.all()
     return results
@@ -106,7 +103,6 @@ async def update_person(person_id: int, person_data: PersonCreate, database: Ses
 
     setattr(db_person, 'email', person_data.email)
     setattr(db_person, 'name', person_data.name)
-    setattr(db_person, 'phone', person_data.phone)
     database.commit()
     database.refresh(db_person)
 

@@ -100,7 +100,6 @@ class Person(AbstractConcreteBase, Base):
     strict_attrs = True
     id: Mapped_[int] = mapped_column(primary_key=True)
     name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
-    phone: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
     email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
 
 class Staff(Person):
